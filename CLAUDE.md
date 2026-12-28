@@ -25,6 +25,9 @@ Use original branding: no Duolingo names, characters or artwork.
 - The Dart package is the neutral `goal_app`; don't rename it on a rebrand.
 - The `com.example.block_and_focus` application ID must be finalized before
   Phase 6.
+- Android build: Gradle 9.5.0, AGP 9.3.1, Kotlin 2.4.20. Flutter 3.50
+  requires at least Gradle 9.3.1, AGP 9.1.1 and Kotlin 2.4.10.
+  `app/build.gradle.kts` follows Flutter's AGP 9 template.
 
 ## Architecture
 
@@ -97,7 +100,7 @@ approval.
 4. Reminders
 5. Streak
 6. Onboarding and polish
-7. Release (includes: upgrade Gradle/AGP for newer Java)
+7. Release
 
 ## Done means
 
