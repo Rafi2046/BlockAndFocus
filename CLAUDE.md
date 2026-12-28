@@ -53,8 +53,62 @@ Use original branding: no Duolingo names, characters or artwork.
   missed today returns to pending.
 - `completed_minutes` holds only real tracked minutes. Manual completion
   sets status and method only; undo is for today's manual completions.
+- Days with a focus session (any state) are never removed by a clock-back
+  reconcile, and backfill doesn't mark a day missed while its session is
+  active.
+
+## Focus timer
+
+- `focus_sessions` (schema v2): at most one running or paused session,
+  enforced by a unique partial index. A session counts toward the day it
+  started (`date`). Planned seconds = what remained of that day's target.
+- Elapsed time comes only from saved UTC instants: `accumulated_seconds`
+  plus (now - `last_resumed_at`), never negative, capped at planned.
+  `completesAt` is the instant the target is reached and becomes the log's
+  `completed_at`.
+- Finishing is idempotent: a conditional update on an active state; time is
+  credited to the log only when exactly one row changed
+  (`session_finalizer.dart`).
+- `SessionRecovery` runs on launch, resume, before starting and before a
+  notification opens a session: future timestamps are reset to now
+  (keeping accumulated time), due sessions complete at `completesAt`, and a
+  previous-day pause over 30 minutes is ended, counted from the later of
+  the pause and midnight.
+- `SessionSupervisor` checks every second only in the foreground, comparing
+  the wall clock with a monotonic stopwatch (`ForegroundAnchor`) to undo
+  clock jumps. On background it checkpoints and drops the anchor; on
+  resume it recovers from saved UTC, then takes a new anchor. Never trust
+  the stopwatch across a background period (it stops in deep sleep).
+- A goal with an active session can't be edited, archived or deleted.
+  Mark as done saves the session's time first, then ends it.
+- Each completed session is celebrated once (last id in preferences, not
+  the schema); sessions of deleted goals are skipped.
+
+## Notifications
+
+- Behind `NotificationService` (fake in tests: `FakeNotificationService`).
+  Android only for now: monochrome `ic_stat_focus`, channel created on each
+  schedule so its name follows the app language.
+- Alerts are inexact by default. Exact only when the user allows
+  `SCHEDULE_EXACT_ALARM` from Settings ("Precise end alerts"). Never
+  declare `USE_EXACT_ALARM`. No foreground service.
+- Permission is asked in context at the first Start, once. The timer must
+  work without it.
+- Notification taps carry `focus:<sessionId>`; they work through the
+  plugin's own intent, not a deep link, so Flutter's release-mode intent
+  verification doesn't affect them.
+
+## Testing notes
+
 - In widget tests, `pump()` without a duration does not run Drift's
-  zero-length stream timers; unmount and `pump(1ms)` before the test ends.
+  zero-length stream timers; use `finishApp(tester, container)` before the
+  test ends.
+- Screens with a running timer never settle: pump fixed durations instead
+  of `pumpAndSettle`. Create database rows in the test zone, not in
+  `runAsync`, and don't `await stream.first` on a Drift stream inside a
+  widget test.
+- Run long test commands with a timeout or watchdog; a hung widget test
+  can outlive `--timeout`.
 
 ## Dates and time
 
@@ -119,7 +173,8 @@ approval.
 4. Reminders
 5. Streak
 6. Onboarding and polish
-7. Release
+7. Release: before submitting, complete the Play Console declaration for
+   `SCHEDULE_EXACT_ALARM` (or remove it), and finalize the application ID.
 
 ## Done means
 
