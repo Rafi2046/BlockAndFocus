@@ -97,7 +97,7 @@ approval.
 4. Reminders
 5. Streak
 6. Onboarding and polish
-7. Release
+7. Release (includes: upgrade Gradle/AGP for newer Java)
 
 ## Done means
 
