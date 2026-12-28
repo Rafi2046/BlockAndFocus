@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:drift/native.dart';
 import 'package:goal_app/core/database/app_database.dart';
+import 'package:goal_app/core/error/error_reporter.dart';
 import 'package:goal_app/core/l10n/l10n.dart';
 import 'package:goal_app/core/settings/locale_controller.dart';
 import 'package:goal_app/core/settings/settings_repository.dart';
@@ -20,6 +21,7 @@ Future<ProviderContainer> createTestContainer({
       store ?? InMemorySharedPreferencesAsync.empty();
   final prefs = await SettingsRepository.open();
   final container = ProviderContainer(
+    retry: noAutomaticRetry,
     overrides: [
       sharedPreferencesProvider.overrideWithValue(prefs),
       appDatabaseProvider.overrideWith((ref) {

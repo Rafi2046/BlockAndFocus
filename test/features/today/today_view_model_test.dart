@@ -3,6 +3,7 @@ import 'package:drift/native.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:goal_app/core/database/app_database.dart';
+import 'package:goal_app/core/error/error_reporter.dart';
 import 'package:goal_app/core/error/result.dart';
 import 'package:goal_app/core/time/clock.dart';
 import 'package:goal_app/core/time/current_date_provider.dart';
@@ -26,6 +27,7 @@ void main() {
   setUp(() {
     clock = FakeClock(DateTime(2026, 12, 28, 21));
     container = ProviderContainer(
+      retry: noAutomaticRetry,
       overrides: [
         clockProvider.overrideWithValue(clock),
         appDatabaseProvider.overrideWith((ref) {

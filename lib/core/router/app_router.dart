@@ -4,21 +4,34 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../features/gallery/views/gallery_screen.dart';
+import '../../features/goals/views/goal_editor_screen.dart';
 import '../../features/settings/views/settings_screen.dart';
 import '../../features/streak/views/streak_screen.dart';
 import '../../features/today/views/today_screen.dart';
 import 'app_shell.dart';
 import 'routes.dart';
 
+/// Full-screen routes (editor, details) cover the tab bar.
+final GlobalKey<NavigatorState> rootNavigatorKey = GlobalKey<NavigatorState>();
+
 final appRouterProvider = Provider<GoRouter>((ref) {
   final router = GoRouter(
+    navigatorKey: rootNavigatorKey,
     initialLocation: Routes.today,
     debugLogDiagnostics: kDebugMode,
     routes: [
       StatefulShellRoute.indexedStack(
         builder: (context, state, shell) => AppShell(navigationShell: shell),
         branches: [
-          _branch(Routes.today, const TodayScreen()),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: Routes.today,
+                builder: (context, state) => const TodayScreen(),
+                routes: goalRoutes,
+              ),
+            ],
+          ),
           _branch(Routes.streak, const StreakScreen()),
           _branch(Routes.settings, const SettingsScreen()),
         ],
@@ -33,6 +46,21 @@ final appRouterProvider = Provider<GoRouter>((ref) {
   ref.onDispose(router.dispose);
   return router;
 });
+
+/// Goal screens, nested under Today so its tab stays selected.
+final List<RouteBase> goalRoutes = [
+  GoRoute(
+    path: 'goal/new',
+    parentNavigatorKey: rootNavigatorKey,
+    builder: (context, state) => const GoalEditorScreen(),
+  ),
+  GoRoute(
+    path: 'goal/:id/edit',
+    parentNavigatorKey: rootNavigatorKey,
+    builder: (context, state) =>
+        GoalEditorScreen(goalId: int.parse(state.pathParameters['id']!)),
+  ),
+];
 
 StatefulShellBranch _branch(String path, Widget screen) {
   return StatefulShellBranch(

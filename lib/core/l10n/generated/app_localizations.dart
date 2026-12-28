@@ -523,6 +523,402 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You showed up. See you tomorrow.'**
   String get todayAllDoneMessage;
+
+  /// No description provided for @editorNewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New goal'**
+  String get editorNewTitle;
+
+  /// No description provided for @editorEditTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit goal'**
+  String get editorEditTitle;
+
+  /// No description provided for @editorSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get editorSave;
+
+  /// No description provided for @editorPresets.
+  ///
+  /// In en, this message translates to:
+  /// **'Start from'**
+  String get editorPresets;
+
+  /// No description provided for @presetRead.
+  ///
+  /// In en, this message translates to:
+  /// **'Read'**
+  String get presetRead;
+
+  /// No description provided for @presetLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Learn a language'**
+  String get presetLanguage;
+
+  /// No description provided for @presetExercise.
+  ///
+  /// In en, this message translates to:
+  /// **'Exercise'**
+  String get presetExercise;
+
+  /// No description provided for @presetStudy.
+  ///
+  /// In en, this message translates to:
+  /// **'Study'**
+  String get presetStudy;
+
+  /// No description provided for @fieldTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal'**
+  String get fieldTitle;
+
+  /// No description provided for @fieldTitleHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Read a book'**
+  String get fieldTitleHint;
+
+  /// No description provided for @fieldIcon.
+  ///
+  /// In en, this message translates to:
+  /// **'Icon'**
+  String get fieldIcon;
+
+  /// No description provided for @fieldColor.
+  ///
+  /// In en, this message translates to:
+  /// **'Color'**
+  String get fieldColor;
+
+  /// No description provided for @fieldMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily target'**
+  String get fieldMinutes;
+
+  /// No description provided for @fieldDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeat on'**
+  String get fieldDays;
+
+  /// No description provided for @minutesCustom.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom'**
+  String get minutesCustom;
+
+  /// No description provided for @minutesCustomLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Minutes'**
+  String get minutesCustomLabel;
+
+  /// No description provided for @errorTitleEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Give your goal a name.'**
+  String get errorTitleEmpty;
+
+  /// No description provided for @errorTitleTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Use {max} characters or fewer.'**
+  String errorTitleTooLong(int max);
+
+  /// No description provided for @errorMinutesRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose between {min} and {max} minutes.'**
+  String errorMinutesRange(int min, int max);
+
+  /// No description provided for @errorNoDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick at least one day.'**
+  String get errorNoDays;
+
+  /// No description provided for @titleCounter.
+  ///
+  /// In en, this message translates to:
+  /// **'{count}/{max}'**
+  String titleCounter(int count, int max);
+
+  /// No description provided for @discardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard changes?'**
+  String get discardTitle;
+
+  /// No description provided for @discardBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your edits to this goal won\'t be saved.'**
+  String get discardBody;
+
+  /// No description provided for @discardConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard'**
+  String get discardConfirm;
+
+  /// No description provided for @keepEditing.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep editing'**
+  String get keepEditing;
+
+  /// No description provided for @selectedLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Selected'**
+  String get selectedLabel;
+
+  /// No description provided for @iconBook.
+  ///
+  /// In en, this message translates to:
+  /// **'Book'**
+  String get iconBook;
+
+  /// No description provided for @iconLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get iconLanguage;
+
+  /// No description provided for @iconExercise.
+  ///
+  /// In en, this message translates to:
+  /// **'Exercise'**
+  String get iconExercise;
+
+  /// No description provided for @iconStudy.
+  ///
+  /// In en, this message translates to:
+  /// **'Study'**
+  String get iconStudy;
+
+  /// No description provided for @iconMeditate.
+  ///
+  /// In en, this message translates to:
+  /// **'Meditate'**
+  String get iconMeditate;
+
+  /// No description provided for @iconWater.
+  ///
+  /// In en, this message translates to:
+  /// **'Water'**
+  String get iconWater;
+
+  /// No description provided for @iconMusic.
+  ///
+  /// In en, this message translates to:
+  /// **'Music'**
+  String get iconMusic;
+
+  /// No description provided for @iconCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Code'**
+  String get iconCode;
+
+  /// No description provided for @iconWrite.
+  ///
+  /// In en, this message translates to:
+  /// **'Write'**
+  String get iconWrite;
+
+  /// No description provided for @iconWalk.
+  ///
+  /// In en, this message translates to:
+  /// **'Walk'**
+  String get iconWalk;
+
+  /// No description provided for @iconArt.
+  ///
+  /// In en, this message translates to:
+  /// **'Art'**
+  String get iconArt;
+
+  /// No description provided for @iconSleep.
+  ///
+  /// In en, this message translates to:
+  /// **'Sleep'**
+  String get iconSleep;
+
+  /// No description provided for @colorTerracotta.
+  ///
+  /// In en, this message translates to:
+  /// **'Terracotta'**
+  String get colorTerracotta;
+
+  /// No description provided for @colorHoney.
+  ///
+  /// In en, this message translates to:
+  /// **'Honey'**
+  String get colorHoney;
+
+  /// No description provided for @colorSage.
+  ///
+  /// In en, this message translates to:
+  /// **'Sage'**
+  String get colorSage;
+
+  /// No description provided for @colorTeal.
+  ///
+  /// In en, this message translates to:
+  /// **'Teal'**
+  String get colorTeal;
+
+  /// No description provided for @colorSky.
+  ///
+  /// In en, this message translates to:
+  /// **'Sky'**
+  String get colorSky;
+
+  /// No description provided for @colorSlate.
+  ///
+  /// In en, this message translates to:
+  /// **'Slate'**
+  String get colorSlate;
+
+  /// No description provided for @detailsLastSevenDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Last 7 days'**
+  String get detailsLastSevenDays;
+
+  /// No description provided for @detailsRepeat.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeats'**
+  String get detailsRepeat;
+
+  /// No description provided for @everyDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Every day'**
+  String get everyDay;
+
+  /// No description provided for @goalArchive.
+  ///
+  /// In en, this message translates to:
+  /// **'Archive'**
+  String get goalArchive;
+
+  /// No description provided for @goalRestore.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore'**
+  String get goalRestore;
+
+  /// No description provided for @goalDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete goal'**
+  String get goalDelete;
+
+  /// No description provided for @goalEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get goalEdit;
+
+  /// No description provided for @deleteGoalTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this goal?'**
+  String get deleteGoalTitle;
+
+  /// No description provided for @deleteGoalBody.
+  ///
+  /// In en, this message translates to:
+  /// **'It disappears from your lists. Its history stays, so your streak stays accurate.'**
+  String get deleteGoalBody;
+
+  /// No description provided for @goalArchivedNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal archived'**
+  String get goalArchivedNotice;
+
+  /// No description provided for @goalRestoredNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal restored'**
+  String get goalRestoredNotice;
+
+  /// No description provided for @goalDeletedNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal deleted'**
+  String get goalDeletedNotice;
+
+  /// No description provided for @archivedEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No archived goals'**
+  String get archivedEmptyTitle;
+
+  /// No description provided for @archivedEmptyMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Goals you archive rest here. Restore one any time.'**
+  String get archivedEmptyMessage;
+
+  /// No description provided for @archivedBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Archived'**
+  String get archivedBadge;
+
+  /// No description provided for @statusCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get statusCompleted;
+
+  /// No description provided for @statusMissed.
+  ///
+  /// In en, this message translates to:
+  /// **'Missed'**
+  String get statusMissed;
+
+  /// No description provided for @statusPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Not done yet'**
+  String get statusPending;
+
+  /// No description provided for @statusRestDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Rest day'**
+  String get statusRestDay;
+
+  /// No description provided for @statusBeforeStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Before start'**
+  String get statusBeforeStart;
+
+  /// No description provided for @statusNoRecord.
+  ///
+  /// In en, this message translates to:
+  /// **'No record'**
+  String get statusNoRecord;
+
+  /// No description provided for @dayStatusLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{day}: {status}'**
+  String dayStatusLabel(String day, String status);
 }
 
 class _AppLocalizationsDelegate

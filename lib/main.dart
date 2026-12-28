@@ -23,6 +23,7 @@ Future<void> main() async {
   runApp(
     ProviderScope(
       observers: const [ProviderErrorLogger(reporter)],
+      retry: noAutomaticRetry,
       overrides: [
         sharedPreferencesProvider.overrideWithValue(prefs),
         errorReporterProvider.overrideWithValue(reporter),

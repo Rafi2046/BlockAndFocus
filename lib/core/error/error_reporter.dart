@@ -34,6 +34,10 @@ final errorReporterProvider = Provider<ErrorReporter>(
   (ref) => const ErrorReporter(),
 );
 
+/// Riverpod 3 retries failed providers automatically. Every screen offers an
+/// explicit "Try again" instead, so automatic retry is off.
+Duration? noAutomaticRetry(int retryCount, Object error) => null;
+
 /// Logs every provider that fails, so errors inside ViewModels are never
 /// silently swallowed by `AsyncValue`.
 final class ProviderErrorLogger extends ProviderObserver {

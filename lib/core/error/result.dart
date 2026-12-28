@@ -22,6 +22,12 @@ sealed class Result<T> {
     }
   }
 
+  /// Transforms a success value; failures pass through.
+  Result<R> map<R>(R Function(T value) transform) => switch (this) {
+    Ok(:final value) => Ok(transform(value)),
+    Err(:final failure) => Err(failure),
+  };
+
   R when<R>({
     required R Function(T value) ok,
     required R Function(Failure failure) err,

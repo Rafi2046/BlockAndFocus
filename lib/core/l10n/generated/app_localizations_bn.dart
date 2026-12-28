@@ -268,4 +268,234 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get todayAllDoneMessage => 'আপনি লেগে ছিলেন। কাল আবার দেখা হবে।';
+
+  @override
+  String get editorNewTitle => 'নতুন লক্ষ্য';
+
+  @override
+  String get editorEditTitle => 'লক্ষ্য সম্পাদনা';
+
+  @override
+  String get editorSave => 'সংরক্ষণ করুন';
+
+  @override
+  String get editorPresets => 'যেখান থেকে শুরু';
+
+  @override
+  String get presetRead => 'বই পড়া';
+
+  @override
+  String get presetLanguage => 'ভাষা শেখা';
+
+  @override
+  String get presetExercise => 'ব্যায়াম';
+
+  @override
+  String get presetStudy => 'পড়াশোনা';
+
+  @override
+  String get fieldTitle => 'লক্ষ্য';
+
+  @override
+  String get fieldTitleHint => 'যেমন: বই পড়া';
+
+  @override
+  String get fieldIcon => 'আইকন';
+
+  @override
+  String get fieldColor => 'রং';
+
+  @override
+  String get fieldMinutes => 'দৈনিক লক্ষ্য';
+
+  @override
+  String get fieldDays => 'যেসব দিনে';
+
+  @override
+  String get minutesCustom => 'নিজে লিখুন';
+
+  @override
+  String get minutesCustomLabel => 'মিনিট';
+
+  @override
+  String get errorTitleEmpty => 'লক্ষ্যের একটি নাম দিন।';
+
+  @override
+  String errorTitleTooLong(int max) {
+    final intl.NumberFormat maxNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String maxString = maxNumberFormat.format(max);
+
+    return '$maxStringটি অক্ষরের মধ্যে লিখুন।';
+  }
+
+  @override
+  String errorMinutesRange(int min, int max) {
+    final intl.NumberFormat minNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String minString = minNumberFormat.format(min);
+    final intl.NumberFormat maxNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String maxString = maxNumberFormat.format(max);
+
+    return '$minString থেকে $maxString মিনিটের মধ্যে বেছে নিন।';
+  }
+
+  @override
+  String get errorNoDays => 'অন্তত একটি দিন বেছে নিন।';
+
+  @override
+  String titleCounter(int count, int max) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+    final intl.NumberFormat maxNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String maxString = maxNumberFormat.format(max);
+
+    return '$countString/$maxString';
+  }
+
+  @override
+  String get discardTitle => 'পরিবর্তনগুলো বাদ দেবেন?';
+
+  @override
+  String get discardBody => 'এই লক্ষ্যে করা পরিবর্তনগুলো সংরক্ষণ হবে না।';
+
+  @override
+  String get discardConfirm => 'বাদ দিন';
+
+  @override
+  String get keepEditing => 'সম্পাদনা চালিয়ে যান';
+
+  @override
+  String get selectedLabel => 'নির্বাচিত';
+
+  @override
+  String get iconBook => 'বই';
+
+  @override
+  String get iconLanguage => 'ভাষা';
+
+  @override
+  String get iconExercise => 'ব্যায়াম';
+
+  @override
+  String get iconStudy => 'পড়াশোনা';
+
+  @override
+  String get iconMeditate => 'ধ্যান';
+
+  @override
+  String get iconWater => 'পানি';
+
+  @override
+  String get iconMusic => 'গান';
+
+  @override
+  String get iconCode => 'কোড';
+
+  @override
+  String get iconWrite => 'লেখা';
+
+  @override
+  String get iconWalk => 'হাঁটা';
+
+  @override
+  String get iconArt => 'আঁকা';
+
+  @override
+  String get iconSleep => 'ঘুম';
+
+  @override
+  String get colorTerracotta => 'পোড়ামাটি';
+
+  @override
+  String get colorHoney => 'মধু';
+
+  @override
+  String get colorSage => 'সেজ';
+
+  @override
+  String get colorTeal => 'টিল';
+
+  @override
+  String get colorSky => 'আকাশি';
+
+  @override
+  String get colorSlate => 'স্লেট';
+
+  @override
+  String get detailsLastSevenDays => 'গত ৭ দিন';
+
+  @override
+  String get detailsRepeat => 'যেসব দিনে';
+
+  @override
+  String get everyDay => 'প্রতিদিন';
+
+  @override
+  String get goalArchive => 'আর্কাইভ করুন';
+
+  @override
+  String get goalRestore => 'ফিরিয়ে আনুন';
+
+  @override
+  String get goalDelete => 'লক্ষ্য মুছে ফেলুন';
+
+  @override
+  String get goalEdit => 'সম্পাদনা';
+
+  @override
+  String get deleteGoalTitle => 'এই লক্ষ্যটি মুছে ফেলবেন?';
+
+  @override
+  String get deleteGoalBody =>
+      'এটি আপনার তালিকা থেকে সরে যাবে। ইতিহাস থেকে যাবে, তাই আপনার স্ট্রিক ঠিক থাকবে।';
+
+  @override
+  String get goalArchivedNotice => 'লক্ষ্য আর্কাইভ করা হয়েছে';
+
+  @override
+  String get goalRestoredNotice => 'লক্ষ্য ফিরিয়ে আনা হয়েছে';
+
+  @override
+  String get goalDeletedNotice => 'লক্ষ্য মুছে ফেলা হয়েছে';
+
+  @override
+  String get archivedEmptyTitle => 'কোনো আর্কাইভ করা লক্ষ্য নেই';
+
+  @override
+  String get archivedEmptyMessage =>
+      'আর্কাইভ করা লক্ষ্যগুলো এখানে থাকে। যেকোনো সময় ফিরিয়ে আনতে পারবেন।';
+
+  @override
+  String get archivedBadge => 'আর্কাইভ করা';
+
+  @override
+  String get statusCompleted => 'সম্পন্ন';
+
+  @override
+  String get statusMissed => 'বাদ পড়েছে';
+
+  @override
+  String get statusPending => 'এখনও বাকি';
+
+  @override
+  String get statusRestDay => 'বিশ্রামের দিন';
+
+  @override
+  String get statusBeforeStart => 'শুরুর আগে';
+
+  @override
+  String get statusNoRecord => 'কোনো রেকর্ড নেই';
+
+  @override
+  String dayStatusLabel(String day, String status) {
+    return '$day: $status';
+  }
 }

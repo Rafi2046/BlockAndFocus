@@ -271,4 +271,234 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get todayAllDoneMessage => 'You showed up. See you tomorrow.';
+
+  @override
+  String get editorNewTitle => 'New goal';
+
+  @override
+  String get editorEditTitle => 'Edit goal';
+
+  @override
+  String get editorSave => 'Save';
+
+  @override
+  String get editorPresets => 'Start from';
+
+  @override
+  String get presetRead => 'Read';
+
+  @override
+  String get presetLanguage => 'Learn a language';
+
+  @override
+  String get presetExercise => 'Exercise';
+
+  @override
+  String get presetStudy => 'Study';
+
+  @override
+  String get fieldTitle => 'Goal';
+
+  @override
+  String get fieldTitleHint => 'e.g. Read a book';
+
+  @override
+  String get fieldIcon => 'Icon';
+
+  @override
+  String get fieldColor => 'Color';
+
+  @override
+  String get fieldMinutes => 'Daily target';
+
+  @override
+  String get fieldDays => 'Repeat on';
+
+  @override
+  String get minutesCustom => 'Custom';
+
+  @override
+  String get minutesCustomLabel => 'Minutes';
+
+  @override
+  String get errorTitleEmpty => 'Give your goal a name.';
+
+  @override
+  String errorTitleTooLong(int max) {
+    final intl.NumberFormat maxNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String maxString = maxNumberFormat.format(max);
+
+    return 'Use $maxString characters or fewer.';
+  }
+
+  @override
+  String errorMinutesRange(int min, int max) {
+    final intl.NumberFormat minNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String minString = minNumberFormat.format(min);
+    final intl.NumberFormat maxNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String maxString = maxNumberFormat.format(max);
+
+    return 'Choose between $minString and $maxString minutes.';
+  }
+
+  @override
+  String get errorNoDays => 'Pick at least one day.';
+
+  @override
+  String titleCounter(int count, int max) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+    final intl.NumberFormat maxNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String maxString = maxNumberFormat.format(max);
+
+    return '$countString/$maxString';
+  }
+
+  @override
+  String get discardTitle => 'Discard changes?';
+
+  @override
+  String get discardBody => 'Your edits to this goal won\'t be saved.';
+
+  @override
+  String get discardConfirm => 'Discard';
+
+  @override
+  String get keepEditing => 'Keep editing';
+
+  @override
+  String get selectedLabel => 'Selected';
+
+  @override
+  String get iconBook => 'Book';
+
+  @override
+  String get iconLanguage => 'Language';
+
+  @override
+  String get iconExercise => 'Exercise';
+
+  @override
+  String get iconStudy => 'Study';
+
+  @override
+  String get iconMeditate => 'Meditate';
+
+  @override
+  String get iconWater => 'Water';
+
+  @override
+  String get iconMusic => 'Music';
+
+  @override
+  String get iconCode => 'Code';
+
+  @override
+  String get iconWrite => 'Write';
+
+  @override
+  String get iconWalk => 'Walk';
+
+  @override
+  String get iconArt => 'Art';
+
+  @override
+  String get iconSleep => 'Sleep';
+
+  @override
+  String get colorTerracotta => 'Terracotta';
+
+  @override
+  String get colorHoney => 'Honey';
+
+  @override
+  String get colorSage => 'Sage';
+
+  @override
+  String get colorTeal => 'Teal';
+
+  @override
+  String get colorSky => 'Sky';
+
+  @override
+  String get colorSlate => 'Slate';
+
+  @override
+  String get detailsLastSevenDays => 'Last 7 days';
+
+  @override
+  String get detailsRepeat => 'Repeats';
+
+  @override
+  String get everyDay => 'Every day';
+
+  @override
+  String get goalArchive => 'Archive';
+
+  @override
+  String get goalRestore => 'Restore';
+
+  @override
+  String get goalDelete => 'Delete goal';
+
+  @override
+  String get goalEdit => 'Edit';
+
+  @override
+  String get deleteGoalTitle => 'Delete this goal?';
+
+  @override
+  String get deleteGoalBody =>
+      'It disappears from your lists. Its history stays, so your streak stays accurate.';
+
+  @override
+  String get goalArchivedNotice => 'Goal archived';
+
+  @override
+  String get goalRestoredNotice => 'Goal restored';
+
+  @override
+  String get goalDeletedNotice => 'Goal deleted';
+
+  @override
+  String get archivedEmptyTitle => 'No archived goals';
+
+  @override
+  String get archivedEmptyMessage =>
+      'Goals you archive rest here. Restore one any time.';
+
+  @override
+  String get archivedBadge => 'Archived';
+
+  @override
+  String get statusCompleted => 'Done';
+
+  @override
+  String get statusMissed => 'Missed';
+
+  @override
+  String get statusPending => 'Not done yet';
+
+  @override
+  String get statusRestDay => 'Rest day';
+
+  @override
+  String get statusBeforeStart => 'Before start';
+
+  @override
+  String get statusNoRecord => 'No record';
+
+  @override
+  String dayStatusLabel(String day, String status) {
+    return '$day: $status';
+  }
 }
