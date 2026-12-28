@@ -155,5 +155,7 @@
   "statusBeforeStart": "Before start",
   "statusNoRecord": "No record",
   "dayStatusLabel": "{day}: {status}",
-  "@dayStatusLabel": {"placeholders": {"day": {"type": "String"}, "status": {"type": "String"}}}
+  "@dayStatusLabel": {"placeholders": {"day": {"type": "String"}, "status": {"type": "String"}}},
+  "repeatsOn": "Repeats: {days}",
+  "@repeatsOn": {"placeholders": {"days": {"type": "String"}}}
 }

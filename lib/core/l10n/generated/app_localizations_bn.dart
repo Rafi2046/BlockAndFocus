@@ -498,4 +498,9 @@ class AppLocalizationsBn extends AppLocalizations {
   String dayStatusLabel(String day, String status) {
     return '$day: $status';
   }
+
+  @override
+  String repeatsOn(String days) {
+    return 'যেসব দিনে: $days';
+  }
 }

@@ -143,5 +143,6 @@
   "statusRestDay": "বিশ্রামের দিন",
   "statusBeforeStart": "শুরুর আগে",
   "statusNoRecord": "কোনো রেকর্ড নেই",
-  "dayStatusLabel": "{day}: {status}"
+  "dayStatusLabel": "{day}: {status}",
+  "repeatsOn": "যেসব দিনে: {days}"
 }

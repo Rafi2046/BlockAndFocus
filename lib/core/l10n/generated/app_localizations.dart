@@ -919,6 +919,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{day}: {status}'**
   String dayStatusLabel(String day, String status);
+
+  /// No description provided for @repeatsOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeats: {days}'**
+  String repeatsOn(String days);
 }
 
 class _AppLocalizationsDelegate

@@ -32,10 +32,11 @@ Stream<R> combineLatest2<A, B, R>(
         emit();
       }, onError: controller.addError);
     },
-    onCancel: () async {
-      await subA?.cancel();
-      await subB?.cancel();
-    },
+    // Cancel both at once, so neither waits on the other's cleanup.
+    onCancel: () => Future.wait([
+      if (subA case final sub?) sub.cancel(),
+      if (subB case final sub?) sub.cancel(),
+    ]),
   );
   return controller.stream;
 }

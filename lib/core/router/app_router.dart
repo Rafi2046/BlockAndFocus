@@ -4,6 +4,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../features/gallery/views/gallery_screen.dart';
+import '../../features/goals/views/archived_goals_screen.dart';
+import '../../features/goals/views/goal_details_screen.dart';
 import '../../features/goals/views/goal_editor_screen.dart';
 import '../../features/settings/views/settings_screen.dart';
 import '../../features/streak/views/streak_screen.dart';
@@ -53,6 +55,17 @@ final List<RouteBase> goalRoutes = [
     path: 'goal/new',
     parentNavigatorKey: rootNavigatorKey,
     builder: (context, state) => const GoalEditorScreen(),
+  ),
+  GoRoute(
+    path: 'archived',
+    parentNavigatorKey: rootNavigatorKey,
+    builder: (context, state) => const ArchivedGoalsScreen(),
+  ),
+  GoRoute(
+    path: 'goal/:id',
+    parentNavigatorKey: rootNavigatorKey,
+    builder: (context, state) =>
+        GoalDetailsScreen(goalId: int.parse(state.pathParameters['id']!)),
   ),
   GoRoute(
     path: 'goal/:id/edit',

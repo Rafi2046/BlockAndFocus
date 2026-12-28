@@ -501,4 +501,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String dayStatusLabel(String day, String status) {
     return '$day: $status';
   }
+
+  @override
+  String repeatsOn(String days) {
+    return 'Repeats: $days';
+  }
 }
