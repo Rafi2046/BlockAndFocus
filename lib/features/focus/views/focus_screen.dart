@@ -7,8 +7,10 @@ import '../../../core/l10n/l10n.dart';
 import '../../../core/widgets/error_state.dart';
 import '../../../core/widgets/loading_state.dart';
 import '../../../core/widgets/result_feedback.dart';
+import '../view_models/celebration_controller.dart';
 import '../view_models/focus_view_model.dart';
 import '../widgets/active_focus_body.dart';
+import '../widgets/completion_celebration.dart';
 import '../widgets/end_session_sheet.dart';
 import '../widgets/finished_focus_body.dart';
 
@@ -22,6 +24,7 @@ class FocusScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final focus = ref.watch(focusViewModelProvider(sessionId));
     final vm = ref.read(focusViewModelProvider(sessionId).notifier);
+    final celebrations = ref.read(celebrationControllerProvider.notifier);
     void close() => Navigator.of(context).maybePop();
 
     Future<void> end() async {
@@ -49,6 +52,12 @@ class FocusScreen extends ConsumerWidget {
         AsyncData(:final value?) => FinishedFocusBody(
           view: value,
           onDone: close,
+          celebration: (ring) => CompletionCelebration(
+            ring: ring,
+            ringSize: FinishedFocusBody.ringSize,
+            play: !celebrations.isCelebrated(sessionId),
+            onPlayed: () => celebrations.markCelebrated(sessionId),
+          ),
         ),
         AsyncData() => const ErrorState(failure: NotFoundFailure()),
         AsyncError(:final error) => ErrorState(failure: failureFrom(error)),

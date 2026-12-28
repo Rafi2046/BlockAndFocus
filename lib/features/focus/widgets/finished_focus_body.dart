@@ -16,6 +16,8 @@ class FinishedFocusBody extends StatelessWidget {
     this.celebration,
   });
 
+  static const double ringSize = 160;
+
   final FocusView view;
   final VoidCallback onDone;
 
@@ -30,7 +32,7 @@ class FinishedFocusBody extends StatelessWidget {
     final completed = view.session.state == SessionState.completed;
     final ring = ProgressRing(
       value: completed ? 1 : view.session.progressAt(DateTime.now().toUtc()),
-      size: 160,
+      size: ringSize,
       strokeWidth: 10,
       color: completed ? colors.success : colors.textMuted,
       child: Icon(

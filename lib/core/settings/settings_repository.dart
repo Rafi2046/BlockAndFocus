@@ -13,7 +13,19 @@ class SettingsRepository {
 
   static const String themeModeKey = 'theme_mode';
   static const String localeKey = 'locale';
-  static const Set<String> keys = {themeModeKey, localeKey};
+
+  /// Id of the last completed focus session already celebrated.
+  static const String celebratedSessionKey = 'focus_celebrated_session';
+
+  /// Whether the notification permission was already asked in context.
+  static const String notificationsAskedKey = 'notifications_asked';
+
+  static const Set<String> keys = {
+    themeModeKey,
+    localeKey,
+    celebratedSessionKey,
+    notificationsAskedKey,
+  };
 
   /// Reads from the in-memory cache, so it is safe to call during `build`.
   String? read(String key) => _prefs.getString(key);
