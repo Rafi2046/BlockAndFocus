@@ -1,35 +1,23 @@
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../features/focus/view_models/celebration_controller.dart';
+import '../../features/focus/widgets/focus_open_listener.dart';
 import '../../features/focus/widgets/mini_session_bar.dart';
 import '../../features/today/widgets/add_goal_fab.dart';
 import '../l10n/l10n.dart';
-import 'routes.dart';
 
 /// Bottom navigation around the three top-level tabs. Each tab keeps its own
 /// navigation stack.
-class AppShell extends ConsumerWidget {
+class AppShell extends StatelessWidget {
   const AppShell({super.key, required this.navigationShell});
 
   final StatefulNavigationShell navigationShell;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final l10n = context.l10n;
-    // A session completed while the focus view wasn't showing: open it once
-    // so its celebration plays.
-    ref.listen(celebrationControllerProvider, (_, sessionId) {
-      if (sessionId == null) return;
-      final router = GoRouter.of(context);
-      final path = Routes.focus(sessionId);
-      if (router.routerDelegate.currentConfiguration.uri.path != path) {
-        router.push(path);
-      }
-    });
     return Scaffold(
-      body: navigationShell,
+      body: FocusOpenListener(child: navigationShell),
       floatingActionButton: navigationShell.currentIndex == 0
           ? const AddGoalFab()
           : null,

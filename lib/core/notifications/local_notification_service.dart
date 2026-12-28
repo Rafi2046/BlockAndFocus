@@ -63,6 +63,9 @@ final class LocalNotificationService implements NotificationService {
   }
 
   @override
+  Future<bool> canAllowExact() async => _supported && !await canScheduleExact();
+
+  @override
   Future<void> openExactAlarmSettings() async {
     if (!_supported) return;
     await init();

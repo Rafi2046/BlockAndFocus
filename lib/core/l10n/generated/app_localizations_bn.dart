@@ -593,4 +593,38 @@ class AppLocalizationsBn extends AppLocalizations {
   String miniBarOpen(String goal) {
     return 'ফোকাস সেশন খুলুন: $goal';
   }
+
+  @override
+  String get notifChannelName => 'ফোকাস টাইমার';
+
+  @override
+  String get notifChannelDescription => 'ফোকাস সেশন লক্ষ্যে পৌঁছালে জানায়।';
+
+  @override
+  String notifFocusDoneTitle(String goal) {
+    return 'ফোকাস সম্পন্ন: $goal';
+  }
+
+  @override
+  String get notifFocusDoneBody => 'আজকের লক্ষ্য পূরণ হয়েছে। দারুণ!';
+
+  @override
+  String get permTitle => 'সময় শেষ হলে জানাব?';
+
+  @override
+  String get permBody =>
+      'সেশন লক্ষ্যে পৌঁছালে একটি নোটিফিকেশন পাঠাব, অ্যাপ বন্ধ থাকলেও। নোটিফিকেশন ছাড়াও টাইমার চলবে।';
+
+  @override
+  String get permAllow => 'নোটিফিকেশন চালু করুন';
+
+  @override
+  String get permNotNow => 'এখন না';
+
+  @override
+  String get settingsPreciseAlerts => 'সঠিক সময়ে সতর্কবার্তা';
+
+  @override
+  String get settingsPreciseAlertsBody =>
+      'সতর্কবার্তা কয়েক মিনিট দেরিতে আসতে পারে। নির্ভুল অ্যালার্মের অনুমতি দিতে ট্যাপ করুন।';
 }

@@ -43,6 +43,9 @@ final class FakeNotificationService implements NotificationService {
   Future<bool> canScheduleExact() async => exact;
 
   @override
+  Future<bool> canAllowExact() async => !exact;
+
+  @override
   Future<void> openExactAlarmSettings() async => exactSettingsOpened++;
 
   @override

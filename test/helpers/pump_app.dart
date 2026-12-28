@@ -20,6 +20,7 @@ import 'package:shared_preferences_platform_interface/shared_preferences_async_p
 /// Opens real preferences backed by memory. Pass [store] to seed or fail.
 Future<ProviderContainer> createTestContainer({
   InMemorySharedPreferencesAsync? store,
+  FakeNotificationService? notifications,
   List<Override> overrides = const [],
 }) async {
   SharedPreferencesAsyncPlatform.instance =
@@ -29,7 +30,9 @@ Future<ProviderContainer> createTestContainer({
     retry: noAutomaticRetry,
     overrides: [
       sharedPreferencesProvider.overrideWithValue(prefs),
-      notificationServiceProvider.overrideWithValue(FakeNotificationService()),
+      notificationServiceProvider.overrideWithValue(
+        notifications ?? FakeNotificationService(),
+      ),
       // The supervisor would compare the fake wall clock with a real
       // stopwatch and "see" clock jumps; it has its own tests.
       sessionCheckIntervalProvider.overrideWithValue(const Duration(days: 1)),

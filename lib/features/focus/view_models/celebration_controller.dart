@@ -4,11 +4,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/settings/settings_repository.dart';
 import '../../goals/data/goal_repository.dart';
 import '../data/focus_session_repository.dart';
+import 'focus_open_requests.dart';
 import 'session_supervisor.dart';
 
 /// The id of a completed session still waiting for its celebration, or
 /// null. Each completed session is celebrated once: where it completed if
-/// the focus view was open, otherwise on the next open of the app. Sessions
+/// the focus view was open, otherwise on the next open of the app (the
+/// focus view is opened for it through [FocusOpenRequests]). Sessions
 /// whose goal was deleted are skipped.
 class CelebrationController extends Notifier<int?> {
   SettingsRepository get _settings => ref.read(settingsRepositoryProvider);
@@ -48,6 +50,7 @@ class CelebrationController extends Notifier<int?> {
       return;
     }
     state = last.id;
+    ref.read(focusOpenRequestsProvider.notifier).request(last.id);
   }
 
   Future<void> markCelebrated(int sessionId) async {

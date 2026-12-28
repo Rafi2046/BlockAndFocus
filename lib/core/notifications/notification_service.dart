@@ -44,6 +44,10 @@ abstract interface class NotificationService {
   /// on Android versions without a runtime permission.
   Future<bool> requestPermission();
 
+  /// Whether the user could allow exact alerts that are not allowed yet:
+  /// true only where exact alarms need the user's permission.
+  Future<bool> canAllowExact();
+
   /// Whether alerts can fire at an exact time. When false, alerts are
   /// scheduled inexactly and may arrive a few minutes late.
   Future<bool> canScheduleExact();

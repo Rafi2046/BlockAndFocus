@@ -185,5 +185,16 @@
   "conflictReturn": "Go back to it",
   "conflictEndAndStart": "End it and start this",
   "miniBarOpen": "Open focus session: {goal}",
-  "@miniBarOpen": {"placeholders": {"goal": {"type": "String"}}}
+  "@miniBarOpen": {"placeholders": {"goal": {"type": "String"}}},
+  "notifChannelName": "Focus timer",
+  "notifChannelDescription": "Tells you when a focus session reaches its target.",
+  "notifFocusDoneTitle": "Focus complete: {goal}",
+  "@notifFocusDoneTitle": {"placeholders": {"goal": {"type": "String"}}},
+  "notifFocusDoneBody": "You reached today's target. Nice work.",
+  "permTitle": "Get a heads-up when time's up?",
+  "permBody": "We'll send one notification when your session reaches its target, even if the app is closed. The timer works either way.",
+  "permAllow": "Allow notifications",
+  "permNotNow": "Not now",
+  "settingsPreciseAlerts": "Precise end alerts",
+  "settingsPreciseAlertsBody": "Alerts may arrive a few minutes late. Tap to allow exact alarms."
 }

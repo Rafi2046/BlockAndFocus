@@ -6,6 +6,7 @@ import '../../../core/l10n/l10n.dart';
 import '../../../core/router/routes.dart';
 import '../../../core/theme/theme_context.dart';
 import '../widgets/language_selector.dart';
+import '../widgets/precise_alerts_tile.dart';
 import '../widgets/settings_section.dart';
 import '../widgets/theme_selector.dart';
 
@@ -28,6 +29,7 @@ class SettingsScreen extends StatelessWidget {
             title: l10n.settingsLanguage,
             child: const LanguageSelector(),
           ),
+          const PreciseAlertsTile(),
           if (kDebugMode)
             ListTile(
               leading: const Icon(Icons.widgets_outlined),

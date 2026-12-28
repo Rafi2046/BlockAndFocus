@@ -168,5 +168,15 @@
   "conflictBody": "“{goal}” চলছে। সেখানে ফিরে যান, অথবা সেটি শেষ করে এটি শুরু করুন।",
   "conflictReturn": "সেখানে ফিরে যান",
   "conflictEndAndStart": "সেটি শেষ করে এটি শুরু করুন",
-  "miniBarOpen": "ফোকাস সেশন খুলুন: {goal}"
+  "miniBarOpen": "ফোকাস সেশন খুলুন: {goal}",
+  "notifChannelName": "ফোকাস টাইমার",
+  "notifChannelDescription": "ফোকাস সেশন লক্ষ্যে পৌঁছালে জানায়।",
+  "notifFocusDoneTitle": "ফোকাস সম্পন্ন: {goal}",
+  "notifFocusDoneBody": "আজকের লক্ষ্য পূরণ হয়েছে। দারুণ!",
+  "permTitle": "সময় শেষ হলে জানাব?",
+  "permBody": "সেশন লক্ষ্যে পৌঁছালে একটি নোটিফিকেশন পাঠাব, অ্যাপ বন্ধ থাকলেও। নোটিফিকেশন ছাড়াও টাইমার চলবে।",
+  "permAllow": "নোটিফিকেশন চালু করুন",
+  "permNotNow": "এখন না",
+  "settingsPreciseAlerts": "সঠিক সময়ে সতর্কবার্তা",
+  "settingsPreciseAlertsBody": "সতর্কবার্তা কয়েক মিনিট দেরিতে আসতে পারে। নির্ভুল অ্যালার্মের অনুমতি দিতে ট্যাপ করুন।"
 }

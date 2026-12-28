@@ -9,6 +9,7 @@ import 'package:goal_app/features/today/widgets/goal_card.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../helpers/fake_clock.dart';
+import '../../helpers/fake_notification_service.dart';
 import '../../helpers/pump_app.dart';
 
 void main() {
@@ -17,6 +18,7 @@ void main() {
     tester.view.devicePixelRatio = 3;
     addTearDown(tester.view.reset);
     final container = await createTestContainer(
+      notifications: FakeNotificationService(enabled: true),
       overrides: [
         clockProvider.overrideWithValue(FakeClock(DateTime(2026, 12, 28, 9))),
       ],

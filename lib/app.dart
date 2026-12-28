@@ -6,15 +6,22 @@ import 'core/router/app_router.dart';
 import 'core/settings/locale_controller.dart';
 import 'core/settings/theme_mode_controller.dart';
 import 'core/theme/app_theme.dart';
+import 'features/focus/view_models/celebration_controller.dart';
+import 'features/focus/view_models/notification_taps.dart';
 import 'features/focus/view_models/session_supervisor.dart';
+import 'features/focus/view_models/timer_alerts.dart';
 
 class GoalApp extends ConsumerWidget {
   const GoalApp({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    // Keeps the active focus session checked for its whole lifetime.
+    // Kept alive for the app's lifetime: the active session's checks, its
+    // end alert, notification taps and pending celebrations.
     ref.listen(sessionSupervisorProvider, (_, _) {});
+    ref.listen(timerAlertsProvider, (_, _) {});
+    ref.listen(notificationTapsProvider, (_, _) {});
+    ref.listen(celebrationControllerProvider, (_, _) {});
     return MaterialApp.router(
       onGenerateTitle: (context) => context.l10n.appTitle,
       debugShowCheckedModeBanner: false,

@@ -597,4 +597,39 @@ class AppLocalizationsEn extends AppLocalizations {
   String miniBarOpen(String goal) {
     return 'Open focus session: $goal';
   }
+
+  @override
+  String get notifChannelName => 'Focus timer';
+
+  @override
+  String get notifChannelDescription =>
+      'Tells you when a focus session reaches its target.';
+
+  @override
+  String notifFocusDoneTitle(String goal) {
+    return 'Focus complete: $goal';
+  }
+
+  @override
+  String get notifFocusDoneBody => 'You reached today\'s target. Nice work.';
+
+  @override
+  String get permTitle => 'Get a heads-up when time\'s up?';
+
+  @override
+  String get permBody =>
+      'We\'ll send one notification when your session reaches its target, even if the app is closed. The timer works either way.';
+
+  @override
+  String get permAllow => 'Allow notifications';
+
+  @override
+  String get permNotNow => 'Not now';
+
+  @override
+  String get settingsPreciseAlerts => 'Precise end alerts';
+
+  @override
+  String get settingsPreciseAlertsBody =>
+      'Alerts may arrive a few minutes late. Tap to allow exact alarms.';
 }

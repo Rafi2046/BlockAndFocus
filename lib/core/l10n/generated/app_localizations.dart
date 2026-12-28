@@ -1069,6 +1069,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Open focus session: {goal}'**
   String miniBarOpen(String goal);
+
+  /// No description provided for @notifChannelName.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus timer'**
+  String get notifChannelName;
+
+  /// No description provided for @notifChannelDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Tells you when a focus session reaches its target.'**
+  String get notifChannelDescription;
+
+  /// No description provided for @notifFocusDoneTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus complete: {goal}'**
+  String notifFocusDoneTitle(String goal);
+
+  /// No description provided for @notifFocusDoneBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You reached today\'s target. Nice work.'**
+  String get notifFocusDoneBody;
+
+  /// No description provided for @permTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Get a heads-up when time\'s up?'**
+  String get permTitle;
+
+  /// No description provided for @permBody.
+  ///
+  /// In en, this message translates to:
+  /// **'We\'ll send one notification when your session reaches its target, even if the app is closed. The timer works either way.'**
+  String get permBody;
+
+  /// No description provided for @permAllow.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow notifications'**
+  String get permAllow;
+
+  /// No description provided for @permNotNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get permNotNow;
+
+  /// No description provided for @settingsPreciseAlerts.
+  ///
+  /// In en, this message translates to:
+  /// **'Precise end alerts'**
+  String get settingsPreciseAlerts;
+
+  /// No description provided for @settingsPreciseAlertsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Alerts may arrive a few minutes late. Tap to allow exact alarms.'**
+  String get settingsPreciseAlertsBody;
 }
 
 class _AppLocalizationsDelegate

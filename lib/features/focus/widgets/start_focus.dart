@@ -6,11 +6,22 @@ import '../../../core/l10n/failure_messages.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../../core/router/routes.dart';
 import '../view_models/focus_launcher.dart';
+import '../view_models/notification_permission.dart';
+import 'notification_permission_sheet.dart';
 import 'session_conflict_sheet.dart';
 
 /// Starts (or returns to) a focus session for [goalId] and opens it,
 /// resolving a conflict with another goal's session first.
 Future<void> startFocus(BuildContext context, WidgetRef ref, int goalId) async {
+  final permission = ref.read(notificationPermissionProvider);
+  if (await permission.shouldAsk()) {
+    if (!context.mounted) return;
+    final allow = await explainNotifications(context);
+    if (!context.mounted) return;
+    // Dismissing the sheet still starts the session; it asks again next time.
+    if (allow != null) await permission.answer(allow: allow);
+    if (!context.mounted) return;
+  }
   final launcher = ref.read(focusLauncherProvider);
   var outcome = await launcher.start(goalId);
   if (!context.mounted) return;
