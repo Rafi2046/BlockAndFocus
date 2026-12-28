@@ -1,5 +1,5 @@
-import 'package:block_and_focus/core/constants/app_strings.dart';
-import 'package:block_and_focus/main.dart';
+import 'package:goal_app/core/constants/app_strings.dart';
+import 'package:goal_app/main.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
