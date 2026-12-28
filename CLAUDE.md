@@ -39,6 +39,23 @@ Use original branding: no Duolingo names, characters or artwork.
 - Views contain no business logic. ViewModels never use `BuildContext`.
 - Offline-first, no login or backend in v1.
 
+## Database and history
+
+- Drift tables live in `lib/core/database`. build_runner is used for Drift
+  only. After a schema change: bump `currentSchemaVersion`, then run
+  `dart run build_runner build --delete-conflicting-outputs` and
+  `dart run drift_dev make-migrations` (exports `drift_schemas/` and the
+  migration test helpers in `test/drift/`).
+- History rules (`features/goals/data/history_sync.dart`): one log per goal
+  per scheduled day. Past pending days become missed; completed rows and
+  recorded minutes are never changed or lost. If the clock goes back
+  (`today <= history_through`), future untouched rows are removed and a
+  missed today returns to pending.
+- `completed_minutes` holds only real tracked minutes. Manual completion
+  sets status and method only; undo is for today's manual completions.
+- In widget tests, `pump()` without a duration does not run Drift's
+  zero-length stream timers; unmount and `pump(1ms)` before the test ends.
+
 ## Dates and time
 
 - Streaks and daily logs use a date-only `LocalDate` value type. Never compare
@@ -67,6 +84,8 @@ Use original branding: no Duolingo names, characters or artwork.
   for streak text and icons on surfaces.
 - Tokens are ThemeExtensions, read via `context.colors`, `.spacing`, `.radii`,
   `.elevation`, `.motion`, `.textStyles` (`core/theme/theme_context.dart`).
+- Goal colors come from `AccentPalette` (`context.accents.of(key)`): a fill
+  for backgrounds and an ink for icons and text, both AA in each theme.
 - Dark mode separates surfaces by tone and `borderSubtle`, not shadow alone.
 - Touch targets at least 48dp. Pass durations through
   `context.motion.resolve(...)` so reduce-motion is respected.
