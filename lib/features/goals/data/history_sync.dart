@@ -16,9 +16,12 @@ import 'mappers.dart';
 ///   applying an edit. Idempotent; never writes before `startDate`.
 /// - Reconcile: if today <= `historyThrough`, the clock went backwards after
 ///   a backfill. Rows after today that are `missed`/`pending` with no
-///   recorded minutes are removed, a `missed` today returns to `pending`, and
-///   `historyThrough` moves back to yesterday. Completed rows and recorded
-///   minutes are never touched.
+///   recorded time and no focus session are removed, a `missed` today
+///   returns to `pending`, and `historyThrough` moves back to yesterday.
+///   Completed rows and recorded time are never touched.
+/// - Focus sessions: a day with an active session stays `pending` during
+///   backfill; ending the session resolves it (see SessionFinalizer).
+///   Recovery runs before this, in the same transaction.
 /// - Today: a scheduled active goal gets a `pending` row for today.
 class HistorySync {
   const HistorySync(this._db);
@@ -57,7 +60,13 @@ class HistorySync {
               l.goalId.equals(goalId) &
               l.date.isBiggerThanValue(todayIso) &
               l.status.isIn(const [_pending, _missed]) &
-              l.completedSeconds.equals(0),
+              l.completedSeconds.equals(0) &
+              notExistsQuery(
+                _db.select(_db.focusSessions)..where(
+                  (s) =>
+                      s.goalId.equalsExp(l.goalId) & s.date.equalsExp(l.date),
+                ),
+              ),
         ))
         .go();
     await (_db.update(logs)..where(
@@ -98,6 +107,15 @@ class HistorySync {
                 l.date.isBetweenValues(
                   from.toIsoString(),
                   yesterday.toIsoString(),
+                ) &
+                // Still being worked on; resolved when the session ends.
+                notExistsQuery(
+                  _db.select(_db.focusSessions)..where(
+                    (s) =>
+                        s.goalId.equalsExp(l.goalId) &
+                        s.date.equalsExp(l.date) &
+                        s.state.isIn(const ['running', 'paused']),
+                  ),
                 ),
           ))
           .write(const DailyLogsCompanion(status: Value(_missed)));

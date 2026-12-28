@@ -8,6 +8,8 @@ import '../../../core/time/clock.dart';
 import '../../../core/time/local_date.dart';
 import '../domain/goal.dart';
 import '../domain/goal_draft.dart';
+import '../../focus/data/session_finalizer.dart';
+import '../../focus/data/session_recovery.dart';
 import 'history_sync.dart';
 import 'mappers.dart';
 import 'today_row_rules.dart';
@@ -16,19 +18,25 @@ import 'today_row_rules.dart';
 /// runs in a transaction and backfills history first, using the goal as it
 /// was before the change.
 class GoalRepository {
-  GoalRepository(this._db, this._clock) : _history = HistorySync(_db);
+  GoalRepository(this._db, this._clock)
+    : _history = HistorySync(_db),
+      _recovery = SessionRecovery(_db, SessionFinalizer(_db));
 
   final AppDatabase _db;
   final Clock _clock;
   final HistorySync _history;
+  final SessionRecovery _recovery;
 
   LocalDate get _today => LocalDate.today(_clock);
   DateTime get _nowUtc => _clock.now().toUtc();
 
-  /// Backfill every active goal and create today's rows. Run on app open
-  /// and whenever the date changes.
-  Future<Result<void>> syncHistory() =>
-      _write(() => _history.syncAllActive(_today));
+  /// Recover the focus session, then backfill every active goal and create
+  /// today's rows. Run on app open, on resume and whenever the date changes.
+  Future<Result<void>> syncHistory() => _write(() async {
+    final today = _today;
+    await _recovery.recover(_nowUtc, today);
+    await _history.syncAllActive(today);
+  });
 
   Stream<List<Goal>> watchActive() =>
       (_db.select(_db.goals)
@@ -78,6 +86,7 @@ class GoalRepository {
     if (!draft.isValid) return const Err(ValidationFailure('draft'));
     return _write(() async {
       final today = _today;
+      await _ensureNoSession(id);
       await _history.syncGoal(await _load(id), today);
       await (_db.update(_db.goals)..where((g) => g.id.equals(id))).write(
         GoalsCompanion(
@@ -96,6 +105,7 @@ class GoalRepository {
 
   Future<Result<void>> archive(int id) => _write(() async {
     final today = _today;
+    await _ensureNoSession(id);
     await _history.syncGoal(await _load(id), today);
     await _setFlag(id, archivedAt: Value(_nowUtc));
     await TodayRowRules(_db).removeUntouchedToday(id, today);
@@ -103,6 +113,7 @@ class GoalRepository {
 
   Future<Result<void>> delete(int id) => _write(() async {
     final today = _today;
+    await _ensureNoSession(id);
     await _history.syncGoal(await _load(id), today);
     await _setFlag(id, deletedAt: Value(_nowUtc));
     await TodayRowRules(_db).removeUntouchedToday(id, today);
@@ -134,6 +145,20 @@ class GoalRepository {
         updatedAt: Value(_nowUtc),
       ),
     );
+  }
+
+  /// Editing, archiving or deleting waits until the goal's session ends.
+  Future<void> _ensureNoSession(int goalId) async {
+    final active =
+        await (_db.select(_db.focusSessions)..where(
+              (s) =>
+                  s.goalId.equals(goalId) &
+                  s.state.isIn(const ['running', 'paused']),
+            ))
+            .getSingleOrNull();
+    if (active != null) {
+      throw FailureException(SessionActiveFailure(goalId));
+    }
   }
 
   Future<Goal> _load(int id) async {
