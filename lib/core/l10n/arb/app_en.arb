@@ -175,5 +175,15 @@
   "focusEndedBody": "Your focus time is saved.",
   "focusForDay": "Counts toward {day}",
   "@focusForDay": {"placeholders": {"day": {"type": "String"}}},
-  "focusClose": "Close"
+  "focusClose": "Close",
+  "goalStart": "Start",
+  "goalContinue": "Continue",
+  "goalBackToSession": "Back to session",
+  "conflictTitle": "A session is already running",
+  "conflictBody": "“{goal}” is in progress. Go back to it, or end it and start this one.",
+  "@conflictBody": {"placeholders": {"goal": {"type": "String"}}},
+  "conflictReturn": "Go back to it",
+  "conflictEndAndStart": "End it and start this",
+  "miniBarOpen": "Open focus session: {goal}",
+  "@miniBarOpen": {"placeholders": {"goal": {"type": "String"}}}
 }

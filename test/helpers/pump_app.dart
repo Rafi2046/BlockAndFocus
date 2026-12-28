@@ -7,6 +7,7 @@ import 'package:goal_app/core/error/error_reporter.dart';
 import 'package:goal_app/core/l10n/l10n.dart';
 import 'package:goal_app/core/notifications/notification_providers.dart';
 import 'package:goal_app/core/settings/locale_controller.dart';
+import 'package:goal_app/features/focus/view_models/session_supervisor.dart';
 import 'package:goal_app/core/settings/settings_repository.dart';
 import 'package:goal_app/core/theme/app_theme.dart';
 import 'package:material_ui/material_ui.dart';
@@ -29,6 +30,9 @@ Future<ProviderContainer> createTestContainer({
     overrides: [
       sharedPreferencesProvider.overrideWithValue(prefs),
       notificationServiceProvider.overrideWithValue(FakeNotificationService()),
+      // The supervisor would compare the fake wall clock with a real
+      // stopwatch and "see" clock jumps; it has its own tests.
+      sessionCheckIntervalProvider.overrideWithValue(const Duration(days: 1)),
       appDatabaseProvider.overrideWith((ref) {
         final db = AppDatabase(NativeDatabase.memory());
         ref.onDispose(db.close);

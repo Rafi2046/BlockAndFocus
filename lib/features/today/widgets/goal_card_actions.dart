@@ -4,18 +4,29 @@ import '../../../core/l10n/l10n.dart';
 import '../../../core/theme/theme_context.dart';
 import '../../../core/widgets/app_button.dart';
 
-/// "Mark as done", or the done state with an optional same-day undo.
+/// Start (or Continue / Back to session) with "Mark as done" as a secondary
+/// action; or the done state with an optional same-day undo.
 class GoalCardActions extends StatelessWidget {
   const GoalCardActions({
     super.key,
     required this.isDone,
     required this.canUndo,
+    required this.hasProgress,
+    required this.inSession,
+    required this.onStart,
     required this.onMarkDone,
     required this.onUndo,
   });
 
   final bool isDone;
   final bool canUndo;
+
+  /// Some time is already recorded today.
+  final bool hasProgress;
+
+  /// This goal's session is active.
+  final bool inSession;
+  final VoidCallback onStart;
   final VoidCallback onMarkDone;
   final VoidCallback onUndo;
 
@@ -23,12 +34,30 @@ class GoalCardActions extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     if (!isDone) {
-      return AppButton(
-        label: l10n.goalMarkDone,
-        icon: Icons.check_rounded,
-        variant: AppButtonVariant.secondary,
-        expand: true,
-        onPressed: onMarkDone,
+      // Side by side when they fit; stacked at large text sizes.
+      return OverflowBar(
+        spacing: context.spacing.sm,
+        overflowSpacing: context.spacing.sm,
+        alignment: MainAxisAlignment.spaceBetween,
+        children: [
+          AppButton(
+            label: inSession
+                ? l10n.goalBackToSession
+                : hasProgress
+                ? l10n.goalContinue
+                : l10n.goalStart,
+            icon: inSession
+                ? Icons.timelapse_rounded
+                : Icons.play_arrow_rounded,
+            onPressed: onStart,
+          ),
+          AppButton(
+            label: l10n.goalMarkDone,
+            icon: Icons.check_rounded,
+            variant: AppButtonVariant.text,
+            onPressed: onMarkDone,
+          ),
+        ],
       );
     }
     final success = context.colors.success;

@@ -3,10 +3,11 @@ import 'package:material_ui/material_ui.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../../core/theme/theme_context.dart';
 import '../../../core/widgets/app_card.dart';
-import '../../../core/widgets/progress_ring.dart';
+import '../../focus/domain/focus_session.dart';
 import '../../goals/widgets/goal_icon_badge.dart';
 import '../view_models/today_state.dart';
 import 'goal_card_actions.dart';
+import 'goal_progress_ring.dart';
 
 /// A goal scheduled today: icon, title, target, progress and actions.
 class GoalCard extends StatelessWidget {
@@ -15,13 +16,19 @@ class GoalCard extends StatelessWidget {
     required this.item,
     required this.canUndo,
     required this.onOpen,
+    required this.onStart,
     required this.onMarkDone,
     required this.onUndo,
+    this.session,
   });
 
   final TodayItem item;
   final bool canUndo;
+
+  /// This goal's active session for today, if any.
+  final FocusSession? session;
   final VoidCallback onOpen;
+  final VoidCallback onStart;
   final VoidCallback onMarkDone;
   final VoidCallback onUndo;
 
@@ -30,7 +37,6 @@ class GoalCard extends StatelessWidget {
     final goal = item.goal;
     final spacing = context.spacing;
     final colors = context.colors;
-    final tone = context.accents.of(goal.color.name);
     final target = item.log?.targetMinutes ?? goal.targetMinutes;
     return AppCard(
       onTap: onOpen,
@@ -61,21 +67,16 @@ class GoalCard extends StatelessWidget {
                 ),
               ),
               SizedBox(width: spacing.sm),
-              ProgressRing(
-                value: item.isDone ? 1 : item.log?.progress ?? 0,
-                size: spacing.xxxl,
-                strokeWidth: spacing.xs + 1,
-                color: item.isDone ? colors.success : tone.ink,
-                child: item.isDone
-                    ? Icon(Icons.check_rounded, color: colors.success)
-                    : null,
-              ),
+              GoalProgressRing(item: item, session: session),
             ],
           ),
           SizedBox(height: spacing.md),
           GoalCardActions(
             isDone: item.isDone,
             canUndo: canUndo,
+            hasProgress: (item.log?.completedSeconds ?? 0) > 0,
+            inSession: session != null,
+            onStart: onStart,
             onMarkDone: onMarkDone,
             onUndo: onUndo,
           ),

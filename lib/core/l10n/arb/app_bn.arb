@@ -160,5 +160,13 @@
   "focusEndedTitle": "সেশন শেষ",
   "focusEndedBody": "আপনার ফোকাস করা সময় সংরক্ষিত হয়েছে।",
   "focusForDay": "{day}-এর জন্য গণনা হবে",
-  "focusClose": "বন্ধ করুন"
+  "focusClose": "বন্ধ করুন",
+  "goalStart": "শুরু করুন",
+  "goalContinue": "চালিয়ে যান",
+  "goalBackToSession": "সেশনে ফিরুন",
+  "conflictTitle": "একটি সেশন আগে থেকেই চলছে",
+  "conflictBody": "“{goal}” চলছে। সেখানে ফিরে যান, অথবা সেটি শেষ করে এটি শুরু করুন।",
+  "conflictReturn": "সেখানে ফিরে যান",
+  "conflictEndAndStart": "সেটি শেষ করে এটি শুরু করুন",
+  "miniBarOpen": "ফোকাস সেশন খুলুন: {goal}"
 }

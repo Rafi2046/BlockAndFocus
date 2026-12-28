@@ -19,6 +19,9 @@ class AppBottomSheet extends StatelessWidget {
       context: context,
       isScrollControlled: true,
       useSafeArea: true,
+      // Above the shell's navigation bar, mini bar and floating button,
+      // even when opened from inside a tab.
+      useRootNavigator: true,
       builder: (context) => AppBottomSheet(title: title, child: child),
     );
   }

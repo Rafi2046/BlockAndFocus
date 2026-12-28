@@ -7,6 +7,8 @@ import '../../../core/router/routes.dart';
 import '../../../core/theme/theme_context.dart';
 import '../../../core/widgets/empty_state.dart';
 import '../../../core/widgets/result_feedback.dart';
+import '../../focus/view_models/session_supervisor.dart';
+import '../../focus/widgets/start_focus.dart';
 import '../view_models/today_state.dart';
 import '../view_models/today_view_model.dart';
 import 'all_done_banner.dart';
@@ -33,6 +35,7 @@ class TodayBody extends ConsumerWidget {
     }
     final spacing = context.spacing;
     final vm = ref.read(todayViewModelProvider.notifier);
+    final active = ref.watch(sessionSupervisorProvider);
     void open(int id) => context.push(Routes.goalDetails(id));
     final gap = SizedBox(height: spacing.lg);
 
@@ -63,7 +66,12 @@ class TodayBody extends ConsumerWidget {
           GoalCard(
             item: item,
             canUndo: item.log?.canUndoOn(state.date) ?? false,
+            session:
+                active?.goalId == item.goal.id && active?.date == state.date
+                ? active
+                : null,
             onOpen: () => open(item.goal.id),
+            onStart: () => startFocus(context, ref, item.goal.id),
             onMarkDone: () =>
                 runWithFeedback(context, vm.markDone(item.goal.id)),
             onUndo: () => runWithFeedback(context, vm.undo(item.goal.id)),

@@ -1,6 +1,7 @@
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../features/focus/widgets/mini_session_bar.dart';
 import '../../features/today/widgets/add_goal_fab.dart';
 import '../l10n/l10n.dart';
 
@@ -19,27 +20,33 @@ class AppShell extends StatelessWidget {
       floatingActionButton: navigationShell.currentIndex == 0
           ? const AddGoalFab()
           : null,
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: navigationShell.currentIndex,
-        onDestinationSelected: (index) => navigationShell.goBranch(
-          index,
-          initialLocation: index == navigationShell.currentIndex,
-        ),
-        destinations: [
-          NavigationDestination(
-            icon: const Icon(Icons.today_outlined),
-            selectedIcon: const Icon(Icons.today),
-            label: l10n.navToday,
-          ),
-          NavigationDestination(
-            icon: const Icon(Icons.local_fire_department_outlined),
-            selectedIcon: const Icon(Icons.local_fire_department),
-            label: l10n.navStreak,
-          ),
-          NavigationDestination(
-            icon: const Icon(Icons.settings_outlined),
-            selectedIcon: const Icon(Icons.settings),
-            label: l10n.navSettings,
+      bottomNavigationBar: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          const MiniSessionBar(),
+          NavigationBar(
+            selectedIndex: navigationShell.currentIndex,
+            onDestinationSelected: (index) => navigationShell.goBranch(
+              index,
+              initialLocation: index == navigationShell.currentIndex,
+            ),
+            destinations: [
+              NavigationDestination(
+                icon: const Icon(Icons.today_outlined),
+                selectedIcon: const Icon(Icons.today),
+                label: l10n.navToday,
+              ),
+              NavigationDestination(
+                icon: const Icon(Icons.local_fire_department_outlined),
+                selectedIcon: const Icon(Icons.local_fire_department),
+                label: l10n.navStreak,
+              ),
+              NavigationDestination(
+                icon: const Icon(Icons.settings_outlined),
+                selectedIcon: const Icon(Icons.settings),
+                label: l10n.navSettings,
+              ),
+            ],
           ),
         ],
       ),

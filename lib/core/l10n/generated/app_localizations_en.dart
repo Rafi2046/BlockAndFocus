@@ -569,4 +569,32 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get focusClose => 'Close';
+
+  @override
+  String get goalStart => 'Start';
+
+  @override
+  String get goalContinue => 'Continue';
+
+  @override
+  String get goalBackToSession => 'Back to session';
+
+  @override
+  String get conflictTitle => 'A session is already running';
+
+  @override
+  String conflictBody(String goal) {
+    return '“$goal” is in progress. Go back to it, or end it and start this one.';
+  }
+
+  @override
+  String get conflictReturn => 'Go back to it';
+
+  @override
+  String get conflictEndAndStart => 'End it and start this';
+
+  @override
+  String miniBarOpen(String goal) {
+    return 'Open focus session: $goal';
+  }
 }

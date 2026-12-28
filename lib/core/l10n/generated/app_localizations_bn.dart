@@ -565,4 +565,32 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get focusClose => 'বন্ধ করুন';
+
+  @override
+  String get goalStart => 'শুরু করুন';
+
+  @override
+  String get goalContinue => 'চালিয়ে যান';
+
+  @override
+  String get goalBackToSession => 'সেশনে ফিরুন';
+
+  @override
+  String get conflictTitle => 'একটি সেশন আগে থেকেই চলছে';
+
+  @override
+  String conflictBody(String goal) {
+    return '“$goal” চলছে। সেখানে ফিরে যান, অথবা সেটি শেষ করে এটি শুরু করুন।';
+  }
+
+  @override
+  String get conflictReturn => 'সেখানে ফিরে যান';
+
+  @override
+  String get conflictEndAndStart => 'সেটি শেষ করে এটি শুরু করুন';
+
+  @override
+  String miniBarOpen(String goal) {
+    return 'ফোকাস সেশন খুলুন: $goal';
+  }
 }

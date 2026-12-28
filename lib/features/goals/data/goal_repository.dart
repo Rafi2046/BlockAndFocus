@@ -59,6 +59,14 @@ class GoalRepository {
           .watchSingleOrNull()
           .map((row) => row?.toDomain());
 
+  /// One goal, archived included; null once deleted or gone.
+  Future<Goal?> find(int id) async {
+    final row = await (_db.select(
+      _db.goals,
+    )..where((g) => g.id.equals(id) & g.deletedAt.isNull())).getSingleOrNull();
+    return row?.toDomain();
+  }
+
   Future<Result<int>> create(GoalDraft draft) async {
     if (!draft.isValid) return const Err(ValidationFailure('draft'));
     return _write(() async {

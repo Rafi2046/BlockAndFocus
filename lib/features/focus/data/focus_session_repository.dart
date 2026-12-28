@@ -35,6 +35,15 @@ class FocusSessionRepository {
           .watchSingleOrNull()
           .map((row) => row?.toDomain());
 
+  /// The active session right now (one read, no stream).
+  Future<FocusSession?> active() async {
+    final row =
+        await (_db.select(_db.focusSessions)
+              ..where((s) => s.state.isIn(const ['running', 'paused'])))
+            .getSingleOrNull();
+    return row?.toDomain();
+  }
+
   Stream<FocusSession?> watchSession(int id) =>
       (_db.select(_db.focusSessions)..where((s) => s.id.equals(id)))
           .watchSingleOrNull()

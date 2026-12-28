@@ -68,6 +68,15 @@ class SessionSupervisor extends Notifier<FocusSession?> {
     ref.read(monotonicClockProvider).elapsed,
   );
 
+  /// Pauses a running session or resumes a paused one.
+  Future<void> togglePause() async {
+    final session = state;
+    if (session == null) return;
+    await (session.isPaused
+        ? _repo.resume(session.id)
+        : _repo.pause(session.id));
+  }
+
   /// One foreground check. Public for tests.
   Future<void> tick() async {
     final session = state;

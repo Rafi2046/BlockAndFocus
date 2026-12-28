@@ -1021,6 +1021,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Close'**
   String get focusClose;
+
+  /// No description provided for @goalStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get goalStart;
+
+  /// No description provided for @goalContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get goalContinue;
+
+  /// No description provided for @goalBackToSession.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to session'**
+  String get goalBackToSession;
+
+  /// No description provided for @conflictTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A session is already running'**
+  String get conflictTitle;
+
+  /// No description provided for @conflictBody.
+  ///
+  /// In en, this message translates to:
+  /// **'“{goal}” is in progress. Go back to it, or end it and start this one.'**
+  String conflictBody(String goal);
+
+  /// No description provided for @conflictReturn.
+  ///
+  /// In en, this message translates to:
+  /// **'Go back to it'**
+  String get conflictReturn;
+
+  /// No description provided for @conflictEndAndStart.
+  ///
+  /// In en, this message translates to:
+  /// **'End it and start this'**
+  String get conflictEndAndStart;
+
+  /// No description provided for @miniBarOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open focus session: {goal}'**
+  String miniBarOpen(String goal);
 }
 
 class _AppLocalizationsDelegate
