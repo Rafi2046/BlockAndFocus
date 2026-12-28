@@ -4,7 +4,7 @@
 //
 import 'package:drift/drift.dart';
 
-class Goals extends Table with TableInfo {
+class Goals extends Table with TableInfo<Goals, GoalsData> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
@@ -150,8 +150,66 @@ class Goals extends Table with TableInfo {
   @override
   Set<GeneratedColumn> get $primaryKey => {id};
   @override
-  Never map(Map<String, dynamic> data, {String? tablePrefix}) {
-    throw UnsupportedError('TableInfo.map in schema verification code');
+  GoalsData map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return GoalsData(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      title: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}title'],
+      )!,
+      iconKey: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}icon_key'],
+      )!,
+      colorKey: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}color_key'],
+      )!,
+      targetMinutes: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}target_minutes'],
+      )!,
+      repeatDays: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}repeat_days'],
+      )!,
+      startDate: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}start_date'],
+      )!,
+      historyThrough: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}history_through'],
+      ),
+      reminderStartMinutes: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}reminder_start_minutes'],
+      )!,
+      reminderIntensity: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}reminder_intensity'],
+      )!,
+      archivedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}archived_at'],
+      ),
+      deletedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}deleted_at'],
+      ),
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}created_at'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}updated_at'],
+      )!,
+    );
   }
 
   @override
@@ -163,7 +221,449 @@ class Goals extends Table with TableInfo {
   bool get dontWriteConstraints => true;
 }
 
-class DailyLogs extends Table with TableInfo {
+class GoalsData extends DataClass implements Insertable<GoalsData> {
+  final int id;
+  final String title;
+  final String iconKey;
+  final String colorKey;
+  final int targetMinutes;
+  final int repeatDays;
+  final String startDate;
+  final String? historyThrough;
+  final int reminderStartMinutes;
+  final String reminderIntensity;
+  final String? archivedAt;
+  final String? deletedAt;
+  final String createdAt;
+  final String updatedAt;
+  const GoalsData({
+    required this.id,
+    required this.title,
+    required this.iconKey,
+    required this.colorKey,
+    required this.targetMinutes,
+    required this.repeatDays,
+    required this.startDate,
+    this.historyThrough,
+    required this.reminderStartMinutes,
+    required this.reminderIntensity,
+    this.archivedAt,
+    this.deletedAt,
+    required this.createdAt,
+    required this.updatedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['title'] = Variable<String>(title);
+    map['icon_key'] = Variable<String>(iconKey);
+    map['color_key'] = Variable<String>(colorKey);
+    map['target_minutes'] = Variable<int>(targetMinutes);
+    map['repeat_days'] = Variable<int>(repeatDays);
+    map['start_date'] = Variable<String>(startDate);
+    if (!nullToAbsent || historyThrough != null) {
+      map['history_through'] = Variable<String>(historyThrough);
+    }
+    map['reminder_start_minutes'] = Variable<int>(reminderStartMinutes);
+    map['reminder_intensity'] = Variable<String>(reminderIntensity);
+    if (!nullToAbsent || archivedAt != null) {
+      map['archived_at'] = Variable<String>(archivedAt);
+    }
+    if (!nullToAbsent || deletedAt != null) {
+      map['deleted_at'] = Variable<String>(deletedAt);
+    }
+    map['created_at'] = Variable<String>(createdAt);
+    map['updated_at'] = Variable<String>(updatedAt);
+    return map;
+  }
+
+  GoalsCompanion toCompanion(bool nullToAbsent) {
+    return GoalsCompanion(
+      id: Value(id),
+      title: Value(title),
+      iconKey: Value(iconKey),
+      colorKey: Value(colorKey),
+      targetMinutes: Value(targetMinutes),
+      repeatDays: Value(repeatDays),
+      startDate: Value(startDate),
+      historyThrough: historyThrough == null && nullToAbsent
+          ? const Value.absent()
+          : Value(historyThrough),
+      reminderStartMinutes: Value(reminderStartMinutes),
+      reminderIntensity: Value(reminderIntensity),
+      archivedAt: archivedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(archivedAt),
+      deletedAt: deletedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(deletedAt),
+      createdAt: Value(createdAt),
+      updatedAt: Value(updatedAt),
+    );
+  }
+
+  factory GoalsData.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return GoalsData(
+      id: serializer.fromJson<int>(json['id']),
+      title: serializer.fromJson<String>(json['title']),
+      iconKey: serializer.fromJson<String>(json['iconKey']),
+      colorKey: serializer.fromJson<String>(json['colorKey']),
+      targetMinutes: serializer.fromJson<int>(json['targetMinutes']),
+      repeatDays: serializer.fromJson<int>(json['repeatDays']),
+      startDate: serializer.fromJson<String>(json['startDate']),
+      historyThrough: serializer.fromJson<String?>(json['historyThrough']),
+      reminderStartMinutes: serializer.fromJson<int>(
+        json['reminderStartMinutes'],
+      ),
+      reminderIntensity: serializer.fromJson<String>(json['reminderIntensity']),
+      archivedAt: serializer.fromJson<String?>(json['archivedAt']),
+      deletedAt: serializer.fromJson<String?>(json['deletedAt']),
+      createdAt: serializer.fromJson<String>(json['createdAt']),
+      updatedAt: serializer.fromJson<String>(json['updatedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'title': serializer.toJson<String>(title),
+      'iconKey': serializer.toJson<String>(iconKey),
+      'colorKey': serializer.toJson<String>(colorKey),
+      'targetMinutes': serializer.toJson<int>(targetMinutes),
+      'repeatDays': serializer.toJson<int>(repeatDays),
+      'startDate': serializer.toJson<String>(startDate),
+      'historyThrough': serializer.toJson<String?>(historyThrough),
+      'reminderStartMinutes': serializer.toJson<int>(reminderStartMinutes),
+      'reminderIntensity': serializer.toJson<String>(reminderIntensity),
+      'archivedAt': serializer.toJson<String?>(archivedAt),
+      'deletedAt': serializer.toJson<String?>(deletedAt),
+      'createdAt': serializer.toJson<String>(createdAt),
+      'updatedAt': serializer.toJson<String>(updatedAt),
+    };
+  }
+
+  GoalsData copyWith({
+    int? id,
+    String? title,
+    String? iconKey,
+    String? colorKey,
+    int? targetMinutes,
+    int? repeatDays,
+    String? startDate,
+    Value<String?> historyThrough = const Value.absent(),
+    int? reminderStartMinutes,
+    String? reminderIntensity,
+    Value<String?> archivedAt = const Value.absent(),
+    Value<String?> deletedAt = const Value.absent(),
+    String? createdAt,
+    String? updatedAt,
+  }) => GoalsData(
+    id: id ?? this.id,
+    title: title ?? this.title,
+    iconKey: iconKey ?? this.iconKey,
+    colorKey: colorKey ?? this.colorKey,
+    targetMinutes: targetMinutes ?? this.targetMinutes,
+    repeatDays: repeatDays ?? this.repeatDays,
+    startDate: startDate ?? this.startDate,
+    historyThrough: historyThrough.present
+        ? historyThrough.value
+        : this.historyThrough,
+    reminderStartMinutes: reminderStartMinutes ?? this.reminderStartMinutes,
+    reminderIntensity: reminderIntensity ?? this.reminderIntensity,
+    archivedAt: archivedAt.present ? archivedAt.value : this.archivedAt,
+    deletedAt: deletedAt.present ? deletedAt.value : this.deletedAt,
+    createdAt: createdAt ?? this.createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+  );
+  GoalsData copyWithCompanion(GoalsCompanion data) {
+    return GoalsData(
+      id: data.id.present ? data.id.value : this.id,
+      title: data.title.present ? data.title.value : this.title,
+      iconKey: data.iconKey.present ? data.iconKey.value : this.iconKey,
+      colorKey: data.colorKey.present ? data.colorKey.value : this.colorKey,
+      targetMinutes: data.targetMinutes.present
+          ? data.targetMinutes.value
+          : this.targetMinutes,
+      repeatDays: data.repeatDays.present
+          ? data.repeatDays.value
+          : this.repeatDays,
+      startDate: data.startDate.present ? data.startDate.value : this.startDate,
+      historyThrough: data.historyThrough.present
+          ? data.historyThrough.value
+          : this.historyThrough,
+      reminderStartMinutes: data.reminderStartMinutes.present
+          ? data.reminderStartMinutes.value
+          : this.reminderStartMinutes,
+      reminderIntensity: data.reminderIntensity.present
+          ? data.reminderIntensity.value
+          : this.reminderIntensity,
+      archivedAt: data.archivedAt.present
+          ? data.archivedAt.value
+          : this.archivedAt,
+      deletedAt: data.deletedAt.present ? data.deletedAt.value : this.deletedAt,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('GoalsData(')
+          ..write('id: $id, ')
+          ..write('title: $title, ')
+          ..write('iconKey: $iconKey, ')
+          ..write('colorKey: $colorKey, ')
+          ..write('targetMinutes: $targetMinutes, ')
+          ..write('repeatDays: $repeatDays, ')
+          ..write('startDate: $startDate, ')
+          ..write('historyThrough: $historyThrough, ')
+          ..write('reminderStartMinutes: $reminderStartMinutes, ')
+          ..write('reminderIntensity: $reminderIntensity, ')
+          ..write('archivedAt: $archivedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    title,
+    iconKey,
+    colorKey,
+    targetMinutes,
+    repeatDays,
+    startDate,
+    historyThrough,
+    reminderStartMinutes,
+    reminderIntensity,
+    archivedAt,
+    deletedAt,
+    createdAt,
+    updatedAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is GoalsData &&
+          other.id == this.id &&
+          other.title == this.title &&
+          other.iconKey == this.iconKey &&
+          other.colorKey == this.colorKey &&
+          other.targetMinutes == this.targetMinutes &&
+          other.repeatDays == this.repeatDays &&
+          other.startDate == this.startDate &&
+          other.historyThrough == this.historyThrough &&
+          other.reminderStartMinutes == this.reminderStartMinutes &&
+          other.reminderIntensity == this.reminderIntensity &&
+          other.archivedAt == this.archivedAt &&
+          other.deletedAt == this.deletedAt &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt);
+}
+
+class GoalsCompanion extends UpdateCompanion<GoalsData> {
+  final Value<int> id;
+  final Value<String> title;
+  final Value<String> iconKey;
+  final Value<String> colorKey;
+  final Value<int> targetMinutes;
+  final Value<int> repeatDays;
+  final Value<String> startDate;
+  final Value<String?> historyThrough;
+  final Value<int> reminderStartMinutes;
+  final Value<String> reminderIntensity;
+  final Value<String?> archivedAt;
+  final Value<String?> deletedAt;
+  final Value<String> createdAt;
+  final Value<String> updatedAt;
+  const GoalsCompanion({
+    this.id = const Value.absent(),
+    this.title = const Value.absent(),
+    this.iconKey = const Value.absent(),
+    this.colorKey = const Value.absent(),
+    this.targetMinutes = const Value.absent(),
+    this.repeatDays = const Value.absent(),
+    this.startDate = const Value.absent(),
+    this.historyThrough = const Value.absent(),
+    this.reminderStartMinutes = const Value.absent(),
+    this.reminderIntensity = const Value.absent(),
+    this.archivedAt = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+  });
+  GoalsCompanion.insert({
+    this.id = const Value.absent(),
+    required String title,
+    required String iconKey,
+    required String colorKey,
+    required int targetMinutes,
+    required int repeatDays,
+    required String startDate,
+    this.historyThrough = const Value.absent(),
+    this.reminderStartMinutes = const Value.absent(),
+    this.reminderIntensity = const Value.absent(),
+    this.archivedAt = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    required String createdAt,
+    required String updatedAt,
+  }) : title = Value(title),
+       iconKey = Value(iconKey),
+       colorKey = Value(colorKey),
+       targetMinutes = Value(targetMinutes),
+       repeatDays = Value(repeatDays),
+       startDate = Value(startDate),
+       createdAt = Value(createdAt),
+       updatedAt = Value(updatedAt);
+  static Insertable<GoalsData> custom({
+    Expression<int>? id,
+    Expression<String>? title,
+    Expression<String>? iconKey,
+    Expression<String>? colorKey,
+    Expression<int>? targetMinutes,
+    Expression<int>? repeatDays,
+    Expression<String>? startDate,
+    Expression<String>? historyThrough,
+    Expression<int>? reminderStartMinutes,
+    Expression<String>? reminderIntensity,
+    Expression<String>? archivedAt,
+    Expression<String>? deletedAt,
+    Expression<String>? createdAt,
+    Expression<String>? updatedAt,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (title != null) 'title': title,
+      if (iconKey != null) 'icon_key': iconKey,
+      if (colorKey != null) 'color_key': colorKey,
+      if (targetMinutes != null) 'target_minutes': targetMinutes,
+      if (repeatDays != null) 'repeat_days': repeatDays,
+      if (startDate != null) 'start_date': startDate,
+      if (historyThrough != null) 'history_through': historyThrough,
+      if (reminderStartMinutes != null)
+        'reminder_start_minutes': reminderStartMinutes,
+      if (reminderIntensity != null) 'reminder_intensity': reminderIntensity,
+      if (archivedAt != null) 'archived_at': archivedAt,
+      if (deletedAt != null) 'deleted_at': deletedAt,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+    });
+  }
+
+  GoalsCompanion copyWith({
+    Value<int>? id,
+    Value<String>? title,
+    Value<String>? iconKey,
+    Value<String>? colorKey,
+    Value<int>? targetMinutes,
+    Value<int>? repeatDays,
+    Value<String>? startDate,
+    Value<String?>? historyThrough,
+    Value<int>? reminderStartMinutes,
+    Value<String>? reminderIntensity,
+    Value<String?>? archivedAt,
+    Value<String?>? deletedAt,
+    Value<String>? createdAt,
+    Value<String>? updatedAt,
+  }) {
+    return GoalsCompanion(
+      id: id ?? this.id,
+      title: title ?? this.title,
+      iconKey: iconKey ?? this.iconKey,
+      colorKey: colorKey ?? this.colorKey,
+      targetMinutes: targetMinutes ?? this.targetMinutes,
+      repeatDays: repeatDays ?? this.repeatDays,
+      startDate: startDate ?? this.startDate,
+      historyThrough: historyThrough ?? this.historyThrough,
+      reminderStartMinutes: reminderStartMinutes ?? this.reminderStartMinutes,
+      reminderIntensity: reminderIntensity ?? this.reminderIntensity,
+      archivedAt: archivedAt ?? this.archivedAt,
+      deletedAt: deletedAt ?? this.deletedAt,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (title.present) {
+      map['title'] = Variable<String>(title.value);
+    }
+    if (iconKey.present) {
+      map['icon_key'] = Variable<String>(iconKey.value);
+    }
+    if (colorKey.present) {
+      map['color_key'] = Variable<String>(colorKey.value);
+    }
+    if (targetMinutes.present) {
+      map['target_minutes'] = Variable<int>(targetMinutes.value);
+    }
+    if (repeatDays.present) {
+      map['repeat_days'] = Variable<int>(repeatDays.value);
+    }
+    if (startDate.present) {
+      map['start_date'] = Variable<String>(startDate.value);
+    }
+    if (historyThrough.present) {
+      map['history_through'] = Variable<String>(historyThrough.value);
+    }
+    if (reminderStartMinutes.present) {
+      map['reminder_start_minutes'] = Variable<int>(reminderStartMinutes.value);
+    }
+    if (reminderIntensity.present) {
+      map['reminder_intensity'] = Variable<String>(reminderIntensity.value);
+    }
+    if (archivedAt.present) {
+      map['archived_at'] = Variable<String>(archivedAt.value);
+    }
+    if (deletedAt.present) {
+      map['deleted_at'] = Variable<String>(deletedAt.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<String>(createdAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<String>(updatedAt.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('GoalsCompanion(')
+          ..write('id: $id, ')
+          ..write('title: $title, ')
+          ..write('iconKey: $iconKey, ')
+          ..write('colorKey: $colorKey, ')
+          ..write('targetMinutes: $targetMinutes, ')
+          ..write('repeatDays: $repeatDays, ')
+          ..write('startDate: $startDate, ')
+          ..write('historyThrough: $historyThrough, ')
+          ..write('reminderStartMinutes: $reminderStartMinutes, ')
+          ..write('reminderIntensity: $reminderIntensity, ')
+          ..write('archivedAt: $archivedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class DailyLogs extends Table with TableInfo<DailyLogs, DailyLogsData> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
@@ -259,8 +759,42 @@ class DailyLogs extends Table with TableInfo {
     {goalId, date},
   ];
   @override
-  Never map(Map<String, dynamic> data, {String? tablePrefix}) {
-    throw UnsupportedError('TableInfo.map in schema verification code');
+  DailyLogsData map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return DailyLogsData(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      goalId: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}goal_id'],
+      )!,
+      date: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}date'],
+      )!,
+      targetMinutes: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}target_minutes'],
+      )!,
+      completedMinutes: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}completed_minutes'],
+      )!,
+      status: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}status'],
+      )!,
+      completionMethod: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}completion_method'],
+      ),
+      completedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}completed_at'],
+      ),
+    );
   }
 
   @override
@@ -272,6 +806,295 @@ class DailyLogs extends Table with TableInfo {
   List<String> get customConstraints => const ['UNIQUE (goal_id, date)'];
   @override
   bool get dontWriteConstraints => true;
+}
+
+class DailyLogsData extends DataClass implements Insertable<DailyLogsData> {
+  final int id;
+  final int goalId;
+  final String date;
+  final int targetMinutes;
+  final int completedMinutes;
+  final String status;
+  final String? completionMethod;
+  final String? completedAt;
+  const DailyLogsData({
+    required this.id,
+    required this.goalId,
+    required this.date,
+    required this.targetMinutes,
+    required this.completedMinutes,
+    required this.status,
+    this.completionMethod,
+    this.completedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['goal_id'] = Variable<int>(goalId);
+    map['date'] = Variable<String>(date);
+    map['target_minutes'] = Variable<int>(targetMinutes);
+    map['completed_minutes'] = Variable<int>(completedMinutes);
+    map['status'] = Variable<String>(status);
+    if (!nullToAbsent || completionMethod != null) {
+      map['completion_method'] = Variable<String>(completionMethod);
+    }
+    if (!nullToAbsent || completedAt != null) {
+      map['completed_at'] = Variable<String>(completedAt);
+    }
+    return map;
+  }
+
+  DailyLogsCompanion toCompanion(bool nullToAbsent) {
+    return DailyLogsCompanion(
+      id: Value(id),
+      goalId: Value(goalId),
+      date: Value(date),
+      targetMinutes: Value(targetMinutes),
+      completedMinutes: Value(completedMinutes),
+      status: Value(status),
+      completionMethod: completionMethod == null && nullToAbsent
+          ? const Value.absent()
+          : Value(completionMethod),
+      completedAt: completedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(completedAt),
+    );
+  }
+
+  factory DailyLogsData.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return DailyLogsData(
+      id: serializer.fromJson<int>(json['id']),
+      goalId: serializer.fromJson<int>(json['goalId']),
+      date: serializer.fromJson<String>(json['date']),
+      targetMinutes: serializer.fromJson<int>(json['targetMinutes']),
+      completedMinutes: serializer.fromJson<int>(json['completedMinutes']),
+      status: serializer.fromJson<String>(json['status']),
+      completionMethod: serializer.fromJson<String?>(json['completionMethod']),
+      completedAt: serializer.fromJson<String?>(json['completedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'goalId': serializer.toJson<int>(goalId),
+      'date': serializer.toJson<String>(date),
+      'targetMinutes': serializer.toJson<int>(targetMinutes),
+      'completedMinutes': serializer.toJson<int>(completedMinutes),
+      'status': serializer.toJson<String>(status),
+      'completionMethod': serializer.toJson<String?>(completionMethod),
+      'completedAt': serializer.toJson<String?>(completedAt),
+    };
+  }
+
+  DailyLogsData copyWith({
+    int? id,
+    int? goalId,
+    String? date,
+    int? targetMinutes,
+    int? completedMinutes,
+    String? status,
+    Value<String?> completionMethod = const Value.absent(),
+    Value<String?> completedAt = const Value.absent(),
+  }) => DailyLogsData(
+    id: id ?? this.id,
+    goalId: goalId ?? this.goalId,
+    date: date ?? this.date,
+    targetMinutes: targetMinutes ?? this.targetMinutes,
+    completedMinutes: completedMinutes ?? this.completedMinutes,
+    status: status ?? this.status,
+    completionMethod: completionMethod.present
+        ? completionMethod.value
+        : this.completionMethod,
+    completedAt: completedAt.present ? completedAt.value : this.completedAt,
+  );
+  DailyLogsData copyWithCompanion(DailyLogsCompanion data) {
+    return DailyLogsData(
+      id: data.id.present ? data.id.value : this.id,
+      goalId: data.goalId.present ? data.goalId.value : this.goalId,
+      date: data.date.present ? data.date.value : this.date,
+      targetMinutes: data.targetMinutes.present
+          ? data.targetMinutes.value
+          : this.targetMinutes,
+      completedMinutes: data.completedMinutes.present
+          ? data.completedMinutes.value
+          : this.completedMinutes,
+      status: data.status.present ? data.status.value : this.status,
+      completionMethod: data.completionMethod.present
+          ? data.completionMethod.value
+          : this.completionMethod,
+      completedAt: data.completedAt.present
+          ? data.completedAt.value
+          : this.completedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('DailyLogsData(')
+          ..write('id: $id, ')
+          ..write('goalId: $goalId, ')
+          ..write('date: $date, ')
+          ..write('targetMinutes: $targetMinutes, ')
+          ..write('completedMinutes: $completedMinutes, ')
+          ..write('status: $status, ')
+          ..write('completionMethod: $completionMethod, ')
+          ..write('completedAt: $completedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    goalId,
+    date,
+    targetMinutes,
+    completedMinutes,
+    status,
+    completionMethod,
+    completedAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is DailyLogsData &&
+          other.id == this.id &&
+          other.goalId == this.goalId &&
+          other.date == this.date &&
+          other.targetMinutes == this.targetMinutes &&
+          other.completedMinutes == this.completedMinutes &&
+          other.status == this.status &&
+          other.completionMethod == this.completionMethod &&
+          other.completedAt == this.completedAt);
+}
+
+class DailyLogsCompanion extends UpdateCompanion<DailyLogsData> {
+  final Value<int> id;
+  final Value<int> goalId;
+  final Value<String> date;
+  final Value<int> targetMinutes;
+  final Value<int> completedMinutes;
+  final Value<String> status;
+  final Value<String?> completionMethod;
+  final Value<String?> completedAt;
+  const DailyLogsCompanion({
+    this.id = const Value.absent(),
+    this.goalId = const Value.absent(),
+    this.date = const Value.absent(),
+    this.targetMinutes = const Value.absent(),
+    this.completedMinutes = const Value.absent(),
+    this.status = const Value.absent(),
+    this.completionMethod = const Value.absent(),
+    this.completedAt = const Value.absent(),
+  });
+  DailyLogsCompanion.insert({
+    this.id = const Value.absent(),
+    required int goalId,
+    required String date,
+    required int targetMinutes,
+    this.completedMinutes = const Value.absent(),
+    required String status,
+    this.completionMethod = const Value.absent(),
+    this.completedAt = const Value.absent(),
+  }) : goalId = Value(goalId),
+       date = Value(date),
+       targetMinutes = Value(targetMinutes),
+       status = Value(status);
+  static Insertable<DailyLogsData> custom({
+    Expression<int>? id,
+    Expression<int>? goalId,
+    Expression<String>? date,
+    Expression<int>? targetMinutes,
+    Expression<int>? completedMinutes,
+    Expression<String>? status,
+    Expression<String>? completionMethod,
+    Expression<String>? completedAt,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (goalId != null) 'goal_id': goalId,
+      if (date != null) 'date': date,
+      if (targetMinutes != null) 'target_minutes': targetMinutes,
+      if (completedMinutes != null) 'completed_minutes': completedMinutes,
+      if (status != null) 'status': status,
+      if (completionMethod != null) 'completion_method': completionMethod,
+      if (completedAt != null) 'completed_at': completedAt,
+    });
+  }
+
+  DailyLogsCompanion copyWith({
+    Value<int>? id,
+    Value<int>? goalId,
+    Value<String>? date,
+    Value<int>? targetMinutes,
+    Value<int>? completedMinutes,
+    Value<String>? status,
+    Value<String?>? completionMethod,
+    Value<String?>? completedAt,
+  }) {
+    return DailyLogsCompanion(
+      id: id ?? this.id,
+      goalId: goalId ?? this.goalId,
+      date: date ?? this.date,
+      targetMinutes: targetMinutes ?? this.targetMinutes,
+      completedMinutes: completedMinutes ?? this.completedMinutes,
+      status: status ?? this.status,
+      completionMethod: completionMethod ?? this.completionMethod,
+      completedAt: completedAt ?? this.completedAt,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (goalId.present) {
+      map['goal_id'] = Variable<int>(goalId.value);
+    }
+    if (date.present) {
+      map['date'] = Variable<String>(date.value);
+    }
+    if (targetMinutes.present) {
+      map['target_minutes'] = Variable<int>(targetMinutes.value);
+    }
+    if (completedMinutes.present) {
+      map['completed_minutes'] = Variable<int>(completedMinutes.value);
+    }
+    if (status.present) {
+      map['status'] = Variable<String>(status.value);
+    }
+    if (completionMethod.present) {
+      map['completion_method'] = Variable<String>(completionMethod.value);
+    }
+    if (completedAt.present) {
+      map['completed_at'] = Variable<String>(completedAt.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('DailyLogsCompanion(')
+          ..write('id: $id, ')
+          ..write('goalId: $goalId, ')
+          ..write('date: $date, ')
+          ..write('targetMinutes: $targetMinutes, ')
+          ..write('completedMinutes: $completedMinutes, ')
+          ..write('status: $status, ')
+          ..write('completionMethod: $completionMethod, ')
+          ..write('completedAt: $completedAt')
+          ..write(')'))
+        .toString();
+  }
 }
 
 class DatabaseAtV1 extends GeneratedDatabase {

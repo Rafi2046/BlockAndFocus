@@ -79,7 +79,7 @@ void main() {
         final log = (await h.logsOf(id))[monday]!;
         expect(log.status, LogStatus.completed);
         expect(log.completionMethod, CompletionMethod.timer);
-        expect(log.completedMinutes, 12);
+        expect(log.completedSeconds, 12 * 60);
         expect(log.completedAt!.isUtc, isTrue);
       },
     );
@@ -150,7 +150,7 @@ void main() {
         expectOk(await h.goals.restore(id));
         final logs = await h.logsOf(id);
         expect(logs[monday]!.status, LogStatus.missed);
-        expect(logs[monday]!.completedMinutes, 5);
+        expect(logs[monday]!.completedSeconds, 5 * 60);
       },
     );
   });

@@ -35,7 +35,7 @@ Goal testGoal({
 DailyLog testLog({
   LocalDate? date,
   int targetMinutes = 20,
-  int completedMinutes = 0,
+  int completedSeconds = 0,
   LogStatus status = LogStatus.pending,
   CompletionMethod? method,
 }) {
@@ -44,7 +44,7 @@ DailyLog testLog({
     goalId: 1,
     date: date ?? LocalDate(2026, 12, 28),
     targetMinutes: targetMinutes,
-    completedMinutes: completedMinutes,
+    completedSeconds: completedSeconds,
     status: status,
     completionMethod: method,
     completedAt: null,

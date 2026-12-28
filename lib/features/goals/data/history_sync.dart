@@ -57,7 +57,7 @@ class HistorySync {
               l.goalId.equals(goalId) &
               l.date.isBiggerThanValue(todayIso) &
               l.status.isIn(const [_pending, _missed]) &
-              l.completedMinutes.equals(0),
+              l.completedSeconds.equals(0),
         ))
         .go();
     await (_db.update(logs)..where(

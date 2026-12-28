@@ -95,7 +95,7 @@ void main() {
         await h.sync();
         final logs = await h.logsOf(id);
         expect(logs[future]!.status, LogStatus.completed);
-        expect(logs[future.addDays(-1)]!.completedMinutes, 7);
+        expect(logs[future.addDays(-1)]!.completedSeconds, 7 * 60);
         expect(logs[future.addDays(-2)], isNull);
         expect(logs[monday]!.status, LogStatus.pending);
       },

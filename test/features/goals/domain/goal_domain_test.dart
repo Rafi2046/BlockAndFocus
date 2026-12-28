@@ -106,9 +106,12 @@ void main() {
 
   group('DailyLog', () {
     test('a completed day shows full progress whatever the minutes', () {
-      final log = testLog(status: LogStatus.completed, completedMinutes: 0);
+      final log = testLog(status: LogStatus.completed, completedSeconds: 0);
       expect(log.progress, 1);
-      expect(testLog(completedMinutes: 5, targetMinutes: 20).progress, 0.25);
+      expect(
+        testLog(completedSeconds: 5 * 60, targetMinutes: 20).progress,
+        0.25,
+      );
     });
 
     test('only today\'s manual completions can be undone', () {

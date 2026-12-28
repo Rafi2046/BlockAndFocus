@@ -883,15 +883,15 @@ class $DailyLogsTable extends DailyLogs
     type: DriftSqlType.int,
     requiredDuringInsert: true,
   );
-  static const VerificationMeta _completedMinutesMeta = const VerificationMeta(
-    'completedMinutes',
+  static const VerificationMeta _completedSecondsMeta = const VerificationMeta(
+    'completedSeconds',
   );
   @override
-  late final GeneratedColumn<int> completedMinutes = GeneratedColumn<int>(
-    'completed_minutes',
+  late final GeneratedColumn<int> completedSeconds = GeneratedColumn<int>(
+    'completed_seconds',
     aliasedName,
     false,
-    check: () => ComparableExpr(completedMinutes).isBiggerOrEqualValue(0),
+    check: () => ComparableExpr(completedSeconds).isBiggerOrEqualValue(0),
     type: DriftSqlType.int,
     requiredDuringInsert: false,
     defaultValue: const Constant(0),
@@ -935,7 +935,7 @@ class $DailyLogsTable extends DailyLogs
     goalId,
     date,
     targetMinutes,
-    completedMinutes,
+    completedSeconds,
     status,
     completionMethod,
     completedAt,
@@ -974,12 +974,12 @@ class $DailyLogsTable extends DailyLogs
     } else if (isInserting) {
       context.missing(_targetMinutesMeta);
     }
-    if (data.containsKey('completed_minutes')) {
+    if (data.containsKey('completed_seconds')) {
       context.handle(
-        _completedMinutesMeta,
-        completedMinutes.isAcceptableOrUnknown(
-          data['completed_minutes']!,
-          _completedMinutesMeta,
+        _completedSecondsMeta,
+        completedSeconds.isAcceptableOrUnknown(
+          data['completed_seconds']!,
+          _completedSecondsMeta,
         ),
       );
     }
@@ -1040,9 +1040,9 @@ class $DailyLogsTable extends DailyLogs
         DriftSqlType.int,
         data['${effectivePrefix}target_minutes'],
       )!,
-      completedMinutes: attachedDatabase.typeMapping.read(
+      completedSeconds: attachedDatabase.typeMapping.read(
         DriftSqlType.int,
-        data['${effectivePrefix}completed_minutes'],
+        data['${effectivePrefix}completed_seconds'],
       )!,
       status: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
@@ -1076,8 +1076,8 @@ class DailyLogRow extends DataClass implements Insertable<DailyLogRow> {
   /// The goal's target on this day, frozen when the row is created.
   final int targetMinutes;
 
-  /// Real tracked minutes only. Manual completion never changes it.
-  final int completedMinutes;
+  /// Real tracked seconds only. Manual completion never changes it.
+  final int completedSeconds;
   final String status;
   final String? completionMethod;
   final DateTime? completedAt;
@@ -1086,7 +1086,7 @@ class DailyLogRow extends DataClass implements Insertable<DailyLogRow> {
     required this.goalId,
     required this.date,
     required this.targetMinutes,
-    required this.completedMinutes,
+    required this.completedSeconds,
     required this.status,
     this.completionMethod,
     this.completedAt,
@@ -1102,7 +1102,7 @@ class DailyLogRow extends DataClass implements Insertable<DailyLogRow> {
       );
     }
     map['target_minutes'] = Variable<int>(targetMinutes);
-    map['completed_minutes'] = Variable<int>(completedMinutes);
+    map['completed_seconds'] = Variable<int>(completedSeconds);
     map['status'] = Variable<String>(status);
     if (!nullToAbsent || completionMethod != null) {
       map['completion_method'] = Variable<String>(completionMethod);
@@ -1119,7 +1119,7 @@ class DailyLogRow extends DataClass implements Insertable<DailyLogRow> {
       goalId: Value(goalId),
       date: Value(date),
       targetMinutes: Value(targetMinutes),
-      completedMinutes: Value(completedMinutes),
+      completedSeconds: Value(completedSeconds),
       status: Value(status),
       completionMethod: completionMethod == null && nullToAbsent
           ? const Value.absent()
@@ -1140,7 +1140,7 @@ class DailyLogRow extends DataClass implements Insertable<DailyLogRow> {
       goalId: serializer.fromJson<int>(json['goalId']),
       date: serializer.fromJson<LocalDate>(json['date']),
       targetMinutes: serializer.fromJson<int>(json['targetMinutes']),
-      completedMinutes: serializer.fromJson<int>(json['completedMinutes']),
+      completedSeconds: serializer.fromJson<int>(json['completedSeconds']),
       status: serializer.fromJson<String>(json['status']),
       completionMethod: serializer.fromJson<String?>(json['completionMethod']),
       completedAt: serializer.fromJson<DateTime?>(json['completedAt']),
@@ -1154,7 +1154,7 @@ class DailyLogRow extends DataClass implements Insertable<DailyLogRow> {
       'goalId': serializer.toJson<int>(goalId),
       'date': serializer.toJson<LocalDate>(date),
       'targetMinutes': serializer.toJson<int>(targetMinutes),
-      'completedMinutes': serializer.toJson<int>(completedMinutes),
+      'completedSeconds': serializer.toJson<int>(completedSeconds),
       'status': serializer.toJson<String>(status),
       'completionMethod': serializer.toJson<String?>(completionMethod),
       'completedAt': serializer.toJson<DateTime?>(completedAt),
@@ -1166,7 +1166,7 @@ class DailyLogRow extends DataClass implements Insertable<DailyLogRow> {
     int? goalId,
     LocalDate? date,
     int? targetMinutes,
-    int? completedMinutes,
+    int? completedSeconds,
     String? status,
     Value<String?> completionMethod = const Value.absent(),
     Value<DateTime?> completedAt = const Value.absent(),
@@ -1175,7 +1175,7 @@ class DailyLogRow extends DataClass implements Insertable<DailyLogRow> {
     goalId: goalId ?? this.goalId,
     date: date ?? this.date,
     targetMinutes: targetMinutes ?? this.targetMinutes,
-    completedMinutes: completedMinutes ?? this.completedMinutes,
+    completedSeconds: completedSeconds ?? this.completedSeconds,
     status: status ?? this.status,
     completionMethod: completionMethod.present
         ? completionMethod.value
@@ -1190,9 +1190,9 @@ class DailyLogRow extends DataClass implements Insertable<DailyLogRow> {
       targetMinutes: data.targetMinutes.present
           ? data.targetMinutes.value
           : this.targetMinutes,
-      completedMinutes: data.completedMinutes.present
-          ? data.completedMinutes.value
-          : this.completedMinutes,
+      completedSeconds: data.completedSeconds.present
+          ? data.completedSeconds.value
+          : this.completedSeconds,
       status: data.status.present ? data.status.value : this.status,
       completionMethod: data.completionMethod.present
           ? data.completionMethod.value
@@ -1210,7 +1210,7 @@ class DailyLogRow extends DataClass implements Insertable<DailyLogRow> {
           ..write('goalId: $goalId, ')
           ..write('date: $date, ')
           ..write('targetMinutes: $targetMinutes, ')
-          ..write('completedMinutes: $completedMinutes, ')
+          ..write('completedSeconds: $completedSeconds, ')
           ..write('status: $status, ')
           ..write('completionMethod: $completionMethod, ')
           ..write('completedAt: $completedAt')
@@ -1224,7 +1224,7 @@ class DailyLogRow extends DataClass implements Insertable<DailyLogRow> {
     goalId,
     date,
     targetMinutes,
-    completedMinutes,
+    completedSeconds,
     status,
     completionMethod,
     completedAt,
@@ -1237,7 +1237,7 @@ class DailyLogRow extends DataClass implements Insertable<DailyLogRow> {
           other.goalId == this.goalId &&
           other.date == this.date &&
           other.targetMinutes == this.targetMinutes &&
-          other.completedMinutes == this.completedMinutes &&
+          other.completedSeconds == this.completedSeconds &&
           other.status == this.status &&
           other.completionMethod == this.completionMethod &&
           other.completedAt == this.completedAt);
@@ -1248,7 +1248,7 @@ class DailyLogsCompanion extends UpdateCompanion<DailyLogRow> {
   final Value<int> goalId;
   final Value<LocalDate> date;
   final Value<int> targetMinutes;
-  final Value<int> completedMinutes;
+  final Value<int> completedSeconds;
   final Value<String> status;
   final Value<String?> completionMethod;
   final Value<DateTime?> completedAt;
@@ -1257,7 +1257,7 @@ class DailyLogsCompanion extends UpdateCompanion<DailyLogRow> {
     this.goalId = const Value.absent(),
     this.date = const Value.absent(),
     this.targetMinutes = const Value.absent(),
-    this.completedMinutes = const Value.absent(),
+    this.completedSeconds = const Value.absent(),
     this.status = const Value.absent(),
     this.completionMethod = const Value.absent(),
     this.completedAt = const Value.absent(),
@@ -1267,7 +1267,7 @@ class DailyLogsCompanion extends UpdateCompanion<DailyLogRow> {
     required int goalId,
     required LocalDate date,
     required int targetMinutes,
-    this.completedMinutes = const Value.absent(),
+    this.completedSeconds = const Value.absent(),
     required String status,
     this.completionMethod = const Value.absent(),
     this.completedAt = const Value.absent(),
@@ -1280,7 +1280,7 @@ class DailyLogsCompanion extends UpdateCompanion<DailyLogRow> {
     Expression<int>? goalId,
     Expression<String>? date,
     Expression<int>? targetMinutes,
-    Expression<int>? completedMinutes,
+    Expression<int>? completedSeconds,
     Expression<String>? status,
     Expression<String>? completionMethod,
     Expression<DateTime>? completedAt,
@@ -1290,7 +1290,7 @@ class DailyLogsCompanion extends UpdateCompanion<DailyLogRow> {
       if (goalId != null) 'goal_id': goalId,
       if (date != null) 'date': date,
       if (targetMinutes != null) 'target_minutes': targetMinutes,
-      if (completedMinutes != null) 'completed_minutes': completedMinutes,
+      if (completedSeconds != null) 'completed_seconds': completedSeconds,
       if (status != null) 'status': status,
       if (completionMethod != null) 'completion_method': completionMethod,
       if (completedAt != null) 'completed_at': completedAt,
@@ -1302,7 +1302,7 @@ class DailyLogsCompanion extends UpdateCompanion<DailyLogRow> {
     Value<int>? goalId,
     Value<LocalDate>? date,
     Value<int>? targetMinutes,
-    Value<int>? completedMinutes,
+    Value<int>? completedSeconds,
     Value<String>? status,
     Value<String?>? completionMethod,
     Value<DateTime?>? completedAt,
@@ -1312,7 +1312,7 @@ class DailyLogsCompanion extends UpdateCompanion<DailyLogRow> {
       goalId: goalId ?? this.goalId,
       date: date ?? this.date,
       targetMinutes: targetMinutes ?? this.targetMinutes,
-      completedMinutes: completedMinutes ?? this.completedMinutes,
+      completedSeconds: completedSeconds ?? this.completedSeconds,
       status: status ?? this.status,
       completionMethod: completionMethod ?? this.completionMethod,
       completedAt: completedAt ?? this.completedAt,
@@ -1336,8 +1336,8 @@ class DailyLogsCompanion extends UpdateCompanion<DailyLogRow> {
     if (targetMinutes.present) {
       map['target_minutes'] = Variable<int>(targetMinutes.value);
     }
-    if (completedMinutes.present) {
-      map['completed_minutes'] = Variable<int>(completedMinutes.value);
+    if (completedSeconds.present) {
+      map['completed_seconds'] = Variable<int>(completedSeconds.value);
     }
     if (status.present) {
       map['status'] = Variable<String>(status.value);
@@ -1358,10 +1358,641 @@ class DailyLogsCompanion extends UpdateCompanion<DailyLogRow> {
           ..write('goalId: $goalId, ')
           ..write('date: $date, ')
           ..write('targetMinutes: $targetMinutes, ')
-          ..write('completedMinutes: $completedMinutes, ')
+          ..write('completedSeconds: $completedSeconds, ')
           ..write('status: $status, ')
           ..write('completionMethod: $completionMethod, ')
           ..write('completedAt: $completedAt')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $FocusSessionsTable extends FocusSessions
+    with TableInfo<$FocusSessionsTable, FocusSessionRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $FocusSessionsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _goalIdMeta = const VerificationMeta('goalId');
+  @override
+  late final GeneratedColumn<int> goalId = GeneratedColumn<int>(
+    'goal_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES goals (id)',
+    ),
+  );
+  @override
+  late final GeneratedColumnWithTypeConverter<LocalDate, String> date =
+      GeneratedColumn<String>(
+        'date',
+        aliasedName,
+        false,
+        type: DriftSqlType.string,
+        requiredDuringInsert: true,
+      ).withConverter<LocalDate>($FocusSessionsTable.$converterdate);
+  static const VerificationMeta _plannedSecondsMeta = const VerificationMeta(
+    'plannedSeconds',
+  );
+  @override
+  late final GeneratedColumn<int> plannedSeconds = GeneratedColumn<int>(
+    'planned_seconds',
+    aliasedName,
+    false,
+    check: () => ComparableExpr(plannedSeconds).isBetweenValues(1, 600 * 60),
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _accumulatedSecondsMeta =
+      const VerificationMeta('accumulatedSeconds');
+  @override
+  late final GeneratedColumn<int> accumulatedSeconds = GeneratedColumn<int>(
+    'accumulated_seconds',
+    aliasedName,
+    false,
+    check: () => ComparableExpr(accumulatedSeconds).isBiggerOrEqualValue(0),
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _stateMeta = const VerificationMeta('state');
+  @override
+  late final GeneratedColumn<String> state = GeneratedColumn<String>(
+    'state',
+    aliasedName,
+    false,
+    check: () => state.isIn(const ['running', 'paused', 'completed', 'ended']),
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _startedAtMeta = const VerificationMeta(
+    'startedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> startedAt = GeneratedColumn<DateTime>(
+    'started_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _lastResumedAtMeta = const VerificationMeta(
+    'lastResumedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> lastResumedAt =
+      GeneratedColumn<DateTime>(
+        'last_resumed_at',
+        aliasedName,
+        true,
+        type: DriftSqlType.dateTime,
+        requiredDuringInsert: false,
+      );
+  static const VerificationMeta _pausedAtMeta = const VerificationMeta(
+    'pausedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> pausedAt = GeneratedColumn<DateTime>(
+    'paused_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _endedAtMeta = const VerificationMeta(
+    'endedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> endedAt = GeneratedColumn<DateTime>(
+    'ended_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    goalId,
+    date,
+    plannedSeconds,
+    accumulatedSeconds,
+    state,
+    startedAt,
+    lastResumedAt,
+    pausedAt,
+    endedAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'focus_sessions';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<FocusSessionRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('goal_id')) {
+      context.handle(
+        _goalIdMeta,
+        goalId.isAcceptableOrUnknown(data['goal_id']!, _goalIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_goalIdMeta);
+    }
+    if (data.containsKey('planned_seconds')) {
+      context.handle(
+        _plannedSecondsMeta,
+        plannedSeconds.isAcceptableOrUnknown(
+          data['planned_seconds']!,
+          _plannedSecondsMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_plannedSecondsMeta);
+    }
+    if (data.containsKey('accumulated_seconds')) {
+      context.handle(
+        _accumulatedSecondsMeta,
+        accumulatedSeconds.isAcceptableOrUnknown(
+          data['accumulated_seconds']!,
+          _accumulatedSecondsMeta,
+        ),
+      );
+    }
+    if (data.containsKey('state')) {
+      context.handle(
+        _stateMeta,
+        state.isAcceptableOrUnknown(data['state']!, _stateMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_stateMeta);
+    }
+    if (data.containsKey('started_at')) {
+      context.handle(
+        _startedAtMeta,
+        startedAt.isAcceptableOrUnknown(data['started_at']!, _startedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_startedAtMeta);
+    }
+    if (data.containsKey('last_resumed_at')) {
+      context.handle(
+        _lastResumedAtMeta,
+        lastResumedAt.isAcceptableOrUnknown(
+          data['last_resumed_at']!,
+          _lastResumedAtMeta,
+        ),
+      );
+    }
+    if (data.containsKey('paused_at')) {
+      context.handle(
+        _pausedAtMeta,
+        pausedAt.isAcceptableOrUnknown(data['paused_at']!, _pausedAtMeta),
+      );
+    }
+    if (data.containsKey('ended_at')) {
+      context.handle(
+        _endedAtMeta,
+        endedAt.isAcceptableOrUnknown(data['ended_at']!, _endedAtMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  FocusSessionRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return FocusSessionRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      goalId: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}goal_id'],
+      )!,
+      date: $FocusSessionsTable.$converterdate.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.string,
+          data['${effectivePrefix}date'],
+        )!,
+      ),
+      plannedSeconds: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}planned_seconds'],
+      )!,
+      accumulatedSeconds: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}accumulated_seconds'],
+      )!,
+      state: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}state'],
+      )!,
+      startedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}started_at'],
+      )!,
+      lastResumedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}last_resumed_at'],
+      ),
+      pausedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}paused_at'],
+      ),
+      endedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}ended_at'],
+      ),
+    );
+  }
+
+  @override
+  $FocusSessionsTable createAlias(String alias) {
+    return $FocusSessionsTable(attachedDatabase, alias);
+  }
+
+  static TypeConverter<LocalDate, String> $converterdate =
+      const LocalDateConverter();
+}
+
+class FocusSessionRow extends DataClass implements Insertable<FocusSessionRow> {
+  final int id;
+  final int goalId;
+
+  /// The day this session counts toward: the local day it started.
+  final LocalDate date;
+
+  /// What remained of the day's target when the session started.
+  final int plannedSeconds;
+
+  /// Seconds banked by earlier running stretches.
+  final int accumulatedSeconds;
+  final String state;
+  final DateTime startedAt;
+
+  /// Start of the current running stretch. Set only while running.
+  final DateTime? lastResumedAt;
+
+  /// When the session was paused. Set only while paused.
+  final DateTime? pausedAt;
+
+  /// When the target was reached or the session was ended.
+  final DateTime? endedAt;
+  const FocusSessionRow({
+    required this.id,
+    required this.goalId,
+    required this.date,
+    required this.plannedSeconds,
+    required this.accumulatedSeconds,
+    required this.state,
+    required this.startedAt,
+    this.lastResumedAt,
+    this.pausedAt,
+    this.endedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['goal_id'] = Variable<int>(goalId);
+    {
+      map['date'] = Variable<String>(
+        $FocusSessionsTable.$converterdate.toSql(date),
+      );
+    }
+    map['planned_seconds'] = Variable<int>(plannedSeconds);
+    map['accumulated_seconds'] = Variable<int>(accumulatedSeconds);
+    map['state'] = Variable<String>(state);
+    map['started_at'] = Variable<DateTime>(startedAt);
+    if (!nullToAbsent || lastResumedAt != null) {
+      map['last_resumed_at'] = Variable<DateTime>(lastResumedAt);
+    }
+    if (!nullToAbsent || pausedAt != null) {
+      map['paused_at'] = Variable<DateTime>(pausedAt);
+    }
+    if (!nullToAbsent || endedAt != null) {
+      map['ended_at'] = Variable<DateTime>(endedAt);
+    }
+    return map;
+  }
+
+  FocusSessionsCompanion toCompanion(bool nullToAbsent) {
+    return FocusSessionsCompanion(
+      id: Value(id),
+      goalId: Value(goalId),
+      date: Value(date),
+      plannedSeconds: Value(plannedSeconds),
+      accumulatedSeconds: Value(accumulatedSeconds),
+      state: Value(state),
+      startedAt: Value(startedAt),
+      lastResumedAt: lastResumedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(lastResumedAt),
+      pausedAt: pausedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(pausedAt),
+      endedAt: endedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(endedAt),
+    );
+  }
+
+  factory FocusSessionRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return FocusSessionRow(
+      id: serializer.fromJson<int>(json['id']),
+      goalId: serializer.fromJson<int>(json['goalId']),
+      date: serializer.fromJson<LocalDate>(json['date']),
+      plannedSeconds: serializer.fromJson<int>(json['plannedSeconds']),
+      accumulatedSeconds: serializer.fromJson<int>(json['accumulatedSeconds']),
+      state: serializer.fromJson<String>(json['state']),
+      startedAt: serializer.fromJson<DateTime>(json['startedAt']),
+      lastResumedAt: serializer.fromJson<DateTime?>(json['lastResumedAt']),
+      pausedAt: serializer.fromJson<DateTime?>(json['pausedAt']),
+      endedAt: serializer.fromJson<DateTime?>(json['endedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'goalId': serializer.toJson<int>(goalId),
+      'date': serializer.toJson<LocalDate>(date),
+      'plannedSeconds': serializer.toJson<int>(plannedSeconds),
+      'accumulatedSeconds': serializer.toJson<int>(accumulatedSeconds),
+      'state': serializer.toJson<String>(state),
+      'startedAt': serializer.toJson<DateTime>(startedAt),
+      'lastResumedAt': serializer.toJson<DateTime?>(lastResumedAt),
+      'pausedAt': serializer.toJson<DateTime?>(pausedAt),
+      'endedAt': serializer.toJson<DateTime?>(endedAt),
+    };
+  }
+
+  FocusSessionRow copyWith({
+    int? id,
+    int? goalId,
+    LocalDate? date,
+    int? plannedSeconds,
+    int? accumulatedSeconds,
+    String? state,
+    DateTime? startedAt,
+    Value<DateTime?> lastResumedAt = const Value.absent(),
+    Value<DateTime?> pausedAt = const Value.absent(),
+    Value<DateTime?> endedAt = const Value.absent(),
+  }) => FocusSessionRow(
+    id: id ?? this.id,
+    goalId: goalId ?? this.goalId,
+    date: date ?? this.date,
+    plannedSeconds: plannedSeconds ?? this.plannedSeconds,
+    accumulatedSeconds: accumulatedSeconds ?? this.accumulatedSeconds,
+    state: state ?? this.state,
+    startedAt: startedAt ?? this.startedAt,
+    lastResumedAt: lastResumedAt.present
+        ? lastResumedAt.value
+        : this.lastResumedAt,
+    pausedAt: pausedAt.present ? pausedAt.value : this.pausedAt,
+    endedAt: endedAt.present ? endedAt.value : this.endedAt,
+  );
+  FocusSessionRow copyWithCompanion(FocusSessionsCompanion data) {
+    return FocusSessionRow(
+      id: data.id.present ? data.id.value : this.id,
+      goalId: data.goalId.present ? data.goalId.value : this.goalId,
+      date: data.date.present ? data.date.value : this.date,
+      plannedSeconds: data.plannedSeconds.present
+          ? data.plannedSeconds.value
+          : this.plannedSeconds,
+      accumulatedSeconds: data.accumulatedSeconds.present
+          ? data.accumulatedSeconds.value
+          : this.accumulatedSeconds,
+      state: data.state.present ? data.state.value : this.state,
+      startedAt: data.startedAt.present ? data.startedAt.value : this.startedAt,
+      lastResumedAt: data.lastResumedAt.present
+          ? data.lastResumedAt.value
+          : this.lastResumedAt,
+      pausedAt: data.pausedAt.present ? data.pausedAt.value : this.pausedAt,
+      endedAt: data.endedAt.present ? data.endedAt.value : this.endedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('FocusSessionRow(')
+          ..write('id: $id, ')
+          ..write('goalId: $goalId, ')
+          ..write('date: $date, ')
+          ..write('plannedSeconds: $plannedSeconds, ')
+          ..write('accumulatedSeconds: $accumulatedSeconds, ')
+          ..write('state: $state, ')
+          ..write('startedAt: $startedAt, ')
+          ..write('lastResumedAt: $lastResumedAt, ')
+          ..write('pausedAt: $pausedAt, ')
+          ..write('endedAt: $endedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    goalId,
+    date,
+    plannedSeconds,
+    accumulatedSeconds,
+    state,
+    startedAt,
+    lastResumedAt,
+    pausedAt,
+    endedAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is FocusSessionRow &&
+          other.id == this.id &&
+          other.goalId == this.goalId &&
+          other.date == this.date &&
+          other.plannedSeconds == this.plannedSeconds &&
+          other.accumulatedSeconds == this.accumulatedSeconds &&
+          other.state == this.state &&
+          other.startedAt == this.startedAt &&
+          other.lastResumedAt == this.lastResumedAt &&
+          other.pausedAt == this.pausedAt &&
+          other.endedAt == this.endedAt);
+}
+
+class FocusSessionsCompanion extends UpdateCompanion<FocusSessionRow> {
+  final Value<int> id;
+  final Value<int> goalId;
+  final Value<LocalDate> date;
+  final Value<int> plannedSeconds;
+  final Value<int> accumulatedSeconds;
+  final Value<String> state;
+  final Value<DateTime> startedAt;
+  final Value<DateTime?> lastResumedAt;
+  final Value<DateTime?> pausedAt;
+  final Value<DateTime?> endedAt;
+  const FocusSessionsCompanion({
+    this.id = const Value.absent(),
+    this.goalId = const Value.absent(),
+    this.date = const Value.absent(),
+    this.plannedSeconds = const Value.absent(),
+    this.accumulatedSeconds = const Value.absent(),
+    this.state = const Value.absent(),
+    this.startedAt = const Value.absent(),
+    this.lastResumedAt = const Value.absent(),
+    this.pausedAt = const Value.absent(),
+    this.endedAt = const Value.absent(),
+  });
+  FocusSessionsCompanion.insert({
+    this.id = const Value.absent(),
+    required int goalId,
+    required LocalDate date,
+    required int plannedSeconds,
+    this.accumulatedSeconds = const Value.absent(),
+    required String state,
+    required DateTime startedAt,
+    this.lastResumedAt = const Value.absent(),
+    this.pausedAt = const Value.absent(),
+    this.endedAt = const Value.absent(),
+  }) : goalId = Value(goalId),
+       date = Value(date),
+       plannedSeconds = Value(plannedSeconds),
+       state = Value(state),
+       startedAt = Value(startedAt);
+  static Insertable<FocusSessionRow> custom({
+    Expression<int>? id,
+    Expression<int>? goalId,
+    Expression<String>? date,
+    Expression<int>? plannedSeconds,
+    Expression<int>? accumulatedSeconds,
+    Expression<String>? state,
+    Expression<DateTime>? startedAt,
+    Expression<DateTime>? lastResumedAt,
+    Expression<DateTime>? pausedAt,
+    Expression<DateTime>? endedAt,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (goalId != null) 'goal_id': goalId,
+      if (date != null) 'date': date,
+      if (plannedSeconds != null) 'planned_seconds': plannedSeconds,
+      if (accumulatedSeconds != null) 'accumulated_seconds': accumulatedSeconds,
+      if (state != null) 'state': state,
+      if (startedAt != null) 'started_at': startedAt,
+      if (lastResumedAt != null) 'last_resumed_at': lastResumedAt,
+      if (pausedAt != null) 'paused_at': pausedAt,
+      if (endedAt != null) 'ended_at': endedAt,
+    });
+  }
+
+  FocusSessionsCompanion copyWith({
+    Value<int>? id,
+    Value<int>? goalId,
+    Value<LocalDate>? date,
+    Value<int>? plannedSeconds,
+    Value<int>? accumulatedSeconds,
+    Value<String>? state,
+    Value<DateTime>? startedAt,
+    Value<DateTime?>? lastResumedAt,
+    Value<DateTime?>? pausedAt,
+    Value<DateTime?>? endedAt,
+  }) {
+    return FocusSessionsCompanion(
+      id: id ?? this.id,
+      goalId: goalId ?? this.goalId,
+      date: date ?? this.date,
+      plannedSeconds: plannedSeconds ?? this.plannedSeconds,
+      accumulatedSeconds: accumulatedSeconds ?? this.accumulatedSeconds,
+      state: state ?? this.state,
+      startedAt: startedAt ?? this.startedAt,
+      lastResumedAt: lastResumedAt ?? this.lastResumedAt,
+      pausedAt: pausedAt ?? this.pausedAt,
+      endedAt: endedAt ?? this.endedAt,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (goalId.present) {
+      map['goal_id'] = Variable<int>(goalId.value);
+    }
+    if (date.present) {
+      map['date'] = Variable<String>(
+        $FocusSessionsTable.$converterdate.toSql(date.value),
+      );
+    }
+    if (plannedSeconds.present) {
+      map['planned_seconds'] = Variable<int>(plannedSeconds.value);
+    }
+    if (accumulatedSeconds.present) {
+      map['accumulated_seconds'] = Variable<int>(accumulatedSeconds.value);
+    }
+    if (state.present) {
+      map['state'] = Variable<String>(state.value);
+    }
+    if (startedAt.present) {
+      map['started_at'] = Variable<DateTime>(startedAt.value);
+    }
+    if (lastResumedAt.present) {
+      map['last_resumed_at'] = Variable<DateTime>(lastResumedAt.value);
+    }
+    if (pausedAt.present) {
+      map['paused_at'] = Variable<DateTime>(pausedAt.value);
+    }
+    if (endedAt.present) {
+      map['ended_at'] = Variable<DateTime>(endedAt.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('FocusSessionsCompanion(')
+          ..write('id: $id, ')
+          ..write('goalId: $goalId, ')
+          ..write('date: $date, ')
+          ..write('plannedSeconds: $plannedSeconds, ')
+          ..write('accumulatedSeconds: $accumulatedSeconds, ')
+          ..write('state: $state, ')
+          ..write('startedAt: $startedAt, ')
+          ..write('lastResumedAt: $lastResumedAt, ')
+          ..write('pausedAt: $pausedAt, ')
+          ..write('endedAt: $endedAt')
           ..write(')'))
         .toString();
   }
@@ -1372,9 +2003,18 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
   late final $GoalsTable goals = $GoalsTable(this);
   late final $DailyLogsTable dailyLogs = $DailyLogsTable(this);
+  late final $FocusSessionsTable focusSessions = $FocusSessionsTable(this);
   late final Index dailyLogsDate = Index(
     'daily_logs_date',
     'CREATE INDEX daily_logs_date ON daily_logs (date)',
+  );
+  late final Index focusSessionsGoalDate = Index(
+    'focus_sessions_goal_date',
+    'CREATE INDEX focus_sessions_goal_date ON focus_sessions (goal_id, date)',
+  );
+  late final Index focusSessionsOneActive = Index(
+    'focus_sessions_one_active',
+    'CREATE UNIQUE INDEX focus_sessions_one_active ON focus_sessions ((state IN (\'running\', \'paused\'))) WHERE state IN (\'running\', \'paused\')',
   );
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
@@ -1383,7 +2023,10 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   List<DatabaseSchemaEntity> get allSchemaEntities => [
     goals,
     dailyLogs,
+    focusSessions,
     dailyLogsDate,
+    focusSessionsGoalDate,
+    focusSessionsOneActive,
   ];
   @override
   DriftDatabaseOptions get options =>
@@ -1440,6 +2083,24 @@ final class $$GoalsTableReferences
     ).filter((f) => f.goalId.id.sqlEquals($_itemColumn<int>('id')!));
 
     final cache = $_typedResult.readTableOrNull(_dailyLogsRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+
+  static MultiTypedResultKey<$FocusSessionsTable, List<FocusSessionRow>>
+  _focusSessionsRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.focusSessions,
+    aliasName: 'goals__id__focus_sessions__goal_id',
+  );
+
+  $$FocusSessionsTableProcessedTableManager get focusSessionsRefs {
+    final manager = $$FocusSessionsTableTableManager(
+      $_db,
+      $_db.focusSessions,
+    ).filter((f) => f.goalId.id.sqlEquals($_itemColumn<int>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_focusSessionsRefsTable($_db));
     return ProcessedTableManager(
       manager.$state.copyWith(prefetchedData: cache),
     );
@@ -1542,6 +2203,31 @@ class $$GoalsTableFilterComposer extends Composer<_$AppDatabase, $GoalsTable> {
           }) => $$DailyLogsTableFilterComposer(
             $db: $db,
             $table: $db.dailyLogs,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> focusSessionsRefs(
+    Expression<bool> Function($$FocusSessionsTableFilterComposer f) f,
+  ) {
+    final $$FocusSessionsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.focusSessions,
+      getReferencedColumn: (t) => t.goalId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$FocusSessionsTableFilterComposer(
+            $db: $db,
+            $table: $db.focusSessions,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
             $removeJoinBuilderFromRootComposer:
@@ -1720,6 +2406,31 @@ class $$GoalsTableAnnotationComposer
     );
     return f(composer);
   }
+
+  Expression<T> focusSessionsRefs<T extends Object>(
+    Expression<T> Function($$FocusSessionsTableAnnotationComposer a) f,
+  ) {
+    final $$FocusSessionsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.focusSessions,
+      getReferencedColumn: (t) => t.goalId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$FocusSessionsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.focusSessions,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
 }
 
 class $$GoalsTableTableManager
@@ -1735,7 +2446,7 @@ class $$GoalsTableTableManager
           $$GoalsTableUpdateCompanionBuilder,
           (GoalRow, $$GoalsTableReferences),
           GoalRow,
-          PrefetchHooks Function({bool dailyLogsRefs})
+          PrefetchHooks Function({bool dailyLogsRefs, bool focusSessionsRefs})
         > {
   $$GoalsTableTableManager(_$AppDatabase db, $GoalsTable table)
     : super(
@@ -1820,33 +2531,61 @@ class $$GoalsTableTableManager
                 ),
               )
               .toList(),
-          prefetchHooksCallback: ({dailyLogsRefs = false}) {
-            return PrefetchHooks(
-              db: db,
-              explicitlyWatchedTables: [if (dailyLogsRefs) db.dailyLogs],
-              addJoins: null,
-              getPrefetchedDataCallback: (items) async {
-                return [
-                  if (dailyLogsRefs)
-                    await $_getPrefetchedDataByColumns<
-                      GoalRow,
-                      $GoalsTable,
-                      DailyLogRow,
-                      $DailyLogsTable
-                    >(
-                      currentTable: table,
-                      referencedTable: $$GoalsTableReferences
-                          ._dailyLogsRefsTable(db),
-                      managerFromTypedResult: (p0) =>
-                          $$GoalsTableReferences(db, table, p0).dailyLogsRefs,
-                      currentColumn: 'id',
-                      referencedColumn: 'goal_id',
-                      typedResults: items,
-                    ),
-                ];
+          prefetchHooksCallback:
+              ({dailyLogsRefs = false, focusSessionsRefs = false}) {
+                return PrefetchHooks(
+                  db: db,
+                  explicitlyWatchedTables: [
+                    if (dailyLogsRefs) db.dailyLogs,
+                    if (focusSessionsRefs) db.focusSessions,
+                  ],
+                  addJoins: null,
+                  getPrefetchedDataCallback: (items) async {
+                    return [
+                      if (dailyLogsRefs)
+                        await $_getPrefetchedDataByColumns<
+                          GoalRow,
+                          $GoalsTable,
+                          DailyLogRow,
+                          $DailyLogsTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$GoalsTableReferences
+                              ._dailyLogsRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$GoalsTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).dailyLogsRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'goal_id',
+                          typedResults: items,
+                        ),
+                      if (focusSessionsRefs)
+                        await $_getPrefetchedDataByColumns<
+                          GoalRow,
+                          $GoalsTable,
+                          FocusSessionRow,
+                          $FocusSessionsTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$GoalsTableReferences
+                              ._focusSessionsRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$GoalsTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).focusSessionsRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'goal_id',
+                          typedResults: items,
+                        ),
+                    ];
+                  },
+                );
               },
-            );
-          },
         ),
       );
 }
@@ -1863,14 +2602,14 @@ typedef $$GoalsTableProcessedTableManager =
       $$GoalsTableUpdateCompanionBuilder,
       (GoalRow, $$GoalsTableReferences),
       GoalRow,
-      PrefetchHooks Function({bool dailyLogsRefs})
+      PrefetchHooks Function({bool dailyLogsRefs, bool focusSessionsRefs})
     >;
 typedef $$DailyLogsTableCreateCompanionBuilder = DailyLogsCompanion Function({
   Value<int> id,
   required int goalId,
   required LocalDate date,
   required int targetMinutes,
-  Value<int> completedMinutes,
+  Value<int> completedSeconds,
   required String status,
   Value<String?> completionMethod,
   Value<DateTime?> completedAt,
@@ -1880,7 +2619,7 @@ typedef $$DailyLogsTableUpdateCompanionBuilder = DailyLogsCompanion Function({
   Value<int> goalId,
   Value<LocalDate> date,
   Value<int> targetMinutes,
-  Value<int> completedMinutes,
+  Value<int> completedSeconds,
   Value<String> status,
   Value<String?> completionMethod,
   Value<DateTime?> completedAt,
@@ -1933,8 +2672,8 @@ class $$DailyLogsTableFilterComposer
     builder: (column) => ColumnFilters(column),
   );
 
-  ColumnFilters<int> get completedMinutes => $composableBuilder(
-    column: $table.completedMinutes,
+  ColumnFilters<int> get completedSeconds => $composableBuilder(
+    column: $table.completedSeconds,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -2001,8 +2740,8 @@ class $$DailyLogsTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
-  ColumnOrderings<int> get completedMinutes => $composableBuilder(
-    column: $table.completedMinutes,
+  ColumnOrderings<int> get completedSeconds => $composableBuilder(
+    column: $table.completedSeconds,
     builder: (column) => ColumnOrderings(column),
   );
 
@@ -2065,8 +2804,8 @@ class $$DailyLogsTableAnnotationComposer
     builder: (column) => column,
   );
 
-  GeneratedColumn<int> get completedMinutes => $composableBuilder(
-    column: $table.completedMinutes,
+  GeneratedColumn<int> get completedSeconds => $composableBuilder(
+    column: $table.completedSeconds,
     builder: (column) => column,
   );
 
@@ -2139,7 +2878,7 @@ class $$DailyLogsTableTableManager
                 Value<int> goalId = const Value.absent(),
                 Value<LocalDate> date = const Value.absent(),
                 Value<int> targetMinutes = const Value.absent(),
-                Value<int> completedMinutes = const Value.absent(),
+                Value<int> completedSeconds = const Value.absent(),
                 Value<String> status = const Value.absent(),
                 Value<String?> completionMethod = const Value.absent(),
                 Value<DateTime?> completedAt = const Value.absent(),
@@ -2148,7 +2887,7 @@ class $$DailyLogsTableTableManager
                 goalId: goalId,
                 date: date,
                 targetMinutes: targetMinutes,
-                completedMinutes: completedMinutes,
+                completedSeconds: completedSeconds,
                 status: status,
                 completionMethod: completionMethod,
                 completedAt: completedAt,
@@ -2159,7 +2898,7 @@ class $$DailyLogsTableTableManager
                 required int goalId,
                 required LocalDate date,
                 required int targetMinutes,
-                Value<int> completedMinutes = const Value.absent(),
+                Value<int> completedSeconds = const Value.absent(),
                 required String status,
                 Value<String?> completionMethod = const Value.absent(),
                 Value<DateTime?> completedAt = const Value.absent(),
@@ -2168,7 +2907,7 @@ class $$DailyLogsTableTableManager
                 goalId: goalId,
                 date: date,
                 targetMinutes: targetMinutes,
-                completedMinutes: completedMinutes,
+                completedSeconds: completedSeconds,
                 status: status,
                 completionMethod: completionMethod,
                 completedAt: completedAt,
@@ -2238,6 +2977,422 @@ typedef $$DailyLogsTableProcessedTableManager =
       DailyLogRow,
       PrefetchHooks Function({bool goalId})
     >;
+typedef $$FocusSessionsTableCreateCompanionBuilder =
+    FocusSessionsCompanion Function({
+      Value<int> id,
+      required int goalId,
+      required LocalDate date,
+      required int plannedSeconds,
+      Value<int> accumulatedSeconds,
+      required String state,
+      required DateTime startedAt,
+      Value<DateTime?> lastResumedAt,
+      Value<DateTime?> pausedAt,
+      Value<DateTime?> endedAt,
+    });
+typedef $$FocusSessionsTableUpdateCompanionBuilder =
+    FocusSessionsCompanion Function({
+      Value<int> id,
+      Value<int> goalId,
+      Value<LocalDate> date,
+      Value<int> plannedSeconds,
+      Value<int> accumulatedSeconds,
+      Value<String> state,
+      Value<DateTime> startedAt,
+      Value<DateTime?> lastResumedAt,
+      Value<DateTime?> pausedAt,
+      Value<DateTime?> endedAt,
+    });
+
+final class $$FocusSessionsTableReferences
+    extends
+        BaseReferences<_$AppDatabase, $FocusSessionsTable, FocusSessionRow> {
+  $$FocusSessionsTableReferences(
+    super.$_db,
+    super.$_table,
+    super.$_typedResult,
+  );
+
+  static $GoalsTable _goalIdTable(_$AppDatabase db) =>
+      db.goals.createAlias('focus_sessions__goal_id__goals__id');
+
+  $$GoalsTableProcessedTableManager get goalId {
+    final $_column = $_itemColumn<int>('goal_id')!;
+
+    final manager = $$GoalsTableTableManager(
+      $_db,
+      $_db.goals,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_goalIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$FocusSessionsTableFilterComposer
+    extends Composer<_$AppDatabase, $FocusSessionsTable> {
+  $$FocusSessionsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnWithTypeConverterFilters<LocalDate, LocalDate, String> get date =>
+      $composableBuilder(
+        column: $table.date,
+        builder: (column) => ColumnWithTypeConverterFilters(column),
+      );
+
+  ColumnFilters<int> get plannedSeconds => $composableBuilder(
+    column: $table.plannedSeconds,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get accumulatedSeconds => $composableBuilder(
+    column: $table.accumulatedSeconds,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get state => $composableBuilder(
+    column: $table.state,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get startedAt => $composableBuilder(
+    column: $table.startedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get lastResumedAt => $composableBuilder(
+    column: $table.lastResumedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get pausedAt => $composableBuilder(
+    column: $table.pausedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get endedAt => $composableBuilder(
+    column: $table.endedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$GoalsTableFilterComposer get goalId {
+    final $$GoalsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.goalId,
+      referencedTable: $db.goals,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$GoalsTableFilterComposer(
+            $db: $db,
+            $table: $db.goals,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$FocusSessionsTableOrderingComposer
+    extends Composer<_$AppDatabase, $FocusSessionsTable> {
+  $$FocusSessionsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get date => $composableBuilder(
+    column: $table.date,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get plannedSeconds => $composableBuilder(
+    column: $table.plannedSeconds,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get accumulatedSeconds => $composableBuilder(
+    column: $table.accumulatedSeconds,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get state => $composableBuilder(
+    column: $table.state,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get startedAt => $composableBuilder(
+    column: $table.startedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get lastResumedAt => $composableBuilder(
+    column: $table.lastResumedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get pausedAt => $composableBuilder(
+    column: $table.pausedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get endedAt => $composableBuilder(
+    column: $table.endedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$GoalsTableOrderingComposer get goalId {
+    final $$GoalsTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.goalId,
+      referencedTable: $db.goals,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$GoalsTableOrderingComposer(
+            $db: $db,
+            $table: $db.goals,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$FocusSessionsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $FocusSessionsTable> {
+  $$FocusSessionsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumnWithTypeConverter<LocalDate, String> get date =>
+      $composableBuilder(column: $table.date, builder: (column) => column);
+
+  GeneratedColumn<int> get plannedSeconds => $composableBuilder(
+    column: $table.plannedSeconds,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get accumulatedSeconds => $composableBuilder(
+    column: $table.accumulatedSeconds,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get state =>
+      $composableBuilder(column: $table.state, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get startedAt =>
+      $composableBuilder(column: $table.startedAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get lastResumedAt => $composableBuilder(
+    column: $table.lastResumedAt,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get pausedAt =>
+      $composableBuilder(column: $table.pausedAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get endedAt =>
+      $composableBuilder(column: $table.endedAt, builder: (column) => column);
+
+  $$GoalsTableAnnotationComposer get goalId {
+    final $$GoalsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.goalId,
+      referencedTable: $db.goals,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$GoalsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.goals,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$FocusSessionsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $FocusSessionsTable,
+          FocusSessionRow,
+          $$FocusSessionsTableFilterComposer,
+          $$FocusSessionsTableOrderingComposer,
+          $$FocusSessionsTableAnnotationComposer,
+          $$FocusSessionsTableCreateCompanionBuilder,
+          $$FocusSessionsTableUpdateCompanionBuilder,
+          (FocusSessionRow, $$FocusSessionsTableReferences),
+          FocusSessionRow,
+          PrefetchHooks Function({bool goalId})
+        > {
+  $$FocusSessionsTableTableManager(_$AppDatabase db, $FocusSessionsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$FocusSessionsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$FocusSessionsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$FocusSessionsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<int> goalId = const Value.absent(),
+                Value<LocalDate> date = const Value.absent(),
+                Value<int> plannedSeconds = const Value.absent(),
+                Value<int> accumulatedSeconds = const Value.absent(),
+                Value<String> state = const Value.absent(),
+                Value<DateTime> startedAt = const Value.absent(),
+                Value<DateTime?> lastResumedAt = const Value.absent(),
+                Value<DateTime?> pausedAt = const Value.absent(),
+                Value<DateTime?> endedAt = const Value.absent(),
+              }) => FocusSessionsCompanion(
+                id: id,
+                goalId: goalId,
+                date: date,
+                plannedSeconds: plannedSeconds,
+                accumulatedSeconds: accumulatedSeconds,
+                state: state,
+                startedAt: startedAt,
+                lastResumedAt: lastResumedAt,
+                pausedAt: pausedAt,
+                endedAt: endedAt,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required int goalId,
+                required LocalDate date,
+                required int plannedSeconds,
+                Value<int> accumulatedSeconds = const Value.absent(),
+                required String state,
+                required DateTime startedAt,
+                Value<DateTime?> lastResumedAt = const Value.absent(),
+                Value<DateTime?> pausedAt = const Value.absent(),
+                Value<DateTime?> endedAt = const Value.absent(),
+              }) => FocusSessionsCompanion.insert(
+                id: id,
+                goalId: goalId,
+                date: date,
+                plannedSeconds: plannedSeconds,
+                accumulatedSeconds: accumulatedSeconds,
+                state: state,
+                startedAt: startedAt,
+                lastResumedAt: lastResumedAt,
+                pausedAt: pausedAt,
+                endedAt: endedAt,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$FocusSessionsTable, FocusSessionRow>(table),
+                  $$FocusSessionsTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({goalId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (goalId) {
+                      state = state.withJoin(
+                        currentTable: table,
+                        currentColumn: table.goalId,
+                        referencedTable: $$FocusSessionsTableReferences
+                            ._goalIdTable(db),
+                        referencedColumn: $$FocusSessionsTableReferences
+                            ._goalIdTable(db)
+                            .id,
+                      ) as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$FocusSessionsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $FocusSessionsTable,
+      FocusSessionRow,
+      $$FocusSessionsTableFilterComposer,
+      $$FocusSessionsTableOrderingComposer,
+      $$FocusSessionsTableAnnotationComposer,
+      $$FocusSessionsTableCreateCompanionBuilder,
+      $$FocusSessionsTableUpdateCompanionBuilder,
+      (FocusSessionRow, $$FocusSessionsTableReferences),
+      FocusSessionRow,
+      PrefetchHooks Function({bool goalId})
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -2246,4 +3401,6 @@ class $AppDatabaseManager {
       $$GoalsTableTableManager(_db, _db.goals);
   $$DailyLogsTableTableManager get dailyLogs =>
       $$DailyLogsTableTableManager(_db, _db.dailyLogs);
+  $$FocusSessionsTableTableManager get focusSessions =>
+      $$FocusSessionsTableTableManager(_db, _db.focusSessions);
 }

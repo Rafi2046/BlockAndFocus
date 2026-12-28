@@ -31,7 +31,7 @@ extension DailyLogRowMapper on DailyLogRow {
     goalId: goalId,
     date: date,
     targetMinutes: targetMinutes,
-    completedMinutes: completedMinutes,
+    completedSeconds: completedSeconds,
     status: LogStatus.fromKey(status),
     completionMethod: CompletionMethod.fromKey(completionMethod),
     completedAt: completedAt,

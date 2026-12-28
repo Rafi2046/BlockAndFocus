@@ -38,12 +38,13 @@ class TodayRowRules {
     }
     if (row.status == LogStatus.completed.name) return;
     final byId = _db.update(_db.dailyLogs)..where((l) => l.id.equals(row.id));
-    if (!scheduled && row.completedMinutes == 0) {
+    if (!scheduled && row.completedSeconds == 0) {
       await (_db.delete(_db.dailyLogs)..where((l) => l.id.equals(row.id))).go();
       return;
     }
     final target = goal.targetMinutes;
-    final reached = row.completedMinutes > 0 && row.completedMinutes >= target;
+    final reached =
+        row.completedSeconds > 0 && row.completedSeconds >= target * 60;
     await byId.write(
       DailyLogsCompanion(
         targetMinutes: Value(target),
@@ -63,7 +64,7 @@ class TodayRowRules {
               l.goalId.equals(goalId) &
               l.date.equals(today.toIsoString()) &
               l.status.equals(_pending) &
-              l.completedMinutes.equals(0),
+              l.completedSeconds.equals(0),
         ))
         .go();
   }
@@ -78,7 +79,7 @@ class TodayRowRules {
               l.goalId.equals(goalId) &
               before &
               l.status.equals(_pending) &
-              l.completedMinutes.equals(0),
+              l.completedSeconds.equals(0),
         ))
         .go();
     await (_db.update(_db.dailyLogs)..where(

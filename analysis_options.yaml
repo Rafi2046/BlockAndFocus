@@ -12,6 +12,7 @@ analyzer:
     - build/**
     - lib/core/l10n/generated/**
     - '**/*.g.dart'
+    - '**/*.steps.dart'
     - android/**
     - ios/**
     - web/**

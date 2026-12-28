@@ -72,12 +72,12 @@ class DbHarness {
       e.key.toIsoString(): e.value.status.name,
   };
 
-  /// Simulates timer minutes (Phase 3) by writing them directly.
+  /// Writes tracked time directly, in whole minutes for readability.
   Future<void> recordMinutes(int goalId, LocalDate date, int minutes) {
     return (db.update(db.dailyLogs)..where(
           (l) => l.goalId.equals(goalId) & l.date.equals(date.toIsoString()),
         ))
-        .write(DailyLogsCompanion(completedMinutes: Value(minutes)));
+        .write(DailyLogsCompanion(completedSeconds: Value(minutes * 60)));
   }
 
   Future<void> close() => db.close();

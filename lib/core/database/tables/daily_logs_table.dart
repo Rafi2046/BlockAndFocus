@@ -21,10 +21,10 @@ class DailyLogs extends Table {
   IntColumn get targetMinutes =>
       integer().check(targetMinutes.isBetweenValues(1, 600))();
 
-  /// Real tracked minutes only. Manual completion never changes it.
-  IntColumn get completedMinutes => integer()
+  /// Real tracked seconds only. Manual completion never changes it.
+  IntColumn get completedSeconds => integer()
       .withDefault(const Constant(0))
-      .check(completedMinutes.isBiggerOrEqualValue(0))();
+      .check(completedSeconds.isBiggerOrEqualValue(0))();
 
   TextColumn get status =>
       text().check(status.isIn(const ['pending', 'completed', 'missed']))();

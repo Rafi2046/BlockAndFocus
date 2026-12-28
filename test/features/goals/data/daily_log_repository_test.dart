@@ -21,7 +21,7 @@ void main() {
     final log = (await h.logsOf(id))[monday]!;
     expect(log.status, LogStatus.completed);
     expect(log.completionMethod, CompletionMethod.manual);
-    expect(log.completedMinutes, 4);
+    expect(log.completedSeconds, 4 * 60);
     expect(log.completedAt, h.clock.now().toUtc());
   });
 
@@ -34,7 +34,7 @@ void main() {
     expect(log.status, LogStatus.pending);
     expect(log.completionMethod, isNull);
     expect(log.completedAt, isNull);
-    expect(log.completedMinutes, 4);
+    expect(log.completedSeconds, 4 * 60);
   });
 
   test('undo is refused after midnight and for timer completions', () async {

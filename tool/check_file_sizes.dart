@@ -10,6 +10,8 @@ const List<String> roots = ['lib', 'test', 'tool'];
 bool isGenerated(String path) =>
     path.endsWith('.g.dart') ||
     path.endsWith('.freezed.dart') ||
+    // Drift's make-migrations output.
+    path.endsWith('.steps.dart') ||
     path.contains(
       '${Platform.pathSeparator}generated${Platform.pathSeparator}',
     );
