@@ -64,5 +64,18 @@
   "gallerySheetTitle": "এই লক্ষ্যটি মুছে ফেলবেন?",
   "gallerySheetBody": "আপনার স্ট্রিকের ইতিহাস থেকে যাবে। যেকোনো সময় নতুন লক্ষ্য ঠিক করতে পারবেন।",
   "gallerySampleLong": "প্রতিদিনের ছোট ছোট পদক্ষেপ মিলেই বড় পরিবর্তন আসে। যেদিন ধীর মনে হয়, সেদিনও চালিয়ে যান, কারণ নিয়মিত উপস্থিত থাকাই অভ্যাস গড়ে তোলে।",
-  "gallerySampleConjuncts": "ক্ষ্ম স্ত্র ন্ত্র ঙ্ক্ষ র্ক্স শ্রী দ্ধি ক্তৃ ষ্ণু হৃদয় রূপ কৃতজ্ঞ উজ্জ্বল স্বপ্ন"
+  "gallerySampleConjuncts": "ক্ষ্ম স্ত্র ন্ত্র ঙ্ক্ষ র্ক্স শ্রী দ্ধি ক্তৃ ষ্ণু হৃদয় রূপ কৃতজ্ঞ উজ্জ্বল স্বপ্ন",
+  "todaySummary": "{total}টির মধ্যে {done}টি সম্পন্ন",
+  "goalMinutes": "{count, plural, other{{count} মিনিট}}",
+  "goalMarkDone": "সম্পন্ন করুন",
+  "goalUndo": "ফিরিয়ে নিন",
+  "goalDoneLabel": "সম্পন্ন",
+  "goalPendingLabel": "এখনও বাকি",
+  "addGoal": "লক্ষ্য যোগ করুন",
+  "archivedGoalsTitle": "আর্কাইভ করা লক্ষ্য",
+  "todayNothingTitle": "আজ কোনো লক্ষ্য নেই",
+  "todayNothingMessage": "বিশ্রাম নিন। পরের নির্ধারিত দিনে লক্ষ্যগুলো আবার আসবে।",
+  "todayNextOn": "পরের দিন: {day}",
+  "todayAllDoneTitle": "আজকের সব লক্ষ্য পূরণ!",
+  "todayAllDoneMessage": "আপনি লেগে ছিলেন। কাল আবার দেখা হবে।"
 }

@@ -69,5 +69,21 @@
   "gallerySheetBody": "Your streak history stays. You can set a new goal any time.",
   "gallerySampleLong": "Small steps every day add up. Keep going, even on the days it feels slow, because showing up is what builds the habit.",
   "gallerySampleConjuncts": "ক্ষ্ম স্ত্র ন্ত্র ঙ্ক্ষ র্ক্স শ্রী দ্ধি ক্তৃ ষ্ণু হৃদয় রূপ কৃতজ্ঞ উজ্জ্বল স্বপ্ন",
-  "@gallerySampleConjuncts": {"description": "Intentionally Bangla in every locale: stands in for Bangla goal titles shown inside the English UI."}
+  "@gallerySampleConjuncts": {"description": "Intentionally Bangla in every locale: stands in for Bangla goal titles shown inside the English UI."},
+  "todaySummary": "{done} of {total} done",
+  "@todaySummary": {"placeholders": {"done": {"type": "int", "format": "decimalPattern"}, "total": {"type": "int", "format": "decimalPattern"}}},
+  "goalMinutes": "{count, plural, =1{1 min} other{{count} min}}",
+  "@goalMinutes": {"placeholders": {"count": {"type": "int", "format": "decimalPattern"}}},
+  "goalMarkDone": "Mark as done",
+  "goalUndo": "Undo",
+  "goalDoneLabel": "Done",
+  "goalPendingLabel": "Not done yet",
+  "addGoal": "Add goal",
+  "archivedGoalsTitle": "Archived goals",
+  "todayNothingTitle": "Nothing scheduled today",
+  "todayNothingMessage": "Enjoy the rest. Your goals come back on their next day.",
+  "todayNextOn": "Next: {day}",
+  "@todayNextOn": {"placeholders": {"day": {"type": "String"}}},
+  "todayAllDoneTitle": "All done for today",
+  "todayAllDoneMessage": "You showed up. See you tomorrow."
 }

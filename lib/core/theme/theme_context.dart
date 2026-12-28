@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'accent_palette.dart';
 import 'app_colors.dart';
 import 'app_elevation.dart';
 import 'app_motion.dart';
@@ -18,5 +19,6 @@ extension ThemeTokens on BuildContext {
   AppElevation get elevation => _theme.extension<AppElevation>()!;
   AppMotion get motion => _theme.extension<AppMotion>()!;
   AppTextStyles get textStyles => _theme.extension<AppTextStyles>()!;
+  AccentPalette get accents => _theme.extension<AccentPalette>()!;
   TextTheme get textTheme => _theme.textTheme;
 }

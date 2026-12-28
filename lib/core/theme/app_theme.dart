@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'accent_palette.dart';
 import 'app_colors.dart';
 import 'app_elevation.dart';
 import 'app_motion.dart';
@@ -10,16 +11,25 @@ import 'app_typography.dart';
 /// Builds the light and dark [ThemeData] from the design tokens. Component
 /// themes read only tokens, so no widget needs a literal color or size.
 abstract final class AppTheme {
-  static ThemeData get light =>
-      _build(Brightness.light, AppColors.light, AppElevation.light);
+  static ThemeData get light => _build(
+    Brightness.light,
+    AppColors.light,
+    AppElevation.light,
+    AccentPalette.light,
+  );
 
-  static ThemeData get dark =>
-      _build(Brightness.dark, AppColors.dark, AppElevation.dark);
+  static ThemeData get dark => _build(
+    Brightness.dark,
+    AppColors.dark,
+    AppElevation.dark,
+    AccentPalette.dark,
+  );
 
   static ThemeData _build(
     Brightness brightness,
     AppColors c,
     AppElevation elevation,
+    AccentPalette accents,
   ) {
     const spacing = AppSpacing.standard;
     const radii = AppRadii.standard;
@@ -65,6 +75,7 @@ abstract final class AppTheme {
         elevation,
         AppMotion.standard,
         AppTextStyles.forColor(c.textPrimary),
+        accents,
       ],
       appBarTheme: AppBarTheme(
         backgroundColor: c.background,

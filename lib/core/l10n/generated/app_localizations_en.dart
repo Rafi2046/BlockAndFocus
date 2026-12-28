@@ -207,4 +207,68 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get gallerySampleConjuncts =>
       'ক্ষ্ম স্ত্র ন্ত্র ঙ্ক্ষ র্ক্স শ্রী দ্ধি ক্তৃ ষ্ণু হৃদয় রূপ কৃতজ্ঞ উজ্জ্বল স্বপ্ন';
+
+  @override
+  String todaySummary(int done, int total) {
+    final intl.NumberFormat doneNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String doneString = doneNumberFormat.format(done);
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    return '$doneString of $totalString done';
+  }
+
+  @override
+  String goalMinutes(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString min',
+      one: '1 min',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get goalMarkDone => 'Mark as done';
+
+  @override
+  String get goalUndo => 'Undo';
+
+  @override
+  String get goalDoneLabel => 'Done';
+
+  @override
+  String get goalPendingLabel => 'Not done yet';
+
+  @override
+  String get addGoal => 'Add goal';
+
+  @override
+  String get archivedGoalsTitle => 'Archived goals';
+
+  @override
+  String get todayNothingTitle => 'Nothing scheduled today';
+
+  @override
+  String get todayNothingMessage =>
+      'Enjoy the rest. Your goals come back on their next day.';
+
+  @override
+  String todayNextOn(String day) {
+    return 'Next: $day';
+  }
+
+  @override
+  String get todayAllDoneTitle => 'All done for today';
+
+  @override
+  String get todayAllDoneMessage => 'You showed up. See you tomorrow.';
 }

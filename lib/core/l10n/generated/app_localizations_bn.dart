@@ -205,4 +205,67 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String get gallerySampleConjuncts =>
       'ক্ষ্ম স্ত্র ন্ত্র ঙ্ক্ষ র্ক্স শ্রী দ্ধি ক্তৃ ষ্ণু হৃদয় রূপ কৃতজ্ঞ উজ্জ্বল স্বপ্ন';
+
+  @override
+  String todaySummary(int done, int total) {
+    final intl.NumberFormat doneNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String doneString = doneNumberFormat.format(done);
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    return '$totalStringটির মধ্যে $doneStringটি সম্পন্ন';
+  }
+
+  @override
+  String goalMinutes(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString মিনিট',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get goalMarkDone => 'সম্পন্ন করুন';
+
+  @override
+  String get goalUndo => 'ফিরিয়ে নিন';
+
+  @override
+  String get goalDoneLabel => 'সম্পন্ন';
+
+  @override
+  String get goalPendingLabel => 'এখনও বাকি';
+
+  @override
+  String get addGoal => 'লক্ষ্য যোগ করুন';
+
+  @override
+  String get archivedGoalsTitle => 'আর্কাইভ করা লক্ষ্য';
+
+  @override
+  String get todayNothingTitle => 'আজ কোনো লক্ষ্য নেই';
+
+  @override
+  String get todayNothingMessage =>
+      'বিশ্রাম নিন। পরের নির্ধারিত দিনে লক্ষ্যগুলো আবার আসবে।';
+
+  @override
+  String todayNextOn(String day) {
+    return 'পরের দিন: $day';
+  }
+
+  @override
+  String get todayAllDoneTitle => 'আজকের সব লক্ষ্য পূরণ!';
+
+  @override
+  String get todayAllDoneMessage => 'আপনি লেগে ছিলেন। কাল আবার দেখা হবে।';
 }

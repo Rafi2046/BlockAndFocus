@@ -66,6 +66,9 @@ final class LocalDate implements Comparable<LocalDate> {
 
   bool isAfter(LocalDate other) => compareTo(other) > 0;
 
+  /// Local midnight of this date, for formatting with `intl` only.
+  DateTime toDateTime() => DateTime(year, month, day);
+
   /// `yyyy-MM-dd`, the storage format.
   String toIsoString() {
     final y = year.toString().padLeft(4, '0');

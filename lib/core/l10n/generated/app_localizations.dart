@@ -445,6 +445,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'ক্ষ্ম স্ত্র ন্ত্র ঙ্ক্ষ র্ক্স শ্রী দ্ধি ক্তৃ ষ্ণু হৃদয় রূপ কৃতজ্ঞ উজ্জ্বল স্বপ্ন'**
   String get gallerySampleConjuncts;
+
+  /// No description provided for @todaySummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total} done'**
+  String todaySummary(int done, int total);
+
+  /// No description provided for @goalMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 min} other{{count} min}}'**
+  String goalMinutes(int count);
+
+  /// No description provided for @goalMarkDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as done'**
+  String get goalMarkDone;
+
+  /// No description provided for @goalUndo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get goalUndo;
+
+  /// No description provided for @goalDoneLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get goalDoneLabel;
+
+  /// No description provided for @goalPendingLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Not done yet'**
+  String get goalPendingLabel;
+
+  /// No description provided for @addGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'Add goal'**
+  String get addGoal;
+
+  /// No description provided for @archivedGoalsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Archived goals'**
+  String get archivedGoalsTitle;
+
+  /// No description provided for @todayNothingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing scheduled today'**
+  String get todayNothingTitle;
+
+  /// No description provided for @todayNothingMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Enjoy the rest. Your goals come back on their next day.'**
+  String get todayNothingMessage;
+
+  /// No description provided for @todayNextOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Next: {day}'**
+  String todayNextOn(String day);
+
+  /// No description provided for @todayAllDoneTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'All done for today'**
+  String get todayAllDoneTitle;
+
+  /// No description provided for @todayAllDoneMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'You showed up. See you tomorrow.'**
+  String get todayAllDoneMessage;
 }
 
 class _AppLocalizationsDelegate

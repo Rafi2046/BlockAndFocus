@@ -1,0 +1,55 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../../../core/l10n/l10n.dart';
+import '../../../core/theme/theme_context.dart';
+import '../../../core/widgets/app_button.dart';
+
+/// "Mark as done", or the done state with an optional same-day undo.
+class GoalCardActions extends StatelessWidget {
+  const GoalCardActions({
+    super.key,
+    required this.isDone,
+    required this.canUndo,
+    required this.onMarkDone,
+    required this.onUndo,
+  });
+
+  final bool isDone;
+  final bool canUndo;
+  final VoidCallback onMarkDone;
+  final VoidCallback onUndo;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    if (!isDone) {
+      return AppButton(
+        label: l10n.goalMarkDone,
+        icon: Icons.check_rounded,
+        variant: AppButtonVariant.secondary,
+        expand: true,
+        onPressed: onMarkDone,
+      );
+    }
+    final success = context.colors.success;
+    return Row(
+      children: [
+        Icon(Icons.check_circle_rounded, color: success),
+        SizedBox(width: context.spacing.sm),
+        Expanded(
+          child: Text(
+            l10n.goalDoneLabel,
+            style: context.textTheme.labelLarge?.copyWith(color: success),
+          ),
+        ),
+        if (canUndo)
+          AppButton(
+            label: l10n.goalUndo,
+            icon: Icons.undo_rounded,
+            variant: AppButtonVariant.text,
+            onPressed: onUndo,
+          ),
+      ],
+    );
+  }
+}

@@ -1,6 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
+import 'package:drift/native.dart';
+import 'package:goal_app/core/database/app_database.dart';
 import 'package:goal_app/core/l10n/l10n.dart';
 import 'package:goal_app/core/settings/locale_controller.dart';
 import 'package:goal_app/core/settings/settings_repository.dart';
@@ -20,6 +22,11 @@ Future<ProviderContainer> createTestContainer({
   final container = ProviderContainer(
     overrides: [
       sharedPreferencesProvider.overrideWithValue(prefs),
+      appDatabaseProvider.overrideWith((ref) {
+        final db = AppDatabase(NativeDatabase.memory());
+        ref.onDispose(db.close);
+        return db;
+      }),
       ...overrides,
     ],
   );
