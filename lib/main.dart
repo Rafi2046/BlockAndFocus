@@ -1,12 +1,13 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'core/constants/app_strings.dart';
+import 'core/licenses.dart';
 import 'core/theme/app_theme.dart';
 
-// Temporary entry point while the old screens are removed. Replaced by the
-// Phase 1 foundation in the next commit.
+// Temporary entry point until the foundation commit adds routing and l10n.
 void main() {
+  registerFontLicenses();
   runApp(const ProviderScope(child: GoalApp()));
 }
 

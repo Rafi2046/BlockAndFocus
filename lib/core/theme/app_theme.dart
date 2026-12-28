@@ -1,121 +1,123 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
-import '../constants/app_colors.dart';
-import '../constants/app_text_styles.dart';
+import 'app_colors.dart';
+import 'app_elevation.dart';
+import 'app_motion.dart';
+import 'app_radii.dart';
+import 'app_spacing.dart';
+import 'app_typography.dart';
 
+/// Builds the light and dark [ThemeData] from the design tokens. Component
+/// themes read only tokens, so no widget needs a literal color or size.
 abstract final class AppTheme {
-  static ThemeData get light => _base(
-    Brightness.light,
-    const ColorScheme.light(
-      primary: AppColors.primary,
-      secondary: AppColors.accent,
-      surface: AppColors.surface,
-      error: AppColors.error,
-      onPrimary: AppColors.textOnPrimary,
-      onSurface: AppColors.textPrimary,
-    ),
-    scaffoldBackground: AppColors.background,
-    bodyColor: AppColors.textPrimary,
-    subtleColor: AppColors.textSecondary,
-  );
+  static ThemeData get light =>
+      _build(Brightness.light, AppColors.light, AppElevation.light);
 
-  static ThemeData get dark => _base(
-    Brightness.dark,
-    const ColorScheme.dark(
-      primary: AppColors.primary,
-      secondary: AppColors.accent,
-      surface: AppColors.surfaceDark,
-      error: AppColors.error,
-      onPrimary: AppColors.textOnPrimary,
-      onSurface: AppColors.textPrimaryDark,
-    ),
-    scaffoldBackground: AppColors.backgroundDark,
-    bodyColor: AppColors.textPrimaryDark,
-    subtleColor: AppColors.textSecondaryDark,
-  );
+  static ThemeData get dark =>
+      _build(Brightness.dark, AppColors.dark, AppElevation.dark);
 
-  static ThemeData _base(
+  static ThemeData _build(
     Brightness brightness,
-    ColorScheme colorScheme, {
-    required Color scaffoldBackground,
-    required Color bodyColor,
-    required Color subtleColor,
-  }) {
+    AppColors c,
+    AppElevation elevation,
+  ) {
+    const spacing = AppSpacing.standard;
+    const radii = AppRadii.standard;
+    final scheme = ColorScheme(
+      brightness: brightness,
+      primary: c.primary,
+      onPrimary: c.onPrimary,
+      secondary: c.streak,
+      onSecondary: c.onStreak,
+      tertiary: c.success,
+      onTertiary: c.onSuccess,
+      error: c.danger,
+      onError: c.onDanger,
+      surface: c.surface,
+      onSurface: c.textPrimary,
+      onSurfaceVariant: c.textMuted,
+      surfaceContainerLowest: c.background,
+      surfaceContainer: c.surface,
+      surfaceContainerHighest: c.surfaceMuted,
+      outline: c.outline,
+      outlineVariant: c.borderSubtle,
+      shadow: elevation.shadowColor,
+    );
+    final textTheme = AppTypography.textTheme(c.textPrimary, c.textMuted);
+    final minTarget = Size(spacing.minTouchTarget, spacing.minTouchTarget);
+
     return ThemeData(
       useMaterial3: true,
       brightness: brightness,
-      colorScheme: colorScheme,
-      scaffoldBackgroundColor: scaffoldBackground,
-      fontFamily: AppTextStyles.fontFamily,
-      textTheme: _textTheme(bodyColor, subtleColor),
+      colorScheme: scheme,
+      scaffoldBackgroundColor: c.background,
+      fontFamily: AppTypography.body,
+      textTheme: textTheme,
+      materialTapTargetSize: MaterialTapTargetSize.padded,
+      extensions: [
+        c,
+        spacing,
+        radii,
+        elevation,
+        AppMotion.standard,
+        AppTextStyles.forColor(c.textPrimary),
+      ],
       appBarTheme: AppBarTheme(
-        backgroundColor: scaffoldBackground,
-        foregroundColor: bodyColor,
+        backgroundColor: c.background,
+        foregroundColor: c.textPrimary,
+        surfaceTintColor: Colors.transparent,
         elevation: 0,
+        scrolledUnderElevation: 0,
         centerTitle: false,
-        titleTextStyle: AppTextStyles.headlineSmall.copyWith(color: bodyColor),
+        titleTextStyle: textTheme.titleLarge,
       ),
-      cardTheme: CardThemeData(
-        color: colorScheme.surface,
+      navigationBarTheme: NavigationBarThemeData(
+        backgroundColor: c.surface,
+        indicatorColor: c.surfaceMuted,
+        surfaceTintColor: Colors.transparent,
         elevation: 0,
-        margin: EdgeInsets.zero,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-      ),
-      elevatedButtonTheme: ElevatedButtonThemeData(
-        style: ElevatedButton.styleFrom(
-          backgroundColor: colorScheme.primary,
-          foregroundColor: colorScheme.onPrimary,
-          disabledBackgroundColor: AppColors.disabled,
-          minimumSize: const Size.fromHeight(52),
-          elevation: 0,
-          textStyle: AppTextStyles.button,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+        labelTextStyle: WidgetStatePropertyAll(textTheme.labelMedium),
+        iconTheme: WidgetStateProperty.resolveWith(
+          (states) => IconThemeData(
+            color: states.contains(WidgetState.selected)
+                ? c.primary
+                : c.textMuted,
+          ),
         ),
       ),
-      outlinedButtonTheme: OutlinedButtonThemeData(
-        style: OutlinedButton.styleFrom(
-          foregroundColor: colorScheme.primary,
-          minimumSize: const Size.fromHeight(52),
-          textStyle: AppTextStyles.button,
-          side: BorderSide(color: colorScheme.primary),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+      dividerTheme: DividerThemeData(
+        color: c.borderSubtle,
+        thickness: elevation.borderWidth,
+        space: elevation.borderWidth,
+      ),
+      bottomSheetTheme: BottomSheetThemeData(
+        backgroundColor: c.surface,
+        surfaceTintColor: Colors.transparent,
+        modalBarrierColor: c.textPrimary.withValues(alpha: 0.4),
+        shape: RoundedRectangleBorder(borderRadius: radii.sheet),
+        showDragHandle: true,
+        dragHandleColor: c.outline,
+      ),
+      segmentedButtonTheme: SegmentedButtonThemeData(
+        style: ButtonStyle(
+          minimumSize: WidgetStatePropertyAll(minTarget),
+          textStyle: WidgetStatePropertyAll(textTheme.labelLarge),
+          side: WidgetStatePropertyAll(BorderSide(color: c.outline)),
         ),
       ),
-      inputDecorationTheme: InputDecorationTheme(
-        filled: true,
-        fillColor: colorScheme.surface,
-        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(14),
-          borderSide: const BorderSide(color: AppColors.divider),
-        ),
-        enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(14),
-          borderSide: const BorderSide(color: AppColors.divider),
-        ),
-        focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(14),
-          borderSide: BorderSide(color: colorScheme.primary, width: 1.5),
-        ),
+      switchTheme: const SwitchThemeData(
+        materialTapTargetSize: MaterialTapTargetSize.padded,
       ),
-      dividerTheme: const DividerThemeData(
-        color: AppColors.divider,
-        thickness: 1,
-        space: 1,
+      progressIndicatorTheme: ProgressIndicatorThemeData(
+        color: c.primary,
+        circularTrackColor: c.surfaceMuted,
       ),
-    );
-  }
-
-  static TextTheme _textTheme(Color bodyColor, Color subtleColor) {
-    return TextTheme(
-      displayLarge: AppTextStyles.displayLarge.copyWith(color: bodyColor),
-      headlineLarge: AppTextStyles.headlineLarge.copyWith(color: bodyColor),
-      headlineSmall: AppTextStyles.headlineSmall.copyWith(color: bodyColor),
-      titleMedium: AppTextStyles.titleMedium.copyWith(color: bodyColor),
-      bodyLarge: AppTextStyles.bodyLarge.copyWith(color: bodyColor),
-      bodyMedium: AppTextStyles.bodyMedium.copyWith(color: bodyColor),
-      bodySmall: AppTextStyles.caption.copyWith(color: subtleColor),
-      labelLarge: AppTextStyles.button.copyWith(color: bodyColor),
+      listTileTheme: ListTileThemeData(
+        minVerticalPadding: spacing.md,
+        minTileHeight: spacing.minTouchTarget,
+        iconColor: c.textMuted,
+        titleTextStyle: textTheme.bodyLarge,
+      ),
     );
   }
 }
