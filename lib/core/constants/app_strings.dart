@@ -1,7 +1,7 @@
 /// User facing copy. Keeping it in one place keeps the door open for
 /// localisation later without touching widget code.
 abstract final class AppStrings {
-  static const String appName = 'Block & Focus';
+  static const String appName = 'Lege Thako';
   static const String appTagline = 'Guard your attention.';
 
   // Home

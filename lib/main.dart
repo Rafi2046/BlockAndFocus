@@ -3,24 +3,23 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'core/constants/app_strings.dart';
 import 'core/theme/app_theme.dart';
-import 'views/screens/home_screen.dart';
 
+// Temporary entry point while the old screens are removed. Replaced by the
+// Phase 1 foundation in the next commit.
 void main() {
-  runApp(const ProviderScope(child: BlockAndFocusApp()));
+  runApp(const ProviderScope(child: GoalApp()));
 }
 
-class BlockAndFocusApp extends StatelessWidget {
-  const BlockAndFocusApp({super.key});
+class GoalApp extends StatelessWidget {
+  const GoalApp({super.key});
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
       title: AppStrings.appName,
-      debugShowCheckedModeBanner: false,
       theme: AppTheme.light,
       darkTheme: AppTheme.dark,
-      themeMode: ThemeMode.system,
-      home: const HomeScreen(),
+      home: const Scaffold(body: Center(child: Text(AppStrings.appName))),
     );
   }
 }
