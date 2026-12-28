@@ -21,6 +21,7 @@ abstract final class AppTypography {
       fontSize: size,
       fontWeight: weight,
       height: _displayHeight,
+      letterSpacing: 0,
       color: color,
     );
     TextStyle text(double size, FontWeight weight, [Color? tint]) => TextStyle(
@@ -28,6 +29,7 @@ abstract final class AppTypography {
       fontSize: size,
       fontWeight: weight,
       height: _bodyHeight,
+      letterSpacing: 0,
       color: tint ?? color,
     );
 
@@ -62,6 +64,7 @@ final class AppTextStyles extends ThemeExtension<AppTextStyles> {
       fontSize: 56,
       fontWeight: FontWeight.w700,
       height: 1.4,
+      letterSpacing: 0,
       color: color,
       fontFeatures: const [FontFeature.tabularFigures()],
     ),
@@ -70,6 +73,7 @@ final class AppTextStyles extends ThemeExtension<AppTextStyles> {
       fontSize: 20,
       fontWeight: FontWeight.w700,
       height: 1.4,
+      letterSpacing: 0,
       color: color,
       fontFeatures: const [FontFeature.tabularFigures()],
     ),

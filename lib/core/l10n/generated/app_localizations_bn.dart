@@ -16,7 +16,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get navToday => 'আজ';
 
   @override
-  String get navStreak => 'ধারাবাহিকতা';
+  String get navStreak => 'স্ট্রিক';
 
   @override
   String get navSettings => 'সেটিংস';
@@ -29,7 +29,7 @@ class AppLocalizationsBn extends AppLocalizations {
       'একটি দৈনিক লক্ষ্য ঠিক করুন, আমরা আপনাকে লেগে থাকতে সাহায্য করব।';
 
   @override
-  String get streakEmptyTitle => 'আপনার ধারাবাহিকতা এখান থেকে শুরু';
+  String get streakEmptyTitle => 'আপনার স্ট্রিক এখান থেকে শুরু';
 
   @override
   String get streakEmptyMessage =>
@@ -45,10 +45,10 @@ class AppLocalizationsBn extends AppLocalizations {
   String get themeSystem => 'সিস্টেম';
 
   @override
-  String get themeLight => 'হালকা';
+  String get themeLight => 'লাইট';
 
   @override
-  String get themeDark => 'গাঢ়';
+  String get themeDark => 'ডার্ক';
 
   @override
   String get settingsLanguage => 'ভাষা';
@@ -117,7 +117,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String streakBadgeLabel(String days) {
-    return 'ধারাবাহিকতা: $days';
+    return 'স্ট্রিক: $days';
   }
 
   @override
@@ -132,7 +132,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get galleryTitle => 'উইজেট গ্যালারি';
 
   @override
-  String get galleryDarkMode => 'গাঢ়';
+  String get galleryDarkMode => 'ডার্ক';
 
   @override
   String get galleryBangla => 'বাংলা';
@@ -150,7 +150,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get galleryProgress => 'অগ্রগতির বৃত্ত';
 
   @override
-  String get galleryStreak => 'ধারাবাহিকতার ব্যাজ';
+  String get galleryStreak => 'স্ট্রিক ব্যাজ';
 
   @override
   String get galleryStates => 'স্ক্রিনের অবস্থা';
@@ -193,7 +193,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get gallerySheetBody =>
-      'আপনার ধারাবাহিকতার ইতিহাস থেকে যাবে। যেকোনো সময় নতুন লক্ষ্য ঠিক করতে পারবেন।';
+      'আপনার স্ট্রিকের ইতিহাস থেকে যাবে। যেকোনো সময় নতুন লক্ষ্য ঠিক করতে পারবেন।';
 
   @override
   String get gallerySampleLong =>

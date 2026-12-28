@@ -21,6 +21,7 @@ final class AppColors extends ThemeExtension<AppColors> {
     required this.onSuccess,
     required this.danger,
     required this.onDanger,
+    required this.dangerInk,
   });
 
   static const AppColors light = AppColors(
@@ -40,6 +41,7 @@ final class AppColors extends ThemeExtension<AppColors> {
     onSuccess: Color(0xFFFFFFFF), // 5.0 on success
     danger: Color(0xFFB0134B), // 6.9, crimson: hue 339 vs primary 13
     onDanger: Color(0xFFFFFFFF), // 6.9 on danger
+    dangerInk: Color(0xFFB0134B), // 6.9; 5.9 on surfaceMuted
   );
 
   static const AppColors dark = AppColors(
@@ -57,8 +59,12 @@ final class AppColors extends ThemeExtension<AppColors> {
     streakInk: Color(0xFFFFB547), // 9.1
     success: Color(0xFF6CCB9C), // 8.1
     onSuccess: Color(0xFF0B2419), // 8.3 on success
-    danger: Color(0xFFFF7FA6), // 6.8, rose-crimson: hue 342 vs primary 16
-    onDanger: Color(0xFF3A0617), // 7.3 on danger
+    // Deep crimson fill with light text: hue 344 vs primary 16, and the
+    // inverse lightness of primary. Fill vs surface is 2.3, so destructive
+    // controls always carry a label and icon.
+    danger: Color(0xFFB0173F),
+    onDanger: Color(0xFFFCEBEF), // 6.0 on danger
+    dangerInk: Color(0xFFEF8C9E), // 6.8; 6.0 on surfaceMuted
   );
 
   final Color background;
@@ -77,6 +83,9 @@ final class AppColors extends ThemeExtension<AppColors> {
   final Color onSuccess;
   final Color danger;
   final Color onDanger;
+
+  /// Danger text and icons on surfaces. Never use [danger] for that.
+  final Color dangerInk;
 
   @override
   AppColors copyWith() => this;
@@ -102,6 +111,7 @@ final class AppColors extends ThemeExtension<AppColors> {
       onSuccess: mix(onSuccess, other.onSuccess),
       danger: mix(danger, other.danger),
       onDanger: mix(onDanger, other.onDanger),
+      dangerInk: mix(dangerInk, other.dangerInk),
     );
   }
 }

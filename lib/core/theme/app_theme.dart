@@ -27,8 +27,12 @@ abstract final class AppTheme {
       brightness: brightness,
       primary: c.primary,
       onPrimary: c.onPrimary,
-      secondary: c.streak,
-      onSecondary: c.onStreak,
+      // Material's secondary roles follow primary so stock components (chips,
+      // segments) never borrow the streak color. Streak UI reads AppColors.
+      secondary: c.primary,
+      onSecondary: c.onPrimary,
+      secondaryContainer: c.surfaceMuted,
+      onSecondaryContainer: c.textPrimary,
       tertiary: c.success,
       onTertiary: c.onSuccess,
       error: c.danger,
@@ -102,6 +106,17 @@ abstract final class AppTheme {
         style: ButtonStyle(
           minimumSize: WidgetStatePropertyAll(minTarget),
           textStyle: WidgetStatePropertyAll(textTheme.labelLarge),
+          // Selection uses primary; streak colors are reserved for streaks.
+          backgroundColor: WidgetStateProperty.resolveWith(
+            (states) => states.contains(WidgetState.selected)
+                ? c.primary
+                : Colors.transparent,
+          ),
+          foregroundColor: WidgetStateProperty.resolveWith(
+            (states) => states.contains(WidgetState.selected)
+                ? c.onPrimary
+                : c.textPrimary,
+          ),
           side: WidgetStatePropertyAll(BorderSide(color: c.outline)),
         ),
       ),

@@ -20,7 +20,7 @@ class ErrorState extends StatelessWidget {
     final l10n = context.l10n;
     final retry = onRetry;
     return StateLayout(
-      icon: Icon(Icons.error_outline, color: context.colors.danger),
+      icon: Icon(Icons.error_outline, color: context.colors.dangerInk),
       title: l10n.errorTitle,
       message: failure.message(l10n),
       liveRegion: true,
