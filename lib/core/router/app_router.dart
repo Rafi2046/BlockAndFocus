@@ -3,6 +3,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../features/gallery/views/gallery_screen.dart';
 import '../../features/settings/views/settings_screen.dart';
 import '../../features/streak/views/streak_screen.dart';
 import '../../features/today/views/today_screen.dart';
@@ -22,6 +23,11 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           _branch(Routes.settings, const SettingsScreen()),
         ],
       ),
+      if (kDebugMode)
+        GoRoute(
+          path: Routes.gallery,
+          builder: (context, state) => const GalleryScreen(),
+        ),
     ],
   );
   ref.onDispose(router.dispose);

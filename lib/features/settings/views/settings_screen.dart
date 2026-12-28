@@ -1,6 +1,9 @@
+import 'package:flutter/foundation.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/l10n/l10n.dart';
+import '../../../core/router/routes.dart';
 import '../../../core/theme/theme_context.dart';
 import '../widgets/language_selector.dart';
 import '../widgets/settings_section.dart';
@@ -25,6 +28,13 @@ class SettingsScreen extends StatelessWidget {
             title: l10n.settingsLanguage,
             child: const LanguageSelector(),
           ),
+          if (kDebugMode)
+            ListTile(
+              leading: const Icon(Icons.widgets_outlined),
+              title: Text(l10n.settingsOpenGallery),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => context.push(Routes.gallery),
+            ),
         ],
       ),
     );
