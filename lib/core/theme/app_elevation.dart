@@ -5,10 +5,7 @@ import 'package:material_ui/material_ui.dart';
 /// see [AppElevation.dark].
 @immutable
 final class AppElevation extends ThemeExtension<AppElevation> {
-  const AppElevation({
-    required this.shadowColor,
-    required this.borderWidth,
-  });
+  const AppElevation({required this.shadowColor, required this.borderWidth});
 
   static const AppElevation light = AppElevation(
     shadowColor: Color(0x1F3B2416),

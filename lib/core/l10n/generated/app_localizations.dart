@@ -1,0 +1,476 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations_bn.dart';
+import 'app_localizations_en.dart';
+
+// ignore_for_file: type=lint
+
+/// Callers can lookup localized strings with an instance of AppLocalizations
+/// returned by `AppLocalizations.of(context)`.
+///
+/// Applications need to include `AppLocalizations.delegate()` in their app's
+/// `localizationDelegates` list, and the locales they support in the app's
+/// `supportedLocales` list. For example:
+///
+/// ```dart
+/// import 'generated/app_localizations.dart';
+///
+/// return MaterialApp(
+///   localizationsDelegates: AppLocalizations.localizationsDelegates,
+///   supportedLocales: AppLocalizations.supportedLocales,
+///   home: MyApplicationHome(),
+/// );
+/// ```
+///
+/// ## Update pubspec.yaml
+///
+/// Please make sure to update your pubspec.yaml to include the following
+/// packages:
+///
+/// ```yaml
+/// dependencies:
+///   # Internationalization support.
+///   flutter_localizations:
+///     sdk: flutter
+///   intl: any # Use the pinned version from flutter_localizations
+///
+///   # Rest of dependencies
+/// ```
+///
+/// ## iOS Applications
+///
+/// iOS applications define key application metadata, including supported
+/// locales, in an Info.plist file that is built into the application bundle.
+/// To configure the locales supported by your app, you’ll need to edit this
+/// file.
+///
+/// First, open your project’s ios/Runner.xcworkspace Xcode workspace file.
+/// Then, in the Project Navigator, open the Info.plist file under the Runner
+/// project’s Runner folder.
+///
+/// Next, select the Information Property List item, select Add Item from the
+/// Editor menu, then select Localizations from the pop-up menu.
+///
+/// Select and expand the newly-created Localizations item then, for each
+/// locale your application supports, add a new item and select the locale
+/// you wish to add from the pop-up menu in the Value field. This list should
+/// be consistent with the languages listed in the AppLocalizations.supportedLocales
+/// property.
+abstract class AppLocalizations {
+  AppLocalizations(String locale)
+    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+
+  final String localeName;
+
+  static AppLocalizations of(BuildContext context) {
+    return Localizations.of<AppLocalizations>(context, AppLocalizations)!;
+  }
+
+  static const LocalizationsDelegate<AppLocalizations> delegate =
+      _AppLocalizationsDelegate();
+
+  /// A list of this localizations delegate along with the default localizations
+  /// delegates.
+  ///
+  /// Returns a list of localizations delegates containing this delegate along with
+  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
+  /// and GlobalWidgetsLocalizations.delegate.
+  ///
+  /// Additional delegates can be added by appending to this list in
+  /// MaterialApp. This list does not have to be used at all if a custom list
+  /// of delegates is preferred or required.
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
+      <LocalizationsDelegate<dynamic>>[
+        delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+      ];
+
+  /// A list of this localizations delegate's supported locales.
+  static const List<Locale> supportedLocales = <Locale>[
+    Locale('bn'),
+    Locale('en'),
+  ];
+
+  /// In-app title. The launcher name is set separately; see CLAUDE.md.
+  ///
+  /// In en, this message translates to:
+  /// **'Lege Thako'**
+  String get appTitle;
+
+  /// No description provided for @navToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get navToday;
+
+  /// No description provided for @navStreak.
+  ///
+  /// In en, this message translates to:
+  /// **'Streak'**
+  String get navStreak;
+
+  /// No description provided for @navSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get navSettings;
+
+  /// No description provided for @todayEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No goal yet'**
+  String get todayEmptyTitle;
+
+  /// No description provided for @todayEmptyMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Set a daily goal and we\'ll help you stick with it.'**
+  String get todayEmptyMessage;
+
+  /// No description provided for @streakEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your streak starts here'**
+  String get streakEmptyTitle;
+
+  /// No description provided for @streakEmptyMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete today\'s goal to light your first day.'**
+  String get streakEmptyMessage;
+
+  /// No description provided for @settingsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get settingsTitle;
+
+  /// No description provided for @settingsTheme.
+  ///
+  /// In en, this message translates to:
+  /// **'Theme'**
+  String get settingsTheme;
+
+  /// No description provided for @themeSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'System'**
+  String get themeSystem;
+
+  /// No description provided for @themeLight.
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get themeLight;
+
+  /// No description provided for @themeDark.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark'**
+  String get themeDark;
+
+  /// No description provided for @settingsLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get settingsLanguage;
+
+  /// No description provided for @languageSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'System'**
+  String get languageSystem;
+
+  /// No description provided for @languageEnglish.
+  ///
+  /// In en, this message translates to:
+  /// **'English'**
+  String get languageEnglish;
+
+  /// No description provided for @languageBangla.
+  ///
+  /// In en, this message translates to:
+  /// **'বাংলা'**
+  String get languageBangla;
+
+  /// No description provided for @settingsOpenGallery.
+  ///
+  /// In en, this message translates to:
+  /// **'Widget gallery'**
+  String get settingsOpenGallery;
+
+  /// No description provided for @settingsSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t save your setting. It applies until you close the app.'**
+  String get settingsSaveFailed;
+
+  /// No description provided for @actionRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get actionRetry;
+
+  /// No description provided for @actionCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get actionCancel;
+
+  /// No description provided for @actionContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get actionContinue;
+
+  /// No description provided for @actionDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get actionDelete;
+
+  /// No description provided for @loading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading'**
+  String get loading;
+
+  /// No description provided for @errorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong'**
+  String get errorTitle;
+
+  /// No description provided for @errorStorage.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t read or save your data on this phone.'**
+  String get errorStorage;
+
+  /// No description provided for @errorValidation.
+  ///
+  /// In en, this message translates to:
+  /// **'Please check what you entered.'**
+  String get errorValidation;
+
+  /// No description provided for @errorUnexpected.
+  ///
+  /// In en, this message translates to:
+  /// **'An unexpected problem came up. Please try again.'**
+  String get errorUnexpected;
+
+  /// No description provided for @fatalErrorMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'This part of the app couldn\'t load.'**
+  String get fatalErrorMessage;
+
+  /// No description provided for @streakDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No days yet} =1{1 day} other{{count} days}}'**
+  String streakDays(int count);
+
+  /// No description provided for @streakBadgeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Streak: {days}'**
+  String streakBadgeLabel(String days);
+
+  /// No description provided for @streakInactiveHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Not completed today'**
+  String get streakInactiveHint;
+
+  /// No description provided for @progressLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent} complete'**
+  String progressLabel(String percent);
+
+  /// No description provided for @galleryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Widget gallery'**
+  String get galleryTitle;
+
+  /// No description provided for @galleryDarkMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark'**
+  String get galleryDarkMode;
+
+  /// No description provided for @galleryBangla.
+  ///
+  /// In en, this message translates to:
+  /// **'বাংলা'**
+  String get galleryBangla;
+
+  /// No description provided for @galleryLargeText.
+  ///
+  /// In en, this message translates to:
+  /// **'200% text'**
+  String get galleryLargeText;
+
+  /// No description provided for @galleryButtons.
+  ///
+  /// In en, this message translates to:
+  /// **'Buttons'**
+  String get galleryButtons;
+
+  /// No description provided for @galleryCards.
+  ///
+  /// In en, this message translates to:
+  /// **'Cards'**
+  String get galleryCards;
+
+  /// No description provided for @galleryProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Progress ring'**
+  String get galleryProgress;
+
+  /// No description provided for @galleryStreak.
+  ///
+  /// In en, this message translates to:
+  /// **'Streak badge'**
+  String get galleryStreak;
+
+  /// No description provided for @galleryStates.
+  ///
+  /// In en, this message translates to:
+  /// **'Screen states'**
+  String get galleryStates;
+
+  /// No description provided for @galleryTypography.
+  ///
+  /// In en, this message translates to:
+  /// **'Typography'**
+  String get galleryTypography;
+
+  /// No description provided for @gallerySheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Bottom sheet'**
+  String get gallerySheet;
+
+  /// No description provided for @galleryPrimary.
+  ///
+  /// In en, this message translates to:
+  /// **'Start focus'**
+  String get galleryPrimary;
+
+  /// No description provided for @gallerySecondary.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit goal'**
+  String get gallerySecondary;
+
+  /// No description provided for @galleryText.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip for now'**
+  String get galleryText;
+
+  /// No description provided for @galleryDestructive.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete goal'**
+  String get galleryDestructive;
+
+  /// No description provided for @galleryLoadingButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving'**
+  String get galleryLoadingButton;
+
+  /// No description provided for @galleryDisabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Disabled'**
+  String get galleryDisabled;
+
+  /// No description provided for @galleryCardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Read a book'**
+  String get galleryCardTitle;
+
+  /// No description provided for @galleryCardBody.
+  ///
+  /// In en, this message translates to:
+  /// **'20 minutes a day'**
+  String get galleryCardBody;
+
+  /// No description provided for @galleryOpenSheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Open bottom sheet'**
+  String get galleryOpenSheet;
+
+  /// No description provided for @gallerySheetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this goal?'**
+  String get gallerySheetTitle;
+
+  /// No description provided for @gallerySheetBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your streak history stays. You can set a new goal any time.'**
+  String get gallerySheetBody;
+
+  /// No description provided for @gallerySampleLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Small steps every day add up. Keep going, even on the days it feels slow, because showing up is what builds the habit.'**
+  String get gallerySampleLong;
+
+  /// Intentionally Bangla in every locale: stands in for Bangla goal titles shown inside the English UI.
+  ///
+  /// In en, this message translates to:
+  /// **'ক্ষ্ম স্ত্র ন্ত্র ঙ্ক্ষ র্ক্স শ্রী দ্ধি ক্তৃ ষ্ণু হৃদয় রূপ কৃতজ্ঞ উজ্জ্বল স্বপ্ন'**
+  String get gallerySampleConjuncts;
+}
+
+class _AppLocalizationsDelegate
+    extends LocalizationsDelegate<AppLocalizations> {
+  const _AppLocalizationsDelegate();
+
+  @override
+  Future<AppLocalizations> load(Locale locale) {
+    return SynchronousFuture<AppLocalizations>(lookupAppLocalizations(locale));
+  }
+
+  @override
+  bool isSupported(Locale locale) =>
+      <String>['bn', 'en'].contains(locale.languageCode);
+
+  @override
+  bool shouldReload(_AppLocalizationsDelegate old) => false;
+}
+
+AppLocalizations lookupAppLocalizations(Locale locale) {
+  // Lookup logic when only language code is specified.
+  switch (locale.languageCode) {
+    case 'bn':
+      return AppLocalizationsBn();
+    case 'en':
+      return AppLocalizationsEn();
+  }
+
+  throw FlutterError(
+    'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
+    'an issue with the localizations generation tool. Please file an issue '
+    'on GitHub with a reproducible sample app and the gen-l10n configuration '
+    'that was used.',
+  );
+}

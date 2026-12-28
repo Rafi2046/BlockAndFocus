@@ -1,0 +1,29 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
+
+import 'core/l10n/l10n.dart';
+import 'core/router/app_router.dart';
+import 'core/settings/locale_controller.dart';
+import 'core/settings/theme_mode_controller.dart';
+import 'core/theme/app_theme.dart';
+
+class GoalApp extends ConsumerWidget {
+  const GoalApp({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    return MaterialApp.router(
+      onGenerateTitle: (context) => context.l10n.appTitle,
+      debugShowCheckedModeBanner: false,
+      theme: AppTheme.light,
+      darkTheme: AppTheme.dark,
+      themeMode: ref.watch(themeModeControllerProvider),
+      locale: ref.watch(localeControllerProvider),
+      supportedLocales: supportedAppLocales,
+      localizationsDelegates: appLocalizationsDelegates,
+      localeListResolutionCallback: (preferred, _) =>
+          resolveAppLocale(preferred),
+      routerConfig: ref.watch(appRouterProvider),
+    );
+  }
+}

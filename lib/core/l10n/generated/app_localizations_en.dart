@@ -1,0 +1,207 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for English (`en`).
+class AppLocalizationsEn extends AppLocalizations {
+  AppLocalizationsEn([String locale = 'en']) : super(locale);
+
+  @override
+  String get appTitle => 'Lege Thako';
+
+  @override
+  String get navToday => 'Today';
+
+  @override
+  String get navStreak => 'Streak';
+
+  @override
+  String get navSettings => 'Settings';
+
+  @override
+  String get todayEmptyTitle => 'No goal yet';
+
+  @override
+  String get todayEmptyMessage =>
+      'Set a daily goal and we\'ll help you stick with it.';
+
+  @override
+  String get streakEmptyTitle => 'Your streak starts here';
+
+  @override
+  String get streakEmptyMessage =>
+      'Complete today\'s goal to light your first day.';
+
+  @override
+  String get settingsTitle => 'Settings';
+
+  @override
+  String get settingsTheme => 'Theme';
+
+  @override
+  String get themeSystem => 'System';
+
+  @override
+  String get themeLight => 'Light';
+
+  @override
+  String get themeDark => 'Dark';
+
+  @override
+  String get settingsLanguage => 'Language';
+
+  @override
+  String get languageSystem => 'System';
+
+  @override
+  String get languageEnglish => 'English';
+
+  @override
+  String get languageBangla => 'বাংলা';
+
+  @override
+  String get settingsOpenGallery => 'Widget gallery';
+
+  @override
+  String get settingsSaveFailed =>
+      'Couldn\'t save your setting. It applies until you close the app.';
+
+  @override
+  String get actionRetry => 'Try again';
+
+  @override
+  String get actionCancel => 'Cancel';
+
+  @override
+  String get actionContinue => 'Continue';
+
+  @override
+  String get actionDelete => 'Delete';
+
+  @override
+  String get loading => 'Loading';
+
+  @override
+  String get errorTitle => 'Something went wrong';
+
+  @override
+  String get errorStorage =>
+      'We couldn\'t read or save your data on this phone.';
+
+  @override
+  String get errorValidation => 'Please check what you entered.';
+
+  @override
+  String get errorUnexpected =>
+      'An unexpected problem came up. Please try again.';
+
+  @override
+  String get fatalErrorMessage => 'This part of the app couldn\'t load.';
+
+  @override
+  String streakDays(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString days',
+      one: '1 day',
+      zero: 'No days yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String streakBadgeLabel(String days) {
+    return 'Streak: $days';
+  }
+
+  @override
+  String get streakInactiveHint => 'Not completed today';
+
+  @override
+  String progressLabel(String percent) {
+    return '$percent complete';
+  }
+
+  @override
+  String get galleryTitle => 'Widget gallery';
+
+  @override
+  String get galleryDarkMode => 'Dark';
+
+  @override
+  String get galleryBangla => 'বাংলা';
+
+  @override
+  String get galleryLargeText => '200% text';
+
+  @override
+  String get galleryButtons => 'Buttons';
+
+  @override
+  String get galleryCards => 'Cards';
+
+  @override
+  String get galleryProgress => 'Progress ring';
+
+  @override
+  String get galleryStreak => 'Streak badge';
+
+  @override
+  String get galleryStates => 'Screen states';
+
+  @override
+  String get galleryTypography => 'Typography';
+
+  @override
+  String get gallerySheet => 'Bottom sheet';
+
+  @override
+  String get galleryPrimary => 'Start focus';
+
+  @override
+  String get gallerySecondary => 'Edit goal';
+
+  @override
+  String get galleryText => 'Skip for now';
+
+  @override
+  String get galleryDestructive => 'Delete goal';
+
+  @override
+  String get galleryLoadingButton => 'Saving';
+
+  @override
+  String get galleryDisabled => 'Disabled';
+
+  @override
+  String get galleryCardTitle => 'Read a book';
+
+  @override
+  String get galleryCardBody => '20 minutes a day';
+
+  @override
+  String get galleryOpenSheet => 'Open bottom sheet';
+
+  @override
+  String get gallerySheetTitle => 'Delete this goal?';
+
+  @override
+  String get gallerySheetBody =>
+      'Your streak history stays. You can set a new goal any time.';
+
+  @override
+  String get gallerySampleLong =>
+      'Small steps every day add up. Keep going, even on the days it feels slow, because showing up is what builds the habit.';
+
+  @override
+  String get gallerySampleConjuncts =>
+      'ক্ষ্ম স্ত্র ন্ত্র ঙ্ক্ষ র্ক্স শ্রী দ্ধি ক্তৃ ষ্ণু হৃদয় রূপ কৃতজ্ঞ উজ্জ্বল স্বপ্ন';
+}

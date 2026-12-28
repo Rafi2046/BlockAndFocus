@@ -1,0 +1,59 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
+import 'package:flutter_test/flutter_test.dart';
+import 'package:goal_app/core/l10n/l10n.dart';
+import 'package:goal_app/core/settings/locale_controller.dart';
+import 'package:goal_app/core/settings/settings_repository.dart';
+import 'package:goal_app/core/theme/app_theme.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart';
+import 'package:shared_preferences_platform_interface/shared_preferences_async_platform_interface.dart';
+
+/// Opens real preferences backed by memory. Pass [store] to seed or fail.
+Future<ProviderContainer> createTestContainer({
+  InMemorySharedPreferencesAsync? store,
+  List<Override> overrides = const [],
+}) async {
+  SharedPreferencesAsyncPlatform.instance =
+      store ?? InMemorySharedPreferencesAsync.empty();
+  final prefs = await SettingsRepository.open();
+  final container = ProviderContainer(
+    overrides: [
+      sharedPreferencesProvider.overrideWithValue(prefs),
+      ...overrides,
+    ],
+  );
+  addTearDown(container.dispose);
+  return container;
+}
+
+extension PumpApp on WidgetTester {
+  /// Pumps [child] inside the app's theme and localizations.
+  Future<void> pumpThemed(
+    Widget child, {
+    Locale locale = const Locale('en'),
+    ThemeMode themeMode = ThemeMode.light,
+    double textScale = 1,
+    bool disableAnimations = false,
+  }) {
+    return pumpWidget(
+      MaterialApp(
+        theme: AppTheme.light,
+        darkTheme: AppTheme.dark,
+        themeMode: themeMode,
+        locale: locale,
+        supportedLocales: supportedAppLocales,
+        localizationsDelegates: appLocalizationsDelegates,
+        home: Builder(
+          builder: (context) => MediaQuery(
+            data: MediaQuery.of(context).copyWith(
+              textScaler: TextScaler.linear(textScale),
+              disableAnimations: disableAnimations,
+            ),
+            child: Scaffold(body: Center(child: child)),
+          ),
+        ),
+      ),
+    );
+  }
+}

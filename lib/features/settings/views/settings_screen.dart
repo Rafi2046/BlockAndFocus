@@ -1,0 +1,32 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../../../core/l10n/l10n.dart';
+import '../../../core/theme/theme_context.dart';
+import '../widgets/language_selector.dart';
+import '../widgets/settings_section.dart';
+import '../widgets/theme_selector.dart';
+
+class SettingsScreen extends StatelessWidget {
+  const SettingsScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return Scaffold(
+      appBar: AppBar(title: Text(l10n.settingsTitle)),
+      body: ListView(
+        padding: EdgeInsets.all(context.spacing.screen),
+        children: [
+          SettingsSection(
+            title: l10n.settingsTheme,
+            child: const ThemeSelector(),
+          ),
+          SettingsSection(
+            title: l10n.settingsLanguage,
+            child: const LanguageSelector(),
+          ),
+        ],
+      ),
+    );
+  }
+}

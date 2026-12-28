@@ -10,7 +10,9 @@ const List<String> roots = ['lib', 'test', 'tool'];
 bool isGenerated(String path) =>
     path.endsWith('.g.dart') ||
     path.endsWith('.freezed.dart') ||
-    path.contains('${Platform.pathSeparator}generated${Platform.pathSeparator}');
+    path.contains(
+      '${Platform.pathSeparator}generated${Platform.pathSeparator}',
+    );
 
 void main() {
   final warnings = <String>[];

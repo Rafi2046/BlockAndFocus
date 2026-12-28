@@ -1,0 +1,29 @@
+import 'package:flutter/foundation.dart';
+
+/// An expected, recoverable problem, returned through [Result] instead of
+/// thrown. Views turn it into a localized message; see `failure_messages.dart`.
+@immutable
+sealed class Failure {
+  const Failure({this.cause, this.stackTrace});
+
+  /// The underlying error, kept for logging. Never shown to the user.
+  final Object? cause;
+  final StackTrace? stackTrace;
+}
+
+/// Reading or writing local storage failed.
+final class StorageFailure extends Failure {
+  const StorageFailure({super.cause, super.stackTrace});
+}
+
+/// Input broke a rule, e.g. an empty goal title.
+final class ValidationFailure extends Failure {
+  const ValidationFailure(this.field, {super.cause, super.stackTrace});
+
+  final String field;
+}
+
+/// Anything not anticipated above.
+final class UnexpectedFailure extends Failure {
+  const UnexpectedFailure({super.cause, super.stackTrace});
+}

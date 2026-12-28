@@ -1,26 +1,33 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
-import 'core/constants/app_strings.dart';
+import 'app.dart';
+import 'core/error/error_reporter.dart';
+import 'core/error/fatal_error_view.dart';
 import 'core/licenses.dart';
-import 'core/theme/app_theme.dart';
+import 'core/settings/settings_repository.dart';
 
-// Temporary entry point until the foundation commit adds routing and l10n.
-void main() {
-  registerFontLicenses();
-  runApp(const ProviderScope(child: GoalApp()));
-}
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
 
-class GoalApp extends StatelessWidget {
-  const GoalApp({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      title: AppStrings.appName,
-      theme: AppTheme.light,
-      darkTheme: AppTheme.dark,
-      home: const Scaffold(body: Center(child: Text(AppStrings.appName))),
-    );
+  const reporter = ErrorReporter();
+  reporter.install();
+  if (kReleaseMode) {
+    ErrorWidget.builder = (details) => const FatalErrorView();
   }
+  registerFontLicenses();
+
+  final prefs = await SettingsRepository.open();
+
+  runApp(
+    ProviderScope(
+      observers: const [ProviderErrorLogger(reporter)],
+      overrides: [
+        sharedPreferencesProvider.overrideWithValue(prefs),
+        errorReporterProvider.overrideWithValue(reporter),
+      ],
+      child: const GoalApp(),
+    ),
+  );
 }
