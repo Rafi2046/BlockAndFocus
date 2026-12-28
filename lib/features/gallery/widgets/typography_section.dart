@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../core/l10n/l10n.dart';
 import '../../../core/theme/theme_context.dart';
+import '../../../core/widgets/time_display.dart';
 import 'gallery_section.dart';
 
 /// Every text role with the current language's sample, then long copy and
@@ -39,6 +40,9 @@ class TypographySection extends StatelessWidget {
           overflow: TextOverflow.ellipsis,
         ),
         Text('০১২৩৪৫৬৭৮৯ 0123456789', style: context.textStyles.numeral),
+        // Fixed-width digit cells: these rows line up in every locale.
+        for (final seconds in const [1111, 1438, 3725])
+          FittedBox(child: TimeDisplay(seconds: seconds)),
       ],
     );
   }

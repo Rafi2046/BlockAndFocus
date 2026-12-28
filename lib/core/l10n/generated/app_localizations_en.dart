@@ -509,4 +509,64 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get errorSessionActive => 'Finish or end the focus session first.';
+
+  @override
+  String focusTimeLeft(int minutes) {
+    final intl.NumberFormat minutesNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String minutesString = minutesNumberFormat.format(minutes);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: '$minutesString minutes left',
+      one: '1 minute left',
+      zero: 'Less than a minute left',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get focusPause => 'Pause';
+
+  @override
+  String get focusResume => 'Resume';
+
+  @override
+  String get focusEnd => 'End session';
+
+  @override
+  String get focusPaused => 'Paused';
+
+  @override
+  String get focusEndTitle => 'End this session?';
+
+  @override
+  String get focusEndBody => 'The time you\'ve focused so far is saved.';
+
+  @override
+  String get focusKeepGoing => 'Keep going';
+
+  @override
+  String get focusCompleteTitle => 'Goal reached!';
+
+  @override
+  String get focusCompleteBody => 'You stuck with it today.';
+
+  @override
+  String get focusDone => 'Done';
+
+  @override
+  String get focusEndedTitle => 'Session ended';
+
+  @override
+  String get focusEndedBody => 'Your focus time is saved.';
+
+  @override
+  String focusForDay(String day) {
+    return 'Counts toward $day';
+  }
+
+  @override
+  String get focusClose => 'Close';
 }

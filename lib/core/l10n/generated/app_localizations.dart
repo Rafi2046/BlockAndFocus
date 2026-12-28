@@ -931,6 +931,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Finish or end the focus session first.'**
   String get errorSessionActive;
+
+  /// No description provided for @focusTimeLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes, plural, =0{Less than a minute left} =1{1 minute left} other{{minutes} minutes left}}'**
+  String focusTimeLeft(int minutes);
+
+  /// No description provided for @focusPause.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause'**
+  String get focusPause;
+
+  /// No description provided for @focusResume.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume'**
+  String get focusResume;
+
+  /// No description provided for @focusEnd.
+  ///
+  /// In en, this message translates to:
+  /// **'End session'**
+  String get focusEnd;
+
+  /// No description provided for @focusPaused.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused'**
+  String get focusPaused;
+
+  /// No description provided for @focusEndTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'End this session?'**
+  String get focusEndTitle;
+
+  /// No description provided for @focusEndBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The time you\'ve focused so far is saved.'**
+  String get focusEndBody;
+
+  /// No description provided for @focusKeepGoing.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep going'**
+  String get focusKeepGoing;
+
+  /// No description provided for @focusCompleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal reached!'**
+  String get focusCompleteTitle;
+
+  /// No description provided for @focusCompleteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You stuck with it today.'**
+  String get focusCompleteBody;
+
+  /// No description provided for @focusDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get focusDone;
+
+  /// No description provided for @focusEndedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Session ended'**
+  String get focusEndedTitle;
+
+  /// No description provided for @focusEndedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your focus time is saved.'**
+  String get focusEndedBody;
+
+  /// No description provided for @focusForDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Counts toward {day}'**
+  String focusForDay(String day);
+
+  /// No description provided for @focusClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get focusClose;
 }
 
 class _AppLocalizationsDelegate

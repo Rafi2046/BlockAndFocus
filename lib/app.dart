@@ -6,12 +6,15 @@ import 'core/router/app_router.dart';
 import 'core/settings/locale_controller.dart';
 import 'core/settings/theme_mode_controller.dart';
 import 'core/theme/app_theme.dart';
+import 'features/focus/view_models/session_supervisor.dart';
 
 class GoalApp extends ConsumerWidget {
   const GoalApp({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    // Keeps the active focus session checked for its whole lifetime.
+    ref.listen(sessionSupervisorProvider, (_, _) {});
     return MaterialApp.router(
       onGenerateTitle: (context) => context.l10n.appTitle,
       debugShowCheckedModeBanner: false,

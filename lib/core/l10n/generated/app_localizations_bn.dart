@@ -506,4 +506,63 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get errorSessionActive => 'আগে ফোকাস সেশনটি শেষ করুন।';
+
+  @override
+  String focusTimeLeft(int minutes) {
+    final intl.NumberFormat minutesNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String minutesString = minutesNumberFormat.format(minutes);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: '$minutesString মিনিট বাকি',
+      zero: 'এক মিনিটের কম বাকি',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get focusPause => 'বিরতি';
+
+  @override
+  String get focusResume => 'আবার শুরু';
+
+  @override
+  String get focusEnd => 'সেশন শেষ করুন';
+
+  @override
+  String get focusPaused => 'বিরতিতে আছে';
+
+  @override
+  String get focusEndTitle => 'সেশনটি শেষ করবেন?';
+
+  @override
+  String get focusEndBody => 'এ পর্যন্ত ফোকাস করা সময় সংরক্ষিত থাকবে।';
+
+  @override
+  String get focusKeepGoing => 'চালিয়ে যান';
+
+  @override
+  String get focusCompleteTitle => 'লক্ষ্য পূরণ হয়েছে!';
+
+  @override
+  String get focusCompleteBody => 'আজও আপনি লেগে ছিলেন।';
+
+  @override
+  String get focusDone => 'ঠিক আছে';
+
+  @override
+  String get focusEndedTitle => 'সেশন শেষ';
+
+  @override
+  String get focusEndedBody => 'আপনার ফোকাস করা সময় সংরক্ষিত হয়েছে।';
+
+  @override
+  String focusForDay(String day) {
+    return '$day-এর জন্য গণনা হবে';
+  }
+
+  @override
+  String get focusClose => 'বন্ধ করুন';
 }

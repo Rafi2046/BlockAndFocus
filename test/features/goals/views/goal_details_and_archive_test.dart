@@ -62,7 +62,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Goal deleted'), findsOneWidget);
     expect(find.text('No goal yet'), findsOneWidget);
-    await _finish(tester, container);
+    await finishApp(tester, container);
   });
 
   testWidgets('archive, find it in the archive, restore it', (tester) async {
@@ -84,21 +84,10 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Read'), findsOneWidget);
     expect(find.text('Mark as done'), findsOneWidget);
-    await _finish(tester, container);
+    await finishApp(tester, container);
   });
 }
 
 Finder _dayLabel(String label) => find.byWidgetPredicate(
   (widget) => widget is Semantics && widget.properties.label == label,
 );
-
-/// Lets snack bar timers run out, then unmounts the app and closes the
-/// database so Drift's stream-close timers fire inside the test.
-Future<void> _finish(WidgetTester tester, ProviderContainer container) async {
-  await tester.pump(const Duration(seconds: 10));
-  await tester.pumpAndSettle();
-  await tester.pumpWidget(const SizedBox.shrink());
-  container.dispose();
-  // pump() without a duration does not advance fake time.
-  await tester.pump(const Duration(milliseconds: 1));
-}

@@ -145,5 +145,20 @@
   "statusNoRecord": "কোনো রেকর্ড নেই",
   "dayStatusLabel": "{day}: {status}",
   "repeatsOn": "যেসব দিনে: {days}",
-  "errorSessionActive": "আগে ফোকাস সেশনটি শেষ করুন।"
+  "errorSessionActive": "আগে ফোকাস সেশনটি শেষ করুন।",
+  "focusTimeLeft": "{minutes, plural, =0{এক মিনিটের কম বাকি} other{{minutes} মিনিট বাকি}}",
+  "focusPause": "বিরতি",
+  "focusResume": "আবার শুরু",
+  "focusEnd": "সেশন শেষ করুন",
+  "focusPaused": "বিরতিতে আছে",
+  "focusEndTitle": "সেশনটি শেষ করবেন?",
+  "focusEndBody": "এ পর্যন্ত ফোকাস করা সময় সংরক্ষিত থাকবে।",
+  "focusKeepGoing": "চালিয়ে যান",
+  "focusCompleteTitle": "লক্ষ্য পূরণ হয়েছে!",
+  "focusCompleteBody": "আজও আপনি লেগে ছিলেন।",
+  "focusDone": "ঠিক আছে",
+  "focusEndedTitle": "সেশন শেষ",
+  "focusEndedBody": "আপনার ফোকাস করা সময় সংরক্ষিত হয়েছে।",
+  "focusForDay": "{day}-এর জন্য গণনা হবে",
+  "focusClose": "বন্ধ করুন"
 }

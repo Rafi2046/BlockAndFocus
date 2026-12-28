@@ -3,6 +3,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../features/focus/views/focus_screen.dart';
 import '../../features/gallery/views/gallery_screen.dart';
 import '../../features/goals/views/archived_goals_screen.dart';
 import '../../features/goals/views/goal_details_screen.dart';
@@ -37,6 +38,12 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           _branch(Routes.streak, const StreakScreen()),
           _branch(Routes.settings, const SettingsScreen()),
         ],
+      ),
+      // Above the shell: no bottom navigation while focusing.
+      GoRoute(
+        path: '/focus/:id',
+        builder: (context, state) =>
+            FocusScreen(sessionId: int.parse(state.pathParameters['id']!)),
       ),
       if (kDebugMode)
         GoRoute(

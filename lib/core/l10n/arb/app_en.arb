@@ -158,5 +158,22 @@
   "@dayStatusLabel": {"placeholders": {"day": {"type": "String"}, "status": {"type": "String"}}},
   "repeatsOn": "Repeats: {days}",
   "@repeatsOn": {"placeholders": {"days": {"type": "String"}}},
-  "errorSessionActive": "Finish or end the focus session first."
+  "errorSessionActive": "Finish or end the focus session first.",
+  "focusTimeLeft": "{minutes, plural, =0{Less than a minute left} =1{1 minute left} other{{minutes} minutes left}}",
+  "@focusTimeLeft": {"placeholders": {"minutes": {"type": "int", "format": "decimalPattern"}}},
+  "focusPause": "Pause",
+  "focusResume": "Resume",
+  "focusEnd": "End session",
+  "focusPaused": "Paused",
+  "focusEndTitle": "End this session?",
+  "focusEndBody": "The time you've focused so far is saved.",
+  "focusKeepGoing": "Keep going",
+  "focusCompleteTitle": "Goal reached!",
+  "focusCompleteBody": "You stuck with it today.",
+  "focusDone": "Done",
+  "focusEndedTitle": "Session ended",
+  "focusEndedBody": "Your focus time is saved.",
+  "focusForDay": "Counts toward {day}",
+  "@focusForDay": {"placeholders": {"day": {"type": "String"}}},
+  "focusClose": "Close"
 }

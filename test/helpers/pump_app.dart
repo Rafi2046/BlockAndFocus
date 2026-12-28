@@ -71,3 +71,14 @@ extension PumpApp on WidgetTester {
     );
   }
 }
+
+/// Ends a full-app widget test cleanly: lets snack bars and periodic timers
+/// run out, unmounts the app and disposes [container] (closing the
+/// database), then fires the zero-length timers Drift schedules on close.
+/// pump() without a duration does not advance fake time.
+Future<void> finishApp(WidgetTester tester, ProviderContainer container) async {
+  await tester.pump(const Duration(seconds: 10));
+  await tester.pumpWidget(const SizedBox.shrink());
+  container.dispose();
+  await tester.pump(const Duration(milliseconds: 1));
+}

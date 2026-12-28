@@ -9,6 +9,9 @@ abstract final class Routes {
   static String goalDetails(int id) => '/today/goal/$id';
   static String goalEdit(int id) => '/today/goal/$id/edit';
 
+  /// Full-screen focus view for one session.
+  static String focus(int sessionId) => '/focus/$sessionId';
+
   /// Debug builds only; not registered in release.
   static const String gallery = '/debug/gallery';
 }
