@@ -15,6 +15,7 @@ class SelectableTile extends StatelessWidget {
     this.background,
     this.circle = false,
     this.size,
+    this.fillWhenSelected = false,
   });
 
   final String label;
@@ -26,6 +27,10 @@ class SelectableTile extends StatelessWidget {
 
   /// Defaults to a little over the minimum touch target.
   final double? size;
+
+  /// Shows selection as a filled primary tile instead of a check badge, for
+  /// tiles too small for a badge to clear the label.
+  final bool fillWhenSelected;
 
   @override
   Widget build(BuildContext context) {
@@ -41,7 +46,9 @@ class SelectableTile extends StatelessWidget {
       button: true,
       excludeSemantics: true,
       child: Material(
-        color: background ?? colors.surfaceMuted,
+        color: fillWhenSelected && selected
+            ? colors.primary
+            : background ?? colors.surfaceMuted,
         shape: shape.copyWith(
           side: BorderSide(
             color: selected ? colors.primary : colors.borderSubtle,
@@ -57,16 +64,23 @@ class SelectableTile extends StatelessWidget {
               alignment: Alignment.center,
               children: [
                 child,
-                if (selected)
+                if (selected && !fillWhenSelected)
                   Positioned(
-                    right: 2,
-                    bottom: 2,
-                    child: Tooltip(
-                      message: context.l10n.selectedLabel,
-                      child: Icon(
-                        Icons.check_circle_rounded,
-                        size: context.spacing.lg,
-                        color: colors.primary,
+                    right: 0,
+                    bottom: 0,
+                    // A surface backing keeps the check readable on the ring.
+                    child: DecoratedBox(
+                      decoration: BoxDecoration(
+                        color: colors.surface,
+                        shape: BoxShape.circle,
+                      ),
+                      child: Tooltip(
+                        message: context.l10n.selectedLabel,
+                        child: Icon(
+                          Icons.check_circle_rounded,
+                          size: context.spacing.lg,
+                          color: colors.primary,
+                        ),
                       ),
                     ),
                   ),

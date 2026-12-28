@@ -1,6 +1,7 @@
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../features/today/widgets/add_goal_fab.dart';
 import '../l10n/l10n.dart';
 
 /// Bottom navigation around the three top-level tabs. Each tab keeps its own
@@ -15,6 +16,9 @@ class AppShell extends StatelessWidget {
     final l10n = context.l10n;
     return Scaffold(
       body: navigationShell,
+      floatingActionButton: navigationShell.currentIndex == 0
+          ? const AddGoalFab()
+          : null,
       bottomNavigationBar: NavigationBar(
         selectedIndex: navigationShell.currentIndex,
         onDestinationSelected: (index) => navigationShell.goBranch(

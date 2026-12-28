@@ -52,4 +52,14 @@ void main() {
       });
     });
   }
+
+  test('selected chips are filled primary, unselected are not', () {
+    for (final theme in [AppTheme.light, AppTheme.dark]) {
+      final colors = theme.extension<AppColors>()!;
+      final fill = theme.chipTheme.color!;
+      expect(fill.resolve({WidgetState.selected}), colors.primary);
+      expect(fill.resolve({}), isNot(colors.primary));
+      expect(theme.chipTheme.labelStyle!.color is WidgetStateColor, isTrue);
+    }
+  });
 }

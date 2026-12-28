@@ -131,6 +131,27 @@ abstract final class AppTheme {
           side: WidgetStatePropertyAll(BorderSide(color: c.outline)),
         ),
       ),
+      // Selected chips match selected segments: filled primary, so selection
+      // reads stronger than the outlined unselected chips.
+      chipTheme: ChipThemeData(
+        color: WidgetStateProperty.resolveWith(
+          (states) =>
+              states.contains(WidgetState.selected) ? c.primary : c.surface,
+        ),
+        checkmarkColor: c.onPrimary,
+        labelStyle: textTheme.labelLarge?.copyWith(
+          color: WidgetStateColor.resolveWith(
+            (states) => states.contains(WidgetState.selected)
+                ? c.onPrimary
+                : c.textPrimary,
+          ),
+        ),
+        side: WidgetStateBorderSide.resolveWith(
+          (states) => states.contains(WidgetState.selected)
+              ? BorderSide(color: c.primary)
+              : BorderSide(color: c.outline),
+        ),
+      ),
       switchTheme: const SwitchThemeData(
         materialTapTargetSize: MaterialTapTargetSize.padded,
       ),

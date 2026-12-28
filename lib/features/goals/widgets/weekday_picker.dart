@@ -41,9 +41,7 @@ class WeekdayPicker extends StatelessWidget {
             circle: true,
             // Smallest allowed, so all seven fit one row on most phones.
             size: context.spacing.minTouchTarget,
-            background: selected.contains(day)
-                ? context.colors.surface
-                : context.colors.surfaceMuted,
+            fillWhenSelected: true,
             onTap: () => onToggle(day),
             // Long names (বৃহস্পতি) shrink to fit instead of touching the edge.
             child: Padding(
@@ -52,7 +50,11 @@ class WeekdayPicker extends StatelessWidget {
                 fit: BoxFit.scaleDown,
                 child: Text(
                   short.format(sample(day)),
-                  style: context.textTheme.labelMedium,
+                  style: context.textTheme.labelMedium?.copyWith(
+                    color: selected.contains(day)
+                        ? context.colors.onPrimary
+                        : context.colors.textPrimary,
+                  ),
                   maxLines: 1,
                 ),
               ),

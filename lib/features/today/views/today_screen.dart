@@ -17,7 +17,6 @@ class TodayScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final today = ref.watch(todayViewModelProvider);
-    final hasGoals = today.value?.hasNoGoals == false;
     return Scaffold(
       appBar: AppBar(
         title: Text(l10n.appTitle),
@@ -37,13 +36,6 @@ class TodayScreen extends ConsumerWidget {
         ),
         _ => const LoadingState(),
       },
-      floatingActionButton: hasGoals
-          ? FloatingActionButton.extended(
-              onPressed: () => context.push(Routes.goalNew),
-              icon: const Icon(Icons.add_rounded),
-              label: Text(l10n.addGoal),
-            )
-          : null,
     );
   }
 }
