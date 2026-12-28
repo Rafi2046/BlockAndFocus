@@ -5,10 +5,14 @@ import 'package:drift/native.dart';
 import 'package:goal_app/core/database/app_database.dart';
 import 'package:goal_app/core/error/error_reporter.dart';
 import 'package:goal_app/core/l10n/l10n.dart';
+import 'package:goal_app/core/notifications/notification_providers.dart';
 import 'package:goal_app/core/settings/locale_controller.dart';
 import 'package:goal_app/core/settings/settings_repository.dart';
 import 'package:goal_app/core/theme/app_theme.dart';
 import 'package:material_ui/material_ui.dart';
+
+import 'fake_notification_service.dart';
+
 import 'package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart';
 import 'package:shared_preferences_platform_interface/shared_preferences_async_platform_interface.dart';
 
@@ -24,6 +28,7 @@ Future<ProviderContainer> createTestContainer({
     retry: noAutomaticRetry,
     overrides: [
       sharedPreferencesProvider.overrideWithValue(prefs),
+      notificationServiceProvider.overrideWithValue(FakeNotificationService()),
       appDatabaseProvider.overrideWith((ref) {
         final db = AppDatabase(NativeDatabase.memory());
         ref.onDispose(db.close);
