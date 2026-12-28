@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/l10n/l10n.dart';
+import '../../../core/widgets/empty_state.dart';
 
 /// Placeholder until Phase 5 adds streaks.
 class StreakScreen extends StatelessWidget {
@@ -11,7 +12,11 @@ class StreakScreen extends StatelessWidget {
     final l10n = context.l10n;
     return Scaffold(
       appBar: AppBar(title: Text(l10n.navStreak)),
-      body: Center(child: Text(l10n.streakEmptyTitle)),
+      body: EmptyState(
+        icon: Icons.local_fire_department_outlined,
+        title: l10n.streakEmptyTitle,
+        message: l10n.streakEmptyMessage,
+      ),
     );
   }
 }
