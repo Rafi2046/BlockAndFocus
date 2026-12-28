@@ -144,5 +144,6 @@
   "statusBeforeStart": "শুরুর আগে",
   "statusNoRecord": "কোনো রেকর্ড নেই",
   "dayStatusLabel": "{day}: {status}",
-  "repeatsOn": "যেসব দিনে: {days}"
+  "repeatsOn": "যেসব দিনে: {days}",
+  "errorSessionActive": "আগে ফোকাস সেশনটি শেষ করুন।"
 }

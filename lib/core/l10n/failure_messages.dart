@@ -9,6 +9,7 @@ extension FailureMessage on Failure {
     StorageFailure() => l10n.errorStorage,
     ValidationFailure() => l10n.errorValidation,
     NotFoundFailure() => l10n.errorNotFound,
+    SessionActiveFailure() => l10n.errorSessionActive,
     UnexpectedFailure() => l10n.errorUnexpected,
   };
 }

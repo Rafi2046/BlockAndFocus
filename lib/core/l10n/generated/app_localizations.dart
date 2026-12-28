@@ -925,6 +925,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Repeats: {days}'**
   String repeatsOn(String days);
+
+  /// No description provided for @errorSessionActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish or end the focus session first.'**
+  String get errorSessionActive;
 }
 
 class _AppLocalizationsDelegate

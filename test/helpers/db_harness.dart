@@ -3,6 +3,8 @@ import 'package:drift/native.dart';
 import 'package:goal_app/core/database/app_database.dart';
 import 'package:goal_app/core/error/result.dart';
 import 'package:goal_app/core/time/local_date.dart';
+import 'package:goal_app/features/focus/data/focus_session_repository.dart';
+import 'package:goal_app/features/focus/domain/focus_session.dart';
 import 'package:goal_app/features/goals/data/daily_log_repository.dart';
 import 'package:goal_app/features/goals/data/goal_repository.dart';
 import 'package:goal_app/features/goals/data/mappers.dart';
@@ -20,12 +22,14 @@ class DbHarness {
       clock = FakeClock(_noonOf(today ?? LocalDate(2026, 12, 28))) {
     goals = GoalRepository(db, clock);
     logs = DailyLogRepository(db, clock);
+    sessions = FocusSessionRepository(db, clock);
   }
 
   final AppDatabase db;
   final FakeClock clock;
   late final GoalRepository goals;
   late final DailyLogRepository logs;
+  late final FocusSessionRepository sessions;
 
   static DateTime _noonOf(LocalDate d) => DateTime(d.year, d.month, d.day, 12);
 
@@ -79,6 +83,18 @@ class DbHarness {
         ))
         .write(DailyLogsCompanion(completedSeconds: Value(minutes * 60)));
   }
+
+  /// Starts a session and returns it, failing the test on an error.
+  Future<FocusSession> start(int goalId) async =>
+      ((await sessions.start(goalId)) as Ok<FocusSession>).value;
+
+  Future<FocusSession?> active() => sessions.watchActive().first;
+
+  Future<FocusSession> session(int id) async =>
+      (await sessions.watchSession(id).first)!;
+
+  Future<DailyLog> logOn(int goalId, LocalDate date) async =>
+      (await logsOf(goalId))[date]!;
 
   Future<void> close() => db.close();
 }

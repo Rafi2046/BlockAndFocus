@@ -157,5 +157,6 @@
   "dayStatusLabel": "{day}: {status}",
   "@dayStatusLabel": {"placeholders": {"day": {"type": "String"}, "status": {"type": "String"}}},
   "repeatsOn": "Repeats: {days}",
-  "@repeatsOn": {"placeholders": {"days": {"type": "String"}}}
+  "@repeatsOn": {"placeholders": {"days": {"type": "String"}}},
+  "errorSessionActive": "Finish or end the focus session first."
 }

@@ -506,4 +506,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String repeatsOn(String days) {
     return 'Repeats: $days';
   }
+
+  @override
+  String get errorSessionActive => 'Finish or end the focus session first.';
 }

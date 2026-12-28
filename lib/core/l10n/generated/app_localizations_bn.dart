@@ -503,4 +503,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String repeatsOn(String days) {
     return 'যেসব দিনে: $days';
   }
+
+  @override
+  String get errorSessionActive => 'আগে ফোকাস সেশনটি শেষ করুন।';
 }

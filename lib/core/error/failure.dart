@@ -29,6 +29,15 @@ final class NotFoundFailure extends Failure {
   const NotFoundFailure({super.cause, super.stackTrace});
 }
 
+/// A focus session is active, so the action must wait: editing, archiving
+/// or deleting its goal, or starting another session.
+final class SessionActiveFailure extends Failure {
+  const SessionActiveFailure(this.goalId, {super.cause, super.stackTrace});
+
+  /// The goal the active session belongs to.
+  final int goalId;
+}
+
 /// Anything not anticipated above.
 final class UnexpectedFailure extends Failure {
   const UnexpectedFailure({super.cause, super.stackTrace});
