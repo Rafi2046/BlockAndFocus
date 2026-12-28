@@ -23,6 +23,12 @@ final class ValidationFailure extends Failure {
   final String field;
 }
 
+/// The record no longer exists, or is not in a state that allows the action
+/// (e.g. undoing a timer completion).
+final class NotFoundFailure extends Failure {
+  const NotFoundFailure({super.cause, super.stackTrace});
+}
+
 /// Anything not anticipated above.
 final class UnexpectedFailure extends Failure {
   const UnexpectedFailure({super.cause, super.stackTrace});

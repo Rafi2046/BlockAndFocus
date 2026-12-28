@@ -260,6 +260,12 @@ abstract class AppLocalizations {
   /// **'Please check what you entered.'**
   String get errorValidation;
 
+  /// No description provided for @errorNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'This goal isn\'t available any more.'**
+  String get errorNotFound;
+
   /// No description provided for @errorUnexpected.
   ///
   /// In en, this message translates to:

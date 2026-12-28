@@ -33,6 +33,7 @@
   "errorTitle": "Something went wrong",
   "errorStorage": "We couldn't read or save your data on this phone.",
   "errorValidation": "Please check what you entered.",
+  "errorNotFound": "This goal isn't available any more.",
   "errorUnexpected": "An unexpected problem came up. Please try again.",
   "fatalErrorMessage": "This part of the app couldn't load.",
 

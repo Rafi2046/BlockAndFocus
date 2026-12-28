@@ -8,6 +8,7 @@ extension FailureMessage on Failure {
   String message(AppLocalizations l10n) => switch (this) {
     StorageFailure() => l10n.errorStorage,
     ValidationFailure() => l10n.errorValidation,
+    NotFoundFailure() => l10n.errorNotFound,
     UnexpectedFailure() => l10n.errorUnexpected,
   };
 }

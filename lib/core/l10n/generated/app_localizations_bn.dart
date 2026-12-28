@@ -94,6 +94,9 @@ class AppLocalizationsBn extends AppLocalizations {
   String get errorValidation => 'আপনি যা লিখেছেন তা একবার দেখে নিন।';
 
   @override
+  String get errorNotFound => 'এই লক্ষ্যটি আর পাওয়া যাচ্ছে না।';
+
+  @override
   String get errorUnexpected =>
       'একটি অপ্রত্যাশিত সমস্যা হয়েছে। আবার চেষ্টা করুন।';
 

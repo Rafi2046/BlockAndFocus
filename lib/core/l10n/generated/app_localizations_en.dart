@@ -95,6 +95,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get errorValidation => 'Please check what you entered.';
 
   @override
+  String get errorNotFound => 'This goal isn\'t available any more.';
+
+  @override
   String get errorUnexpected =>
       'An unexpected problem came up. Please try again.';
 
