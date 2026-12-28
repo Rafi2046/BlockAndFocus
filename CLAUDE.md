@@ -15,6 +15,17 @@ complete it. Completing goals builds a streak. Missing a day resets it to 0.
 
 Use original branding: no Duolingo names, characters or artwork.
 
+## Name and IDs
+
+- Display name "Lege Thako" (Bangla in-app title "লেগে থাকো") may change. It
+  lives only in: `android:label` in `android/app/src/main/AndroidManifest.xml`,
+  `CFBundleDisplayName` in `ios/Runner/Info.plist`, and `appTitle` in
+  `lib/core/l10n/arb/app_en.arb` and `app_bn.arb`. The launcher name is not
+  localized.
+- The Dart package is the neutral `goal_app`; don't rename it on a rebrand.
+- The `com.example.block_and_focus` application ID must be finalized before
+  Phase 6.
+
 ## Architecture
 
 - MVVM, feature-first:
@@ -37,13 +48,33 @@ Use original branding: no Duolingo names, characters or artwork.
 
 - On Flutter 3.50+, `package:flutter/material.dart` is deprecated. Import
   `package:material_ui/material_ui.dart` instead.
-- Use material_ui's own localization delegates
-  (`GlobalMaterialLocalizations.delegates`), plus the app's generated l10n
-  delegate.
+- Use `appLocalizationsDelegates` from `core/l10n/l10n.dart` (material_ui's
+  delegates plus ours), never the generated
+  `AppLocalizations.localizationsDelegates`, which uses deprecated ones.
 - Before adding any UI package, check whether it still imports
   `package:flutter/material.dart`. If it does, prefer an alternative. If there
   is none, wrap it with `MaterialUiCompatibilityBridge` and write down why in
   a comment where it's used.
+
+## Design system
+
+- Palette A "Terracotta & Honey" in `core/theme/app_colors.dart`. `danger` is
+  a crimson distinct from `primary`; destructive actions also need an icon or
+  explicit label, never color alone. `streak` is a fill only; use `streakInk`
+  for streak text and icons on surfaces.
+- Tokens are ThemeExtensions, read via `context.colors`, `.spacing`, `.radii`,
+  `.elevation`, `.motion`, `.textStyles` (`core/theme/theme_context.dart`).
+- Dark mode separates surfaces by tone and `borderSubtle`, not shadow alone.
+- Touch targets at least 48dp. Pass durations through
+  `context.motion.resolve(...)` so reduce-motion is respected.
+- Fonts: Baloo Da 2 (headings) and Hind Siliguri (body), OFL, bundled with
+  licenses registered; see `assets/fonts/README.md`. Line heights stay at or
+  above the fonts' natural metrics so Bangla never clips, in every locale.
+- Numbers: Latin digits have tabular figures in Baloo Da 2; Bangla digits
+  don't in either font. For changing numbers (the timer), lay out each digit
+  in a fixed-width cell sized to the widest digit.
+- `/debug/gallery` (debug builds only) shows every shared widget. Add new
+  shared widgets and their states to it.
 
 ## Code rules
 
@@ -71,6 +102,6 @@ approval.
 ## Done means
 
 - `flutter analyze` reports no issues.
-- Tests pass.
-- No file breaks the size limit.
+- `flutter test` passes.
+- `dart run tool/check_file_sizes.dart` reports nothing over 300.
 - You list what should be tested manually on a real phone.
