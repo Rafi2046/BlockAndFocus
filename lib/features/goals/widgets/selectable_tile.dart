@@ -14,6 +14,7 @@ class SelectableTile extends StatelessWidget {
     required this.child,
     this.background,
     this.circle = false,
+    this.size,
   });
 
   final String label;
@@ -23,10 +24,14 @@ class SelectableTile extends StatelessWidget {
   final Color? background;
   final bool circle;
 
+  /// Defaults to a little over the minimum touch target.
+  final double? size;
+
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
-    final size = context.spacing.minTouchTarget + context.spacing.sm;
+    final size =
+        this.size ?? context.spacing.minTouchTarget + context.spacing.sm;
     final shape = circle
         ? const CircleBorder()
         : RoundedRectangleBorder(borderRadius: context.radii.mdAll);
