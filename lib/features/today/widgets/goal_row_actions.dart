@@ -4,9 +4,10 @@ import '../../../core/l10n/l10n.dart';
 import '../../../core/theme/theme_context.dart';
 import '../../../core/widgets/app_button.dart';
 
-/// A quiet row's actions. Pending: start and mark as done, as 48dp icon
-/// buttons with tooltips so the row stays compact at any text size. Done: a
-/// green tick and, the same day after a manual completion, undo.
+/// A quiet row's actions. Pending: an empty box to mark it done and start,
+/// as 48dp icon buttons with tooltips so the row stays compact at any text
+/// size. Done: the box filled with a tick (shape, not only color, tells
+/// them apart) and, the same day after a manual completion, undo.
 class GoalRowActions extends StatelessWidget {
   const GoalRowActions({
     super.key,
@@ -31,9 +32,13 @@ class GoalRowActions extends StatelessWidget {
       return Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Semantics(
-            label: l10n.goalDoneLabel,
-            child: Icon(Icons.check_sharp, color: colors.success),
+          Padding(
+            padding: EdgeInsets.all(context.spacing.md),
+            child: Semantics(
+              label: l10n.goalDoneLabel,
+              checked: true,
+              child: Icon(Icons.check_box_sharp, color: colors.success),
+            ),
           ),
           if (canUndo)
             AppButton(
@@ -48,11 +53,19 @@ class GoalRowActions extends StatelessWidget {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        IconButton(
-          tooltip: l10n.goalMarkDone,
-          icon: const Icon(Icons.check_sharp),
-          color: colors.textMuted,
-          onPressed: onMarkDone,
+        // One node: a button that reads as an unchecked box.
+        Semantics(
+          button: true,
+          checked: false,
+          label: l10n.goalMarkDone,
+          onTap: onMarkDone,
+          excludeSemantics: true,
+          child: IconButton(
+            tooltip: l10n.goalMarkDone,
+            icon: const Icon(Icons.check_box_outline_blank_sharp),
+            color: colors.textPrimary,
+            onPressed: onMarkDone,
+          ),
         ),
         IconButton.outlined(
           tooltip: l10n.goalStart,

@@ -7,6 +7,7 @@ import 'core/router/app_router.dart';
 import 'core/settings/locale_controller.dart';
 import 'core/settings/theme_mode_controller.dart';
 import 'core/theme/app_theme.dart';
+import 'core/theme/app_typography.dart';
 import 'features/focus/view_models/celebration_controller.dart';
 import 'features/focus/view_models/notification_taps.dart';
 import 'features/focus/view_models/session_supervisor.dart';
@@ -41,6 +42,10 @@ class GoalApp extends ConsumerWidget {
       localeListResolutionCallback: (preferred, _) =>
           resolveAppLocale(preferred),
       routerConfig: ref.watch(appRouterProvider),
+      builder: (context, child) => DefaultTextHeightBehavior(
+        textHeightBehavior: AppTypography.heightBehavior,
+        child: child!,
+      ),
     );
   }
 }

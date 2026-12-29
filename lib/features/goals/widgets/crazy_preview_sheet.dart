@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/l10n/clock_format.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../../core/theme/theme_context.dart';
 import '../../../core/widgets/app_bottom_sheet.dart';
@@ -28,12 +29,9 @@ class _CrazyPreview extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final spacing = context.spacing;
-    final localizations = MaterialLocalizations.of(context);
     final status = ref.watch(reminderPermissionsProvider).value;
     final precise = status == null || status.exact || !status.canAllowExact;
-    String time(int minutes) => localizations.formatTimeOfDay(
-      TimeOfDay(hour: minutes ~/ 60 % 24, minute: minutes % 60),
-    );
+    final time = context.clock;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       mainAxisSize: MainAxisSize.min,

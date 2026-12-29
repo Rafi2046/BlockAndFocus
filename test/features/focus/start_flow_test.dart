@@ -58,11 +58,15 @@ void main() {
     await tester.tap(find.byTooltip('Close'));
     await settle(tester);
     expect(find.byType(NavigationBar), findsOneWidget);
-    expect(
-      find.bySemanticsLabel(RegExp('Open focus session: Read')),
-      findsOneWidget,
-    );
+    final miniBar = find.bySemanticsLabel(RegExp('Open focus session: Read'));
+    // On Today the focal block shows the session, so no mini bar there.
     expect(find.text('Back to session'), findsOneWidget);
+    expect(miniBar, findsNothing);
+
+    // Elsewhere it does.
+    await tester.tap(find.text('Settings'));
+    await settle(tester);
+    expect(miniBar, findsOneWidget);
 
     // The mini bar pauses without opening the focus view.
     await tester.tap(find.byTooltip('Pause'));

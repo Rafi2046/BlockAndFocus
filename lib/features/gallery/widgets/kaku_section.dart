@@ -21,8 +21,13 @@ class KakuSection extends StatelessWidget {
     return GallerySection(
       title: l10n.galleryKaku,
       children: [
-        for (final pose in KakuPose.values) Kaku(pose: pose, size: 72),
-        KakuSays(line: l10n.kakuNotStarted, pose: KakuPose.shouting),
+        for (final pose in KakuPose.values)
+          Kaku(pose: pose, size: 72, ledge: true),
+        KakuSays(
+          line: l10n.kakuNotStarted,
+          pose: KakuPose.shouting,
+          ledge: true,
+        ),
         for (final value in const [0.0, 0.4, 1.0]) KakuWire(value: value),
         FocalBlock(
           child: Column(

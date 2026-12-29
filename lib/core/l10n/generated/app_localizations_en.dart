@@ -877,4 +877,44 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get batteryOpenedFallback =>
       'That page didn\'t open, so here are the app\'s settings.';
+
+  @override
+  String goalMarkedDone(String goal) {
+    return '$goal: done.';
+  }
+
+  @override
+  String clockDayPart(String part) {
+    String _temp0 = intl.Intl.selectLogic(part, {
+      'dawn': 'early morning',
+      'morning': 'morning',
+      'noon': 'noon',
+      'afternoon': 'afternoon',
+      'evening': 'evening',
+      'other': 'night',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get settingsOnTime => 'Reminders on time';
+
+  @override
+  String get settingsOnTimeOk => 'Nothing on your phone is holding them back.';
+
+  @override
+  String get settingsOnTimeCheck =>
+      'Your phone may hold reminders back. One look below fixes it.';
+
+  @override
+  String get settingsBatteryLimited => 'Restricted: may delay reminders';
+
+  @override
+  String get settingsExact => 'Exact timing';
+
+  @override
+  String get settingsExactOn => 'On, for the timer and reminders';
+
+  @override
+  String get settingsExactOff => 'Off: may be a few minutes late';
 }

@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/l10n/clock_format.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../../core/theme/theme_context.dart';
 import '../../../core/widgets/hairline_row.dart';
@@ -61,7 +62,7 @@ class ReminderSection extends ConsumerWidget {
                   ),
                 ),
                 Text(
-                  MaterialLocalizations.of(context).formatTimeOfDay(start),
+                  context.clock(reminder.startMinutes),
                   style: context.textTheme.titleMedium,
                 ),
                 SizedBox(width: context.spacing.xs),

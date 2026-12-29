@@ -277,5 +277,17 @@
   "@batteryVivoSteps": {"description": "{app} is the app's name as the phone's settings show it.", "placeholders": {"app": {"type": "String"}}},
   "batteryOpenApp": "Open the app's battery settings",
   "batteryOpenVendor": "Open the phone's background settings",
-  "batteryOpenedFallback": "That page didn't open, so here are the app's settings."
+  "batteryOpenedFallback": "That page didn't open, so here are the app's settings.",
+
+  "goalMarkedDone": "{goal}: done.",
+  "@goalMarkedDone": {"placeholders": {"goal": {"type": "String"}}},
+  "clockDayPart": "{part, select, dawn{early morning} morning{morning} noon{noon} afternoon{afternoon} evening{evening} other{night}}",
+  "@clockDayPart": {"placeholders": {"part": {"type": "String"}}},
+  "settingsOnTime": "Reminders on time",
+  "settingsOnTimeOk": "Nothing on your phone is holding them back.",
+  "settingsOnTimeCheck": "Your phone may hold reminders back. One look below fixes it.",
+  "settingsBatteryLimited": "Restricted: may delay reminders",
+  "settingsExact": "Exact timing",
+  "settingsExactOn": "On, for the timer and reminders",
+  "settingsExactOff": "Off: may be a few minutes late"
 }

@@ -71,9 +71,16 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('1 of 1 done'), findsOneWidget);
     expect(find.text('All done for today'), findsOneWidget);
-    expect(find.text('Undo'), findsOneWidget);
+    // Undo twice over: in the snack bar, and on the done goal all day.
+    expect(find.text('Read a book: done.'), findsOneWidget);
+    final snackUndo = find.descendant(
+      of: find.byType(SnackBar),
+      matching: find.text('Undo'),
+    );
+    expect(snackUndo, findsOneWidget);
+    expect(find.text('Undo'), findsNWidgets(2));
 
-    await tester.tap(find.text('Undo'));
+    await tester.tap(snackUndo);
     await tester.pumpAndSettle();
     expect(find.text('0 of 1 done'), findsOneWidget);
     expect(find.text('I did it'), findsOneWidget);

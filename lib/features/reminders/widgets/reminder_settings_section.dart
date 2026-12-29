@@ -1,14 +1,13 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/l10n/l10n.dart';
-import '../../../core/router/routes.dart';
 import '../../../core/theme/theme_context.dart';
 import '../../../core/widgets/hairline_row.dart';
 import '../view_models/reminder_permissions.dart';
 import '../view_models/reminder_settings_view_model.dart';
 import 'quiet_hours_tile.dart';
+import 'reminder_on_time_group.dart';
 import 'reminder_status_tiles.dart';
 import 'reminders_denied_note.dart';
 
@@ -49,14 +48,10 @@ class ReminderSettingsSection extends ConsumerWidget {
             label: l10n.settingsTestReminder,
           ),
         ),
-        HairlineRow(
-          onTap: () => context.push(Routes.batteryHelp),
-          child: _Link(
-            icon: Icons.battery_saver_outlined,
-            label: l10n.settingsBatteryHelp,
-            trailing: Icons.chevron_right_sharp,
-          ),
-        ),
+        if (status != null) ...[
+          SizedBox(height: context.spacing.xl),
+          ReminderOnTimeGroup(status: status),
+        ],
       ],
     );
   }
@@ -70,11 +65,10 @@ class ReminderSettingsSection extends ConsumerWidget {
 }
 
 class _Link extends StatelessWidget {
-  const _Link({required this.icon, required this.label, this.trailing});
+  const _Link({required this.icon, required this.label});
 
   final IconData icon;
   final String label;
-  final IconData? trailing;
 
   @override
   Widget build(BuildContext context) {
@@ -83,7 +77,6 @@ class _Link extends StatelessWidget {
         Icon(icon, color: context.colors.textPrimary),
         SizedBox(width: context.spacing.md),
         Expanded(child: Text(label, style: context.textTheme.titleMedium)),
-        if (trailing != null) Icon(trailing, color: context.colors.textMuted),
       ],
     );
   }

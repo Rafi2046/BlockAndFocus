@@ -37,8 +37,8 @@ class EmptyState extends StatelessWidget {
     const size = 112.0;
     return StateLayout(
       art: line == null
-          ? Kaku(pose: pose, size: size)
-          : KakuSays(line: line, pose: pose, size: size),
+          ? Kaku(pose: pose, size: size, ledge: true)
+          : KakuSays(line: line, pose: pose, size: size, ledge: true),
       title: title,
       titleStyle: context.textStyles.hero,
       message: message,

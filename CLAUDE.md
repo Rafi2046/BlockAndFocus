@@ -161,6 +161,8 @@ Use original branding: no Duolingo names, characters or artwork.
 - Store instants in UTC. Save the local date separately on each log, as a
   `LocalDate` for the day the user was in when it happened.
 - Inject a `Clock`; never call `DateTime.now()` directly in logic.
+- Times of day go through `formatClock` / `context.clock`: the phone's
+  12/24-hour setting, Bangla day parts in 12-hour ("রাত ১০:৩০").
 
 ## Material UI
 
@@ -198,8 +200,11 @@ Use original branding: no Duolingo names, characters or artwork.
   animations are finite (screens must settle in tests).
 - Fonts: Anek Bangla SemiCondensed (headings, numerals) and Hind Siliguri
   (body), OFL, bundled with licenses registered; see `assets/fonts/README.md`.
-  Line heights stay at or above the fonts' natural metrics (Anek Bangla 1.87)
-  so Bangla never clips, in every locale.
+  `AppTypography.heightBehavior` (app-wide) keeps each paragraph's first
+  ascent and last descent at the font's full metrics, so Bangla never
+  clips; `height` only sets the pitch between wrapped lines (headings 1.55,
+  measured against Anek Bangla's real vowel-sign extents). Don't drop it
+  below that, and keep the behavior when adding a `MaterialApp`.
 - Numbers: digits are proportional in both fonts, Latin and Bangla. For
   changing numbers (the timer), lay out each digit in a fixed-width cell
   sized to the widest digit.

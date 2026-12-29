@@ -11,6 +11,7 @@ import 'package:goal_app/core/settings/locale_controller.dart';
 import 'package:goal_app/features/focus/view_models/session_supervisor.dart';
 import 'package:goal_app/core/settings/settings_repository.dart';
 import 'package:goal_app/core/theme/app_theme.dart';
+import 'package:goal_app/core/theme/app_typography.dart';
 import 'package:goal_app/features/reminders/view_models/reminder_providers.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -72,6 +73,10 @@ extension PumpApp on WidgetTester {
         locale: locale,
         supportedLocales: supportedAppLocales,
         localizationsDelegates: appLocalizationsDelegates,
+        builder: (context, child) => DefaultTextHeightBehavior(
+          textHeightBehavior: AppTypography.heightBehavior,
+          child: child!,
+        ),
         home: Builder(
           builder: (context) => MediaQuery(
             data: MediaQuery.of(context).copyWith(

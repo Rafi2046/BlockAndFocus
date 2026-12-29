@@ -31,9 +31,10 @@ hex values in widgets.
 | `streak` / `streakInk` | amber `#F5A524` / `#8A4B00` | `#FFB547` / same | Streak only, kept apart from signal yellow |
 
 - **Type:** Anek Bangla SemiCondensed (600/700/800) for headings, numerals
-  and Kaku's lines. Hind Siliguri for reading text. Heading line height is
-  1.9, the font's natural metric, so Bangla never clips. Don't lower it. Get
-  compactness from the condensed width, not from leading.
+  and Kaku's lines. Hind Siliguri for reading text. Headings wrap at a 1.55
+  pitch; the first and last lines keep the font's full height
+  (`AppTypography.heightBehavior`), so vowel signs never clip. Don't go
+  tighter. Compactness comes from the condensed width.
 - **Shape:** corners of 2-4dp (`radii.sm`, `radii.md`), plus a beak-cut corner
   (`BeveledRectangleBorder`, bottom-right) on the focal block only. No pills.
   Sheets get `radii.sheet`.
@@ -45,7 +46,8 @@ hex values in widgets.
   `watching` (default), `shouting` (open beak, use it when something is waiting
   on the user), `proud` (head up, after a completion), `asleep` (all done, rest
   day), `sulking` (turned away, heavy lid: late-day reminders only). Kaku is decorative for screen readers (`ExcludeSemantics`). Its line is
-  real text next to it.
+  real text next to it. Kaku always stands on something: the widget ends at
+  its feet, so put it right on top of a block or wire, or pass `ledge: true`.
 - **Motion:** Kaku bobs once when it appears, pecks when tapped, and hops on a
   completion. Every animation is finite (no repeats, so tests settle) and goes
   through `context.motion.resolve(...)`. With reduce motion on, Kaku holds its
@@ -114,8 +116,8 @@ in the same voice. Never translate English into Bangla.
 - **Buttons say what happens:** "শুরু করি", "করে ফেলেছি", "কাজটা মুছে ফেলো".
   No "ঠিক আছে" on destructive confirms.
 - **Counters use টা/টি naturally:** "৩টার মধ্যে ১টা হলো".
-- **Short headlines:** hero type is 40 with a 1.9 line height, so a two-line
-  headline leaves a big gap. Write it to fit one line ("সব হয়ে গেছে।").
+- **Short headlines:** hero type is 40; write it to fit one line where you
+  can ("সব হয়ে গেছে।"). When it wraps, the 1.55 pitch keeps it compact.
 - **No exclamation spam:** at most one "!" per screen, and only for a real win.
 - **English** in the same voice: short, plain, a little cheeky ("I'll leave you
   alone today."). No "we'll help you", no "Oops!".

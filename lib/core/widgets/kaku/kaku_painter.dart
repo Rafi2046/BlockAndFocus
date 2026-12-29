@@ -14,6 +14,10 @@ class KakuPainter extends CustomPainter {
 
   static const Size box = Size(120, 112);
 
+  /// Where the feet end (legs reach y = 106 with a 3-unit stroke). Below it
+  /// the box is empty, so layouts end Kaku here to make it stand.
+  static const double feetY = 107.5;
+
   @override
   void paint(Canvas canvas, Size size) {
     canvas.save();

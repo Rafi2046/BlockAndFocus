@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/l10n/clock_format.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../../core/theme/theme_context.dart';
 import '../../../core/widgets/hairline_row.dart';
@@ -16,9 +17,7 @@ class QuietHoursTile extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final format = MaterialLocalizations.of(context).formatTimeOfDay;
-    String time(int minutes) =>
-        format(TimeOfDay(hour: minutes ~/ 60, minute: minutes % 60));
+    final time = context.clock;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [

@@ -21,7 +21,7 @@ class RemindersDeniedNote extends ConsumerWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Kaku(pose: KakuPose.asleep, size: 56),
+          const Kaku(pose: KakuPose.asleep, size: 56, ledge: true),
           SizedBox(width: spacing.md),
           Expanded(
             child: Column(

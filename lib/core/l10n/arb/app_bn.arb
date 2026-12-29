@@ -217,7 +217,7 @@
   "crazyConfirm": "হ্যাঁ, নাছোড়বান্দাই চাই",
   "crazyCancel": "থাক",
   "settingsReminders": "মনে করানো",
-  "settingsRemindersMaster": "কাকুর ডাক",
+  "settingsRemindersMaster": "কাকের ডাক",
   "settingsRemindersMasterBody": "যে কাজগুলোতে মনে করানো চালু, সবগুলোর জন্য।",
   "settingsQuietHours": "চুপ থাকার সময়",
   "settingsQuietBody": "{from} থেকে {to} পর্যন্ত কোনো ডাক নেই।",
@@ -247,5 +247,15 @@
   "batteryVivoSteps": "Settings → Battery → Background power consumption → {app}: allow করো। i Manager-এ Autostart-ও চালু করো।",
   "batteryOpenApp": "অ্যাপের ব্যাটারি সেটিং খোলো",
   "batteryOpenVendor": "ফোনের ব্যাকগ্রাউন্ড সেটিং খোলো",
-  "batteryOpenedFallback": "ওই পেজটা খুলল না, তাই অ্যাপের সেটিংস খুললাম।"
+  "batteryOpenedFallback": "ওই পেজটা খুলল না, তাই অ্যাপের সেটিংস খুললাম।",
+
+  "goalMarkedDone": "{goal}: হয়ে গেছে।",
+  "clockDayPart": "{part, select, dawn{ভোর} morning{সকাল} noon{দুপুর} afternoon{বিকেল} evening{সন্ধ্যা} other{রাত}}",
+  "settingsOnTime": "সময়মতো ডাক",
+  "settingsOnTimeOk": "ফোন কোনো বাধা দিচ্ছে না।",
+  "settingsOnTimeCheck": "ফোন ডাক একটু দেরি করাতে পারে। নিচে একবার দেখে নাও।",
+  "settingsBatteryLimited": "সীমিত: ডাক দেরি হতে পারে",
+  "settingsExact": "একদম ঠিক সময়ে",
+  "settingsExactOn": "চালু, টাইমার আর ডাক দুটোতেই",
+  "settingsExactOff": "বন্ধ: কয়েক মিনিট দেরি হতে পারে"
 }

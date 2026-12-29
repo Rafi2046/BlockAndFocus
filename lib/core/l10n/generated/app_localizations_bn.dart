@@ -760,7 +760,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get settingsReminders => 'মনে করানো';
 
   @override
-  String get settingsRemindersMaster => 'কাকুর ডাক';
+  String get settingsRemindersMaster => 'কাকের ডাক';
 
   @override
   String get settingsRemindersMasterBody =>
@@ -869,4 +869,44 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String get batteryOpenedFallback =>
       'ওই পেজটা খুলল না, তাই অ্যাপের সেটিংস খুললাম।';
+
+  @override
+  String goalMarkedDone(String goal) {
+    return '$goal: হয়ে গেছে।';
+  }
+
+  @override
+  String clockDayPart(String part) {
+    String _temp0 = intl.Intl.selectLogic(part, {
+      'dawn': 'ভোর',
+      'morning': 'সকাল',
+      'noon': 'দুপুর',
+      'afternoon': 'বিকেল',
+      'evening': 'সন্ধ্যা',
+      'other': 'রাত',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get settingsOnTime => 'সময়মতো ডাক';
+
+  @override
+  String get settingsOnTimeOk => 'ফোন কোনো বাধা দিচ্ছে না।';
+
+  @override
+  String get settingsOnTimeCheck =>
+      'ফোন ডাক একটু দেরি করাতে পারে। নিচে একবার দেখে নাও।';
+
+  @override
+  String get settingsBatteryLimited => 'সীমিত: ডাক দেরি হতে পারে';
+
+  @override
+  String get settingsExact => 'একদম ঠিক সময়ে';
+
+  @override
+  String get settingsExactOn => 'চালু, টাইমার আর ডাক দুটোতেই';
+
+  @override
+  String get settingsExactOff => 'বন্ধ: কয়েক মিনিট দেরি হতে পারে';
 }

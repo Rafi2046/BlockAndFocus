@@ -26,7 +26,10 @@ final appRouterProvider = Provider<GoRouter>((ref) {
     debugLogDiagnostics: kDebugMode,
     routes: [
       StatefulShellRoute.indexedStack(
-        builder: (context, state, shell) => AppShell(navigationShell: shell),
+        builder: (context, state, shell) => AppShell(
+          navigationShell: shell,
+          onToday: state.uri.path == Routes.today,
+        ),
         branches: [
           StatefulShellBranch(
             routes: [

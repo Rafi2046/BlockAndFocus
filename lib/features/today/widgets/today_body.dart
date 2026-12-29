@@ -14,6 +14,7 @@ import '../../focus/widgets/start_focus.dart';
 import '../view_models/today_state.dart';
 import '../view_models/today_view_model.dart';
 import 'add_goal_row.dart';
+import 'mark_done_with_undo.dart';
 import 'all_done_banner.dart';
 import 'goal_card.dart';
 import 'not_today_list.dart';
@@ -70,7 +71,7 @@ class TodayBody extends ConsumerWidget {
       session: sessionOf(item),
       onOpen: () => open(item.goal.id),
       onStart: () => startFocus(context, ref, item.goal.id),
-      onMarkDone: () => runWithFeedback(context, vm.markDone(item.goal.id)),
+      onMarkDone: () => markDoneWithUndo(context, vm, item.goal),
       onUndo: () => runWithFeedback(context, vm.undo(item.goal.id)),
     );
 

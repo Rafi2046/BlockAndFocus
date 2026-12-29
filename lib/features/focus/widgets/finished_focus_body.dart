@@ -34,6 +34,7 @@ class FinishedFocusBody extends StatelessWidget {
     final kaku = Kaku(
       pose: completed ? KakuPose.proud : KakuPose.watching,
       size: ringSize,
+      ledge: true,
     );
     return SingleChildScrollView(
       padding: EdgeInsets.all(spacing.xl),

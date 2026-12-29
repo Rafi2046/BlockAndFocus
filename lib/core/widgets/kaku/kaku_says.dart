@@ -13,11 +13,15 @@ class KakuSays extends StatelessWidget {
     required this.line,
     this.pose = KakuPose.watching,
     this.size = 88,
+    this.ledge = false,
   });
 
   final String line;
   final KakuPose pose;
   final double size;
+
+  /// Stand Kaku on a ledge; leave false when it sits on what follows.
+  final bool ledge;
 
   @override
   Widget build(BuildContext context) {
@@ -35,7 +39,7 @@ class KakuSays extends StatelessWidget {
           ),
         ),
         SizedBox(width: spacing.xs),
-        Kaku(pose: pose, size: size),
+        Kaku(pose: pose, size: size, ledge: ledge),
       ],
     );
   }

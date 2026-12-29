@@ -60,9 +60,18 @@ void main() {
     await scrollTo(tester, find.text("Kaku's reminders"));
     expect(find.text('No reminders from 10:30 PM to 7:00 AM.'), findsOneWidget);
     await scrollTo(tester, find.text('Allowed'));
-    expect(find.text('Battery saver may delay reminders.'), findsOneWidget);
+    // Battery, exact timing and help read as one group with one summary.
+    final limited = find.text('Restricted: may delay reminders');
+    await scrollTo(tester, limited);
+    expect(find.text('Reminders on time'), findsOneWidget);
+    expect(
+      find.text('Your phone may hold reminders back. One look below fixes it.'),
+      findsOneWidget,
+    );
+    expect(find.text('Off: may be a few minutes late'), findsOneWidget);
+    expect(find.text('Reminders late or missing?'), findsOneWidget);
 
-    await tester.tap(find.text('Battery saver may delay reminders.'));
+    await tester.tap(limited);
     expect(system.opened, ['battery']);
 
     await scrollTo(tester, find.text("Kaku's reminders"));

@@ -52,7 +52,7 @@ class GoalCardActions extends StatelessWidget {
           ),
           AppButton(
             label: l10n.goalMarkDone,
-            icon: Icons.check_sharp,
+            icon: Icons.check_box_outline_blank_sharp,
             variant: AppButtonVariant.text,
             onPressed: onMarkDone,
           ),
@@ -62,7 +62,7 @@ class GoalCardActions extends StatelessWidget {
     final success = context.colors.success;
     return Row(
       children: [
-        Icon(Icons.check_sharp, color: success),
+        Icon(Icons.check_box_sharp, color: success),
         SizedBox(width: context.spacing.sm),
         Expanded(
           child: Text(

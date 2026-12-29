@@ -33,7 +33,7 @@ class AllDoneBanner extends StatelessWidget {
             ),
           ),
           SizedBox(width: spacing.sm),
-          const Kaku(pose: KakuPose.asleep, size: 96),
+          const Kaku(pose: KakuPose.asleep, size: 96, ledge: true),
         ],
       ),
     );

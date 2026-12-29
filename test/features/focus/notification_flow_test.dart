@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:goal_app/app.dart';
 import 'package:goal_app/core/error/result.dart';
+import 'package:goal_app/core/platform/system_settings.dart';
 import 'package:goal_app/core/time/clock.dart';
 import 'package:goal_app/features/focus/data/focus_session_repository.dart';
 import 'package:goal_app/features/focus/domain/focus_session.dart';
@@ -14,6 +15,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../helpers/fake_clock.dart';
 import '../../helpers/fake_notification_service.dart';
+import '../../helpers/fake_system_settings.dart';
 import '../../helpers/pump_app.dart';
 
 void main() {
@@ -29,7 +31,10 @@ void main() {
     addTearDown(tester.view.reset);
     final container = await createTestContainer(
       notifications: notifications,
-      overrides: [clockProvider.overrideWithValue(clock)],
+      overrides: [
+        clockProvider.overrideWithValue(clock),
+        systemSettingsProvider.overrideWithValue(FakeSystemSettings()),
+      ],
     );
     await container
         .read(goalRepositoryProvider)
@@ -138,27 +143,29 @@ void main() {
     await finishApp(tester, container);
   });
 
-  testWidgets('Settings offers precise alerts only when they are off', (
+  testWidgets('Settings shows exact timing as off until it is allowed', (
     tester,
   ) async {
     final container = await launch(tester);
     await tester.tap(find.text('Settings'));
     await settle(tester);
+    final off = find.text('Off: may be a few minutes late');
     await tester.scrollUntilVisible(
-      find.text('Precise end alerts'),
+      off,
       200,
       scrollable: find.byType(Scrollable).first,
     );
     await settle(tester);
-    expect(find.text('Precise end alerts'), findsOneWidget);
-    await tester.tap(find.text('Precise end alerts'));
+    expect(find.text('Exact timing'), findsOneWidget);
+    await tester.tap(off);
     expect(notifications.exactSettingsOpened, 1);
 
     notifications.exact = true;
     tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
     tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
     await settle(tester);
-    expect(find.text('Precise end alerts'), findsNothing);
+    expect(off, findsNothing);
+    expect(find.text('On, for the timer and reminders'), findsOneWidget);
     await finishApp(tester, container);
   });
 }

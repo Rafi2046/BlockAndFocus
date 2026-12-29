@@ -3,17 +3,31 @@ import 'package:material_ui/material_ui.dart';
 /// Type scale. Anek Bangla SemiCondensed for headings, numerals and Kaku's
 /// lines; Hind Siliguri for reading text. Both cover Bangla and Latin.
 ///
-/// Line heights are at or above each font's natural ascent + descent
-/// (Anek Bangla: 1.87, Hind Siliguri: 1.62). Bangla vowel signs and conjuncts
-/// reach those extremes, and Flutter clips ellipsized text to its line box.
-/// Goal titles may be Bangla inside the English UI, so this applies to every
-/// locale. Compactness comes from the condensed width, never from leading.
+/// Bangla vowel signs and conjuncts reach far above and below the Latin
+/// letters, and Flutter clips ellipsized text to its paragraph box. So the
+/// paragraph's outer edges always keep each font's full ascent and descent
+/// (Anek Bangla 1.25 + 0.62 em, Hind Siliguri 1.12 + 0.50 em) through
+/// [heightBehavior], applied app-wide, while the pitch between lines is
+/// tighter. Measured ink in Anek Bangla: top vowel signs reach about 1.0 em,
+/// ু ূ ৃ about -0.55 em, so a 1.55 pitch keeps lines from touching (only a
+/// candrabindu stacked over a sign directly above ৃ comes close). Single-line
+/// headings are unchanged; only wrapped lines move closer. This applies to
+/// every locale: goal titles may be Bangla inside the English UI.
 abstract final class AppTypography {
   static const String display = 'AnekBangla';
   static const String body = 'HindSiliguri';
 
-  static const double displayHeight = 1.9;
+  /// Line pitch for Anek Bangla headings (the first and last lines keep the
+  /// font's full height, see [heightBehavior]).
+  static const double displayHeight = 1.55;
   static const double _bodyHeight = 1.65;
+
+  /// `height` sets the pitch between lines only; the first line's ascent
+  /// and the last line's descent stay the font's own, so nothing clips.
+  static const TextHeightBehavior heightBehavior = TextHeightBehavior(
+    applyHeightToFirstAscent: false,
+    applyHeightToLastDescent: false,
+  );
 
   static TextTheme textTheme(Color color, Color muted) {
     TextStyle heading(double size, FontWeight weight) => TextStyle(

@@ -1543,6 +1543,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'That page didn\'t open, so here are the app\'s settings.'**
   String get batteryOpenedFallback;
+
+  /// No description provided for @goalMarkedDone.
+  ///
+  /// In en, this message translates to:
+  /// **'{goal}: done.'**
+  String goalMarkedDone(String goal);
+
+  /// No description provided for @clockDayPart.
+  ///
+  /// In en, this message translates to:
+  /// **'{part, select, dawn{early morning} morning{morning} noon{noon} afternoon{afternoon} evening{evening} other{night}}'**
+  String clockDayPart(String part);
+
+  /// No description provided for @settingsOnTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders on time'**
+  String get settingsOnTime;
+
+  /// No description provided for @settingsOnTimeOk.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing on your phone is holding them back.'**
+  String get settingsOnTimeOk;
+
+  /// No description provided for @settingsOnTimeCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'Your phone may hold reminders back. One look below fixes it.'**
+  String get settingsOnTimeCheck;
+
+  /// No description provided for @settingsBatteryLimited.
+  ///
+  /// In en, this message translates to:
+  /// **'Restricted: may delay reminders'**
+  String get settingsBatteryLimited;
+
+  /// No description provided for @settingsExact.
+  ///
+  /// In en, this message translates to:
+  /// **'Exact timing'**
+  String get settingsExact;
+
+  /// No description provided for @settingsExactOn.
+  ///
+  /// In en, this message translates to:
+  /// **'On, for the timer and reminders'**
+  String get settingsExactOn;
+
+  /// No description provided for @settingsExactOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Off: may be a few minutes late'**
+  String get settingsExactOff;
 }
 
 class _AppLocalizationsDelegate
