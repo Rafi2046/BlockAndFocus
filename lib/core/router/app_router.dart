@@ -9,6 +9,7 @@ import '../../features/goals/views/archived_goals_screen.dart';
 import '../../features/goals/views/goal_details_screen.dart';
 import '../../features/goals/views/goal_editor_screen.dart';
 import '../../features/reminders/views/battery_help_screen.dart';
+import '../../features/reminders/views/reminder_debug_screen.dart';
 import '../../features/settings/views/settings_screen.dart';
 import '../../features/streak/views/streak_screen.dart';
 import '../../features/today/views/today_screen.dart';
@@ -50,11 +51,16 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         path: Routes.batteryHelp,
         builder: (context, state) => const BatteryHelpScreen(),
       ),
-      if (kDebugMode)
+      if (kDebugMode) ...[
         GoRoute(
           path: Routes.gallery,
           builder: (context, state) => const GalleryScreen(),
         ),
+        GoRoute(
+          path: Routes.debugReminders,
+          builder: (context, state) => const ReminderDebugScreen(),
+        ),
+      ],
     ],
   );
   ref.onDispose(router.dispose);

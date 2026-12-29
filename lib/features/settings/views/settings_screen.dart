@@ -42,6 +42,14 @@ class SettingsScreen extends StatelessWidget {
               trailing: const Icon(Icons.chevron_right),
               onTap: () => context.push(Routes.gallery),
             ),
+          if (kDebugMode)
+            ListTile(
+              leading: const Icon(Icons.bug_report_outlined),
+              // Debug builds only; not localized on purpose.
+              title: const Text('Reminders (debug)'),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => context.push(Routes.debugReminders),
+            ),
         ],
       ),
     );
