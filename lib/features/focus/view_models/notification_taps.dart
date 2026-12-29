@@ -14,9 +14,11 @@ class NotificationTaps extends Notifier<void> {
   @override
   void build() {
     final service = ref.watch(notificationServiceProvider);
-    final sub = service.taps.listen((payload) => unawaited(_open(payload)));
+    final sub = service.taps.listen((tap) => unawaited(_open(tap.payload)));
     ref.onDispose(sub.cancel);
-    unawaited(service.launchPayload().then(_open));
+    unawaited(
+      ref.read(launchTapProvider.future).then((tap) => _open(tap?.payload)),
+    );
   }
 
   Future<void> _open(String? payload) async {

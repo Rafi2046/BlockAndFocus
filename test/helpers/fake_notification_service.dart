@@ -15,16 +15,33 @@ final class FakeNotificationService implements NotificationService {
   bool exact;
   int permissionRequests = 0;
   int exactSettingsOpened = 0;
-  String? pendingLaunchPayload;
+  NotificationTap? pendingLaunchTap;
 
   /// Pending notifications by id.
   final Map<int, (DateTime at, NotificationContent content)> scheduled = {};
 
+  /// Notifications in the tray, by id.
+  final Map<int, NotificationContent> shown = {};
+
   /// Every schedule call in order, including replacements.
   final List<(int id, DateTime at, NotificationContent content)> history = [];
-  final StreamController<String?> _taps = StreamController.broadcast();
 
-  void tap(String? payload) => _taps.add(payload);
+  /// Every cancel call in order.
+  final List<int> cancels = [];
+  final StreamController<NotificationTap> _taps = StreamController.broadcast();
+
+  /// Simulates a tap on the notification body.
+  void tap(String? payload, {String? actionId}) =>
+      _taps.add((payload: payload, actionId: actionId));
+
+  /// Moves every scheduled notification due by [now] into the tray.
+  void deliverDue(DateTime now) {
+    final due = scheduled.entries.where((e) => !e.value.$1.isAfter(now));
+    for (final entry in due.toList()) {
+      shown[entry.key] = entry.value.$2;
+      scheduled.remove(entry.key);
+    }
+  }
 
   @override
   Future<void> init() async {}
@@ -59,15 +76,36 @@ final class FakeNotificationService implements NotificationService {
   }
 
   @override
-  Future<void> cancel(int id) async => scheduled.remove(id);
+  Future<void> show(int id, NotificationContent content) async =>
+      shown[id] = content;
 
   @override
-  Future<String?> launchPayload() async {
-    final payload = pendingLaunchPayload;
-    pendingLaunchPayload = null;
-    return payload;
+  Future<void> cancel(int id) async {
+    cancels.add(id);
+    scheduled.remove(id);
+    shown.remove(id);
   }
 
   @override
-  Stream<String?> get taps => _taps.stream;
+  Future<List<NotificationInfo>> pending() async => [
+    for (final e in scheduled.entries) _info(e.key, e.value.$2),
+  ];
+
+  @override
+  Future<List<NotificationInfo>> active() async => [
+    for (final e in shown.entries) _info(e.key, e.value),
+  ];
+
+  static NotificationInfo _info(int id, NotificationContent c) =>
+      (id: id, title: c.title, body: c.body, payload: c.payload);
+
+  @override
+  Future<NotificationTap?> launchTap() async {
+    final tap = pendingLaunchTap;
+    pendingLaunchTap = null;
+    return tap;
+  }
+
+  @override
+  Stream<NotificationTap> get taps => _taps.stream;
 }

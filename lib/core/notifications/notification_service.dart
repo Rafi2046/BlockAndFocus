@@ -15,6 +15,24 @@ final class NotificationChannelInfo {
   final String description;
 }
 
+/// A button on a notification.
+@immutable
+final class NotificationAction {
+  const NotificationAction({
+    required this.id,
+    required this.label,
+    required this.opensApp,
+  });
+
+  final String id;
+  final String label;
+
+  /// True: the app comes to the front and gets the tap on [taps]. False:
+  /// the app stays where it is and the tap goes to the background handler,
+  /// even when the app was killed.
+  final bool opensApp;
+}
+
 @immutable
 final class NotificationContent {
   const NotificationContent({
@@ -22,15 +40,36 @@ final class NotificationContent {
     required this.title,
     required this.body,
     this.payload,
+    this.actions = const [],
+    this.largeIcon,
+    this.timeoutAfter,
   });
 
   final NotificationChannelInfo channel;
   final String title;
   final String body;
 
-  /// Returned when the user taps the notification.
+  /// Returned when the user taps the notification or one of its actions.
   final String? payload;
+  final List<NotificationAction> actions;
+
+  /// An Android drawable resource name, shown beside the text.
+  final String? largeIcon;
+
+  /// Removed from the tray after this long, if still there.
+  final Duration? timeoutAfter;
 }
+
+/// A tap on a notification ([actionId] null) or on one of its actions.
+typedef NotificationTap = ({String? payload, String? actionId});
+
+/// A notification that is scheduled or showing.
+typedef NotificationInfo = ({
+  int id,
+  String? title,
+  String? body,
+  String? payload,
+});
 
 /// Local notifications, shared by the focus timer and (later) reminders.
 abstract interface class NotificationService {
@@ -59,12 +98,22 @@ abstract interface class NotificationService {
   /// any pending notification with the same [id].
   Future<void> scheduleAt(int id, DateTime at, NotificationContent content);
 
+  /// Shows [content] now.
+  Future<void> show(int id, NotificationContent content);
+
+  /// Cancels a scheduled notification and removes it from the tray.
   Future<void> cancel(int id);
 
-  /// The payload of the notification that launched the app, if any. Read
-  /// once at startup.
-  Future<String?> launchPayload();
+  /// Notifications scheduled and not yet shown.
+  Future<List<NotificationInfo>> pending();
 
-  /// Payloads of notifications tapped while the app is running.
-  Stream<String?> get taps;
+  /// Notifications in the tray now.
+  Future<List<NotificationInfo>> active();
+
+  /// The tap that launched the app, if any. Read once at startup.
+  Future<NotificationTap?> launchTap();
+
+  /// Taps on notifications, or on actions that open the app, while the app
+  /// is running.
+  Stream<NotificationTap> get taps;
 }

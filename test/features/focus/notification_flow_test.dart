@@ -107,7 +107,10 @@ void main() {
       tester,
       before: (c) async {
         final id = await startDirectly(c);
-        notifications.pendingLaunchPayload = focusPayload(id);
+        notifications.pendingLaunchTap = (
+          payload: focusPayload(id),
+          actionId: null,
+        );
         clock.advance(const Duration(minutes: 3)); // ran out while killed
       },
     );
