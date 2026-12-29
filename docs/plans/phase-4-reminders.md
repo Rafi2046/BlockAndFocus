@@ -1,6 +1,7 @@
 # Phase 4 plan: reminders
 
-Status: **awaiting approval.** No Phase 4 code is written yet.
+Status: **approved** (rev 2, with the decisions and changes in §0b). Where
+§0b and a later section disagree, §0b wins.
 
 ## 0. Preconditions
 
@@ -10,6 +11,90 @@ Status: **awaiting approval.** No Phase 4 code is written yet.
   `docs/device-tests.md`, status NOT TESTED.
 - Visual review of the design pass is pending; Phase 4 UI follows the
   design skill and may move with it.
+
+## 0b. Approved decisions and changes (rev 2)
+
+**Decisions**
+
+- Existing and new goals: reminders **on**, intensity **Normal**. No one-time
+  notice. The v3 migration sets `reminders_enabled = 1` for every goal and
+  leaves the stored intensity as it is (all goals are `normal` today).
+- Paused session: reminders resume 15 minutes after the pause, using the
+  **paused** line pool ("{goal} থেমে আছে…"), and "শুরু করি" resumes that session.
+- Android code for settings pages: yes. Every intent falls back to the app's
+  own system settings page (`ACTION_APPLICATION_DETAILS_SETTINGS`). No
+  `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS`.
+- Crazy is labelled "নাছোড়বান্দা" / "Crazy".
+
+**1. Platform budgets.** The 64 limit is iOS only. Budgets are a planner
+input (`ReminderBudget`), so both are unit-tested:
+
+| | Android | iOS (planner only; no iOS build yet) |
+|---|---|---|
+| Hard limit | ~500 alarms per app (AOSP; Samsung similar) | 64 pending |
+| Reserved | timer 1, test 1 | timer 1 |
+| Today, regular | ≤ 150 | ≤ 41 |
+| Today, final | 1, always reserved | 1, always reserved |
+| Days 2–7 (fade) | ≤ 21 | ≤ 21 |
+| **Total** | **≤ 174 (≈ 35% of 500)** | **≤ 63** |
+
+A full Crazy day 07:00–22:15 needs 92 regular slots; 00:00–23:45 with quiet
+hours off needs 143. Both fit Android's 150 without thinning. When a day has
+more candidates than its budget (iOS, or an extreme Android setup), the
+planner **thins evenly across the whole day** (keeps every k-th candidate,
+always the first) instead of stopping early, and the final reminder is
+never dropped.
+
+**2. Live refresh.** A background action writes through another SQLite
+connection, which Drift streams can't see. The open app refreshes by:
+
+- **Instant ping:** the background handler sends a message to a port the
+  main isolate registered with `IsolateNameServer`. That works whenever the
+  app's process is alive, which it is when the app is open, so even if only
+  the shade was pulled down.
+- **Fallback:** the app compares SQLite's `PRAGMA data_version` (it changes
+  only when *another* connection commits) on every lifecycle change and every
+  2 s while in the foreground. On a change it tells Drift that all tables
+  changed, and every stream re-reads.
+- Tested with two real connections to one temp file.
+
+**3. Stale schedule race.** "Whichever runs last" isn't enough when the
+last process read old data. The engine re-reads its input **after
+applying**: if the snapshot (everything the planner reads, except `now`)
+differs from the one it planned from, it plans and applies again (up to 5
+rounds). Each process writes its change *before* its own read, so the last
+process to finish always holds the newest data. Tested: completion racing
+with snooze, with the slow, stale engine applying last.
+
+**4. Crazy setup.** Choosing Crazy without precise alerts shows the likely
+delay ("ফোন ঘুমালে ১০ মিনিটের ডাক ৩০–৬০ মিনিট পরে আসতে পারে") and a
+button to the precise-alerts page. "এভাবেই চলুক" continues without it.
+
+**5. Snooze and mute.** Snooze pauses the **whole stream** for 15 minutes.
+"আজ আর না" mutes **only that goal** for today; the stream continues for the
+others.
+
+**6. Start label.** Checked: `goalStart` is `U+09B6 U+09C1 U+09B0 U+09C1
+U+0020 U+0995 U+09B0 U+09BF` = "শুরু করি", two words. No change needed;
+DT-D06 checks the device rendering.
+
+**Further refinements found while designing (not changes to the brief)**
+
+- **Stable ids.** A reminder's notification id comes from its minute
+  (`10000 + epochMinute mod 20160`, unique across 14 days). A re-plan then
+  touches only reminders that actually changed. That matters because the
+  plugin rewrites its whole saved list on every schedule call.
+- **Grid cadence.** Reminders sit on a grid anchored at the goal's start
+  time. A snooze adds one reminder at its end and drops grid points closer
+  than half an interval after it. The rest of the day stays unchanged, so a
+  snooze costs a handful of plugin calls instead of ~80.
+- **Zone rules** are a planner input (device zone in the app, fixed offsets
+  in tests), so time zone changes are unit-tested without touching the host
+  clock.
+- **No `reminder_schedule` diff table.** The applier diffs against the
+  plugin's own pending list, which is the only truth that matters. A small
+  `reminder_log` table keeps what was applied, for the debug screen's "last
+  fired" (pruned after 2 days).
 
 ## 1. Behaviour in one paragraph
 
@@ -110,12 +195,13 @@ Goals: তিলাওয়াত 15 min, Gentle, 07:00 · বই পড়া 
 | 17:00 | হাঁটা (friendly) | বই পড়া, তিলাওয়াত | Crazy outranks → 10 min |
 | 17:10 … 17:50 (5) | হাঁটা (friendly) | both | |
 | 18:00 … 19:50 (12) | হাঁটা (impatient) | both | |
-| 20:00 … 21:20 (9) | হাঁটা (dramatic) | both | |
-| 21:20, 21:40, 22:00 | হাঁটা (dramatic) | both | **Budget thinning:** spacing doubles at the end to stay within today's 42 |
+| 20:00 … 22:10 (14) | হাঁটা (dramatic) | both | |
 | 22:15 | final | all three | 15 min before quiet hours |
 
-That's 42 reminders, the most today can hold (§5). In practice the user acts
-during the day, and every action and every app open re-plans from *now*
+That's 51 regular reminders plus the final one. Android holds them all
+(§0b). On iOS (41 + final) the planner would thin them evenly across the
+day. In practice the user acts during the day, and every action and every
+app open re-plans from *now*
 with a fresh budget:
 
 - তিলাওয়াত done at 08:10 → from 09:00 on it's no longer mentioned.
@@ -125,25 +211,10 @@ with a fresh budget:
 
 ## 5. Notification budget
 
-| | Slots |
-|---|---|
-| iOS hard limit on pending notifications | 64 |
-| Reserved: focus timer (`id 1`) | 1 |
-| **Reminders, total** | **63** |
-| — today, including the final | ≤ 42 |
-| — the next 6 days (fade, §6) | ≤ 21 (8 + 5 + 3 + 2 + 2 + 1) |
-
-- **Android:** AlarmManager caps an app at ~500 registered alarms (Samsung
-  has historically enforced a similar 500); we use ≤ 64, so far below either.
-  Every scheduled notification is one alarm. Alarms are inexact unless the
-  user allowed precise alerts. We never use `USE_EXACT_ALARM`.
-- The same 63 cap applies on Android, so behaviour matches if iOS is added
-  later. iOS itself is out of scope: the app is Android-only for now.
-- Reminder ids are slots 2000–2062 (2999 is the test notification). The
-  applier cancels any pending id in 2000–2999 that isn't in the plan, so a
-  crash mid-apply heals on the next run.
-- Today's unused budget doesn't move to future days, so the fade stays
-  predictable.
+Superseded by §0b.1 (per-platform budgets). Ids: timer `1`, test `2`,
+reminders `10000–30159` (from the minute, §0b). The applier cancels any
+pending id in the reminder range that isn't in the plan, so a crash
+mid-apply heals on the next run.
 
 ## 6. If the app isn't opened: days 1, 3, 7
 
@@ -441,13 +512,6 @@ Then I stop.
 8. **Large icon only,** no BigPicture: it's smaller, calmer, and more
    reliable across vendors.
 
-## 19. Decisions I need from you
+## 19. Decisions
 
-1. Approve the plan, or change it.
-2. Existing goals: reminders on by default, plus a one-time notice (my
-   proposal), or off until the user turns them on?
-3. Paused sessions: resume after 15 minutes (proposal), or stay silent until
-   it ends?
-4. OK to add the small Kotlin `MethodChannel` for battery and vendor
-   settings pages?
-5. Bangla label for Crazy: "নাছোড়বান্দা" (proposal)?
+All decided; see §0b.
