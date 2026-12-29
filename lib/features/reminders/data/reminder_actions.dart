@@ -28,6 +28,12 @@ final class ReminderActions {
 
   /// Handles a no-UI action. Returns whether it was one of ours.
   Future<bool> handle(NotificationTap tap) async {
+    // The test reminder from Settings names no goal and must not snooze the
+    // real stream.
+    if (!ReminderPayload.isReminder(tap.payload) ||
+        tap.payload == ReminderPayload.test) {
+      return false;
+    }
     final store = _engine.store;
     final now = _clock.now();
     switch (tap.actionId) {

@@ -78,6 +78,9 @@ void main() {
   test('unknown actions and payloads are ignored', () async {
     expect(await actions.handle((payload: 'focus:1', actionId: null)), isFalse);
     expect(await actions.handle((payload: 'x', actionId: 'mute')), isFalse);
+    final test = ReminderPayload.test;
+    expect(await actions.handle((payload: test, actionId: 'snooze')), isFalse);
+    expect((await engine.store.state()).snoozedUntil, isNull);
     expect((await engine.store.state()).lastAction, isNull);
   });
 
