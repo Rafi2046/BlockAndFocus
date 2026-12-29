@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../features/focus/widgets/focus_open_listener.dart';
 import '../../features/focus/widgets/mini_session_bar.dart';
+import '../../features/reminders/widgets/reminder_start_listener.dart';
 import '../l10n/l10n.dart';
 import '../theme/theme_context.dart';
 
@@ -17,7 +18,9 @@ class AppShell extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     return Scaffold(
-      body: FocusOpenListener(child: navigationShell),
+      body: FocusOpenListener(
+        child: ReminderStartListener(child: navigationShell),
+      ),
       bottomNavigationBar: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
