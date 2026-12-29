@@ -195,10 +195,10 @@ Goals: তিলাওয়াত 15 min, Gentle, 07:00 · বই পড়া 
 | 17:00 | হাঁটা (friendly) | বই পড়া, তিলাওয়াত | Crazy outranks → 10 min |
 | 17:10 … 17:50 (5) | হাঁটা (friendly) | both | |
 | 18:00 … 19:50 (12) | হাঁটা (impatient) | both | |
-| 20:00 … 22:10 (14) | হাঁটা (dramatic) | both | |
+| 20:00 … 22:00 (13) | হাঁটা (dramatic) | both | |
 | 22:15 | final | all three | 15 min before quiet hours |
 
-That's 51 regular reminders plus the final one. Android holds them all
+That's 43 regular reminders plus the final one. Android holds them all
 (§0b). On iOS (41 + final) the planner would thin them evenly across the
 day. In practice the user acts during the day, and every action and every
 app open re-plans from *now*
