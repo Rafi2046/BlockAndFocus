@@ -12,6 +12,10 @@ abstract final class Routes {
   /// Full-screen focus view for one session.
   static String focus(int sessionId) => '/focus/$sessionId';
 
+  /// Steps for phones whose battery managers delay reminders.
+  static const String batteryHelp = '/settings/battery';
+
   /// Debug builds only; not registered in release.
   static const String gallery = '/debug/gallery';
+  static const String debugReminders = '/debug/reminders';
 }

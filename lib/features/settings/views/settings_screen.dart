@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../../core/router/routes.dart';
 import '../../../core/theme/theme_context.dart';
+import '../../reminders/widgets/reminder_settings_section.dart';
 import '../widgets/language_selector.dart';
 import '../widgets/precise_alerts_tile.dart';
 import '../widgets/settings_section.dart';
@@ -28,6 +29,10 @@ class SettingsScreen extends StatelessWidget {
           SettingsSection(
             title: l10n.settingsLanguage,
             child: const LanguageSelector(),
+          ),
+          SettingsSection(
+            title: l10n.settingsReminders,
+            child: const ReminderSettingsSection(),
           ),
           const PreciseAlertsTile(),
           if (kDebugMode)

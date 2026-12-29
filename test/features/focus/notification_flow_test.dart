@@ -144,6 +144,12 @@ void main() {
     final container = await launch(tester);
     await tester.tap(find.text('Settings'));
     await settle(tester);
+    await tester.scrollUntilVisible(
+      find.text('Precise end alerts'),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await settle(tester);
     expect(find.text('Precise end alerts'), findsOneWidget);
     await tester.tap(find.text('Precise end alerts'));
     expect(notifications.exactSettingsOpened, 1);

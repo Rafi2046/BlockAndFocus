@@ -8,6 +8,7 @@ import '../../features/gallery/views/gallery_screen.dart';
 import '../../features/goals/views/archived_goals_screen.dart';
 import '../../features/goals/views/goal_details_screen.dart';
 import '../../features/goals/views/goal_editor_screen.dart';
+import '../../features/reminders/views/battery_help_screen.dart';
 import '../../features/settings/views/settings_screen.dart';
 import '../../features/streak/views/streak_screen.dart';
 import '../../features/today/views/today_screen.dart';
@@ -44,6 +45,10 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         path: '/focus/:id',
         builder: (context, state) =>
             FocusScreen(sessionId: int.parse(state.pathParameters['id']!)),
+      ),
+      GoRoute(
+        path: Routes.batteryHelp,
+        builder: (context, state) => const BatteryHelpScreen(),
       ),
       if (kDebugMode)
         GoRoute(
