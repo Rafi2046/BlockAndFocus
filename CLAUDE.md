@@ -132,23 +132,33 @@ Use original branding: no Duolingo names, characters or artwork.
 
 ## Design system
 
-- Palette A "Terracotta & Honey" in `core/theme/app_colors.dart`. `danger` is
-  a crimson distinct from `primary`; destructive actions also need an icon or
-  explicit label, never color alone. `streak` is a fill only; use `streakInk`
-  for streak text and icons on surfaces.
+- Identity "Kaku" (কাকু), a nagging rooftop crow. The rules, voice and
+  per-screen checklist live in `.claude/skills/lege-thako-design/SKILL.md`:
+  load it for any UI, copy or notification work.
+- Palette in `core/theme/app_colors.dart`: concrete and soot with one
+  signal yellow (`signal`, a fill only, once per screen). `danger` is a
+  crimson; destructive actions also need an icon or explicit label, never
+  color alone. `streak` is an amber fill only; use `streakInk` for streak
+  text and icons on surfaces.
 - Tokens are ThemeExtensions, read via `context.colors`, `.spacing`, `.radii`,
   `.elevation`, `.motion`, `.textStyles` (`core/theme/theme_context.dart`).
 - Goal colors come from `AccentPalette` (`context.accents.of(key)`): a fill
-  for backgrounds and an ink for icons and text, both AA in each theme.
+  for backgrounds and an ink for icons and text, both AA in each theme. The
+  keys are stored in the database; never rename them.
+- No card around everything: group with space and `HairlineRow`; cards only
+  for things that float. Corners 2-4dp, no pills; `*_sharp` icons.
 - Dark mode separates surfaces by tone and `borderSubtle`, not shadow alone.
+  The focus screen and mini session bar always use the dark theme.
 - Touch targets at least 48dp. Pass durations through
-  `context.motion.resolve(...)` so reduce-motion is respected.
-- Fonts: Baloo Da 2 (headings) and Hind Siliguri (body), OFL, bundled with
-  licenses registered; see `assets/fonts/README.md`. Line heights stay at or
-  above the fonts' natural metrics so Bangla never clips, in every locale.
-- Numbers: Latin digits have tabular figures in Baloo Da 2; Bangla digits
-  don't in either font. For changing numbers (the timer), lay out each digit
-  in a fixed-width cell sized to the widest digit.
+  `context.motion.resolve(...)` so reduce-motion is respected. Kaku's
+  animations are finite (screens must settle in tests).
+- Fonts: Anek Bangla SemiCondensed (headings, numerals) and Hind Siliguri
+  (body), OFL, bundled with licenses registered; see `assets/fonts/README.md`.
+  Line heights stay at or above the fonts' natural metrics (Anek Bangla 1.87)
+  so Bangla never clips, in every locale.
+- Numbers: digits are proportional in both fonts, Latin and Bangla. For
+  changing numbers (the timer), lay out each digit in a fixed-width cell
+  sized to the widest digit.
 - `/debug/gallery` (debug builds only) shows every shared widget. Add new
   shared widgets and their states to it.
 
@@ -158,7 +168,8 @@ Use original branding: no Duolingo names, characters or artwork.
   `*.g.dart` are exempt).
 - Extract reusable UI into widget classes, not `_buildX()` methods.
 - No hardcoded colors, spacing or user-facing strings: use theme tokens and
-  l10n (English and Bangla).
+  l10n (English and Bangla). Bangla copy is spoken তুমি-register, written
+  first; see the design skill.
 - Handle loading, empty and error states on every screen.
 - Check pub.dev for current stable versions before adding a package.
 

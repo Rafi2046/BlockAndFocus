@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>লেগে থাকো: identity directions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wdth,wght@75..125,400..800&family=Hind+Siliguri:wght@400;500;600&family=Tiro+Bangla&display=swap" rel="stylesheet">
+<style>
+  :root { --page:#f4f4f2; --ink:#16171a; --mut:#5b5f66; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:'Hind Siliguri',sans-serif; background:var(--page); color:var(--ink); padding:40px 32px 80px; line-height:1.6; }
+  h1 { font-family:'Anek Bangla'; font-weight:800; font-size:40px; line-height:1.3; }
+  h2 { font-family:'Anek Bangla'; font-weight:700; font-size:28px; line-height:1.4; margin:56px 0 4px; }
+  .lede { color:var(--mut); max-width:820px; }
+  .toolbar { position:sticky; top:0; z-index:9; background:var(--page); padding:12px 0; display:flex; gap:8px; }
+  .toolbar button { font:600 14px 'Hind Siliguri'; padding:10px 16px; min-height:44px; border:1.5px solid var(--ink); background:transparent; cursor:pointer; }
+  .toolbar button[aria-pressed=true] { background:var(--ink); color:var(--page); }
+  .audit { display:grid; grid-template-columns:repeat(4, 200px); gap:16px; margin-top:16px; }
+  .audit img { width:200px; border:1px solid #ccc; }
+  .notes { columns:2; column-gap:40px; max-width:1100px; margin-top:20px; font-size:15px; }
+  .notes li { margin:0 0 8px 18px; break-inside:avoid; }
+  .meta { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px 24px; max-width:1180px; font-size:14px; margin:12px 0 20px; }
+  .meta b { display:block; font-size:12px; letter-spacing:.06em; text-transform:uppercase; color:var(--mut); }
+  .sw { display:inline-block; width:14px; height:14px; vertical-align:-2px; border:1px solid #0002; margin-right:4px; }
+  .row { display:flex; gap:28px; flex-wrap:wrap; }
+  .cap { font-size:13px; color:var(--mut); margin-top:8px; text-align:center; }
+  .phone { width:360px; height:760px; border-radius:36px; overflow:hidden; position:relative; box-shadow:0 0 0 10px #1d1e22, 0 20px 50px #0003; display:flex; flex-direction:column; }
+  .status { height:32px; display:flex; justify-content:space-between; padding:8px 22px 0; font-size:12px; font-weight:600; opacity:.8; }
+  .rec { display:inline-block; background:var(--ink); color:var(--page); font-size:12px; font-weight:600; padding:2px 10px; margin-left:8px; vertical-align:middle; }
+
+  /* ---------- A: Kaku ---------- */
+  .A { --bg:#ECEDE8; --tx:#17181C; --mu:#4F6274; --sig:#F4D21F; --onsig:#17181C; --ok:#1B6E45; --rule:#C9CBC3; --crow:#17181C; --crow2:#3A3D46; --edge:transparent; --eye:#fff; --leg:#5A5D66;
+       background:var(--bg); color:var(--tx); font-family:'Hind Siliguri'; }
+  [data-theme=dark] .A { --bg:#101114; --tx:#F1F0EC; --mu:#8FA3B5; --ok:#5FC48F; --rule:#2A2D33; --crow:#1E2026; --crow2:#3A3D46; --edge:#6B7380; --leg:#8A8F99; }
+  .A .head { font-family:'Anek Bangla'; font-stretch:85%; }
+  .A .date { padding:4px 22px 0; font-size:14px; color:var(--mu); font-weight:500; }
+  .A .count { padding:0 22px; font-family:'Anek Bangla'; font-stretch:80%; font-weight:700; font-size:22px; line-height:1.5; }
+  .A .count em { font-style:normal; background:var(--sig); color:var(--onsig); padding:0 6px; }
+  .A .perch { position:relative; margin:92px 16px 0; }
+  .A .perch .crow { position:absolute; right:18px; top:-74px; width:92px; }
+  .A .bubble { position:absolute; left:6px; top:-58px; max-width:210px; background:var(--tx); color:var(--bg); font-size:14px; font-weight:600; line-height:1.5; padding:8px 12px; clip-path:polygon(0 0,100% 0,100% 78%,88% 78%,82% 100%,78% 78%,0 78%); padding-bottom:18px; }
+  .A .focal { background:var(--sig); color:var(--onsig); padding:18px 18px 16px; clip-path:polygon(0 0,100% 0,100% calc(100% - 22px),calc(100% - 22px) 100%,0 100%); }
+  .A .focal .t { font-family:'Anek Bangla'; font-stretch:80%; font-weight:800; font-size:44px; line-height:1.25; }
+  .A .focal .m { font-weight:600; font-size:15px; }
+  .A .btn { display:inline-flex; align-items:center; gap:8px; min-height:48px; padding:0 20px; font:600 16px 'Hind Siliguri'; border:0; border-radius:4px; }
+  .A .focal .btn { background:var(--onsig); color:var(--sig); margin-top:14px; }
+  .A .focal .side { margin-left:14px; font-weight:600; font-size:15px; text-decoration:underline; text-underline-offset:4px; }
+  .A .list { margin:26px 22px 0; }
+  .A .li { display:flex; align-items:center; gap:12px; min-height:56px; border-top:1px solid var(--rule); }
+  .A .li .n { flex:1; font-weight:600; font-size:16px; line-height:1.4; }
+  .A .li .n small { display:block; font-weight:400; font-size:13px; color:var(--mu); }
+  .A .li .go { font-weight:600; font-size:14px; border:1.5px solid var(--tx); padding:0 14px; min-height:44px; display:flex; align-items:center; border-radius:4px; }
+  .A .li.done .n { color:var(--mu); }
+  .A .li.done .ok { color:var(--ok); font-weight:600; font-size:14px; }
+  .A .nav { margin-top:auto; display:flex; justify-content:space-around; border-top:1px solid var(--rule); padding:10px 0 14px; font-size:12px; font-weight:600; }
+  .A .nav span { display:flex; flex-direction:column; align-items:center; gap:2px; color:var(--mu); }
+  .A .nav span.on { color:var(--tx); }
+  .A .nav span.on::before { content:''; width:28px; height:3px; background:var(--tx); margin-bottom:6px; }
+  .A .nav span:not(.on)::before { content:''; height:3px; margin-bottom:6px; }
+  .A .fab { position:absolute; right:18px; bottom:76px; width:56px; height:56px; background:var(--tx); color:var(--bg); display:grid; place-items:center; font-size:30px; border-radius:4px; }
+  .A.focus { --bg:#17181C; --tx:#F1F0EC; --mu:#A6B4C2; --rule:#33363E; --crow:#0B0C0E; --edge:#6B7380; }
+  .A .ftop { padding:10px 22px; display:flex; justify-content:space-between; align-items:center; font-size:14px; color:var(--mu); }
+  .A .ftitle { padding:8px 22px 0; font-family:'Anek Bangla'; font-stretch:85%; font-weight:700; font-size:26px; }
+  .A .timer { padding:40px 18px 0; font-family:'Anek Bangla'; font-stretch:75%; font-weight:800; font-size:128px; line-height:1.1; letter-spacing:-1px; display:flex; }
+  .A .timer i { font-style:normal; width:.56em; text-align:center; }
+  .A .timer i.c { width:.28em; }
+  .A .left { padding:0 22px; color:var(--mu); font-size:15px; }
+  .A .wire { position:relative; margin:110px 0 0; height:2px; background:var(--mu); }
+  .A .wire .done { position:absolute; left:0; top:-1px; height:4px; background:var(--sig); }
+  .A .wire .crow { position:absolute; bottom:-6px; width:64px; transform:translateX(-50%); }
+  .A .wire .pole { position:absolute; top:-30px; width:6px; height:120px; background:var(--rule); }
+  .A .say { margin:26px 22px 0; font-size:15px; color:var(--mu); }
+  .A .ctrl { margin-top:auto; padding:0 18px 26px; display:flex; gap:12px; }
+  .A .ctrl .btn { flex:1; justify-content:center; }
+  .A .ctrl .p { background:var(--sig); color:var(--onsig); }
+  .A .ctrl .e { background:transparent; color:var(--tx); border:1.5px solid var(--mu); flex:0 0 auto; }
+  .A .empty { padding:0 22px; margin-top:40px; }
+  .A .empty .t { font-family:'Anek Bangla'; font-stretch:80%; font-weight:800; font-size:40px; line-height:1.25; margin-top:18px; }
+  .A .empty p { margin-top:10px; font-size:16px; color:var(--mu); max-width:280px; }
+  .A .empty .btn { background:var(--sig); color:var(--onsig); margin-top:22px; }
+  .A .emptywire { position:relative; height:200px; margin-top:20px; }
+  .A .emptywire .w { position:absolute; left:-10px; right:-10px; top:150px; height:2px; background:var(--mu); transform:rotate(-4deg); }
+  .A .emptywire .crow { position:absolute; left:150px; top:50px; width:120px; transform:rotate(-4deg); }
+  .A .emptywire .caw { position:absolute; left:40px; top:24px; font-family:'Anek Bangla'; font-weight:800; font-size:44px; transform:rotate(-12deg); }
+  .A .notif { margin:14px 12px 0; background:var(--bg); border:1px solid var(--rule); padding:10px 12px; border-radius:12px; display:flex; gap:10px; font-size:13px; }
+
+  /* ---------- B: Khata ---------- */
+  .B { --bg:#F6F7F3; --tx:#26262B; --mu:#55575F; --ink:#1F3A8A; --oninkk:#fff; --red:#C62828; --rule:#C9D3EA; --margin:#E2A0A0;
+       background:var(--bg) repeating-linear-gradient(transparent 0 35px, var(--rule) 35px 36px); background-position:0 6px; color:var(--tx); }
+  [data-theme=dark] .B { --bg:#1B2421; --tx:#E9EEE9; --mu:#B3C0BA; --ink:#9DB6FF; --oninkk:#0E1A3A; --red:#FF8A80; --rule:#2B3833; --margin:#5A3B3B; }
+  .B .pg { position:relative; flex:1; display:flex; flex-direction:column; padding-left:58px; padding-right:20px; }
+  .B .pg::before { content:''; position:absolute; left:46px; top:0; bottom:0; width:2px; background:var(--margin); }
+  .B .serif { font-family:'Tiro Bangla',serif; }
+  .B .tdate { font-size:14px; color:var(--mu); margin-top:8px; }
+  .B .h { font-family:'Tiro Bangla'; font-size:34px; line-height:1.5; margin-top:2px; }
+  .B .tally { position:absolute; left:8px; bottom:80px; width:30px; }
+  .B .line { position:relative; min-height:72px; padding-top:6px; }
+  .B .line .num { position:absolute; left:-44px; width:30px; text-align:right; font-family:'Tiro Bangla'; color:var(--mu); font-size:18px; }
+  .B .line .t { font-family:'Tiro Bangla'; font-size:21px; line-height:1.7; }
+  .B .line .m { font-size:14px; color:var(--mu); }
+  .B .line.focal .t { font-size:30px; line-height:1.5; }
+  .B .line.focal { padding-bottom:10px; }
+  .B .btn { display:inline-flex; align-items:center; gap:8px; min-height:48px; padding:0 20px; font:600 16px 'Hind Siliguri'; border:0; border-radius:2px; background:var(--ink); color:var(--oninkk); margin-top:8px; }
+  .B .link { color:var(--ink); font-weight:600; font-size:15px; margin-left:12px; text-decoration:underline; }
+  .B .tick { position:absolute; right:8px; top:14px; width:52px; height:40px; }
+  .B .line.done .t { color:var(--mu); }
+  .B .nav { margin-top:auto; display:flex; justify-content:space-around; padding:10px 0 14px; font-size:12px; font-weight:600; background:var(--bg); border-top:2px solid var(--margin); margin-left:-58px; margin-right:-20px; }
+  .B .nav span.on { color:var(--ink); text-decoration:underline; text-underline-offset:5px; }
+  .B .clock { font-family:'Tiro Bangla'; font-size:104px; line-height:1.3; margin-top:60px; display:flex; }
+  .B .clock i { font-style:normal; width:.56em; text-align:center; }
+  .B .clock i.c { width:.3em; }
+  .B .under { height:4px; background:var(--rule); margin-top:4px; position:relative; }
+  .B .under b { position:absolute; inset:0 auto 0 0; background:var(--red); }
+  .B .ctrlrow { margin-top:auto; padding-bottom:26px; display:flex; gap:12px; align-items:center; }
+
+  /* ---------- C: Aaji ---------- */
+  .C { --tx:#1A0B05; --mu:#4A2412; --bg:#FF6B3D; --band:#FF8A60; --acc:#1A0B05; --onacc:#FF6B3D; background:var(--bg); color:var(--tx); font-family:'Hind Siliguri'; }
+  [data-theme=dark] .C, .C.night { --bg:#0D1230; --band:#161C45; --tx:#EEF0FF; --mu:#AEB4E0; --acc:#9B9BFF; --onacc:#0D1230; }
+  .C.morning { --bg:#E9F0F4; --band:#D8E3EA; --tx:#0D1230; --mu:#3E4A66; --acc:#3D3DF5; --onacc:#fff; }
+  [data-theme=dark] .C.morning { --bg:#0D1230; --band:#161C45; --tx:#EEF0FF; --mu:#AEB4E0; --acc:#9B9BFF; --onacc:#0D1230; }
+  .C .wide { font-family:'Anek Bangla'; font-stretch:125%; font-weight:800; }
+  .C .left { padding:6px 22px 0; }
+  .C .left .big { font-size:52px; line-height:1.3; }
+  .C .left .sub { font-weight:600; font-size:15px; color:var(--mu); }
+  .C .hero { padding:30px 22px 24px; }
+  .C .hero .lab { font-size:13px; font-weight:600; letter-spacing:.04em; color:var(--mu); }
+  .C .hero .t { font-family:'Anek Bangla'; font-stretch:110%; font-weight:800; font-size:50px; line-height:1.2; }
+  .C .hero .m { font-size:18px; font-weight:600; }
+  .C .btn { display:inline-flex; align-items:center; gap:8px; min-height:52px; padding:0 24px; font:700 17px 'Hind Siliguri'; border:0; background:var(--acc); color:var(--onacc); margin-top:16px; }
+  .C .band { background:var(--band); padding:0 22px; }
+  .C .band .r { display:flex; align-items:center; min-height:58px; gap:12px; font-weight:600; }
+  .C .band .r + .r { border-top:1px solid color-mix(in srgb, var(--tx) 18%, transparent); }
+  .C .band .r span { flex:1; }
+  .C .band .r small { font-weight:500; color:var(--mu); font-size:14px; }
+  .C .nav { margin-top:auto; display:flex; justify-content:space-around; padding:12px 0 16px; font-size:12px; font-weight:700; }
+  .C .nav span.on { text-decoration:underline; text-decoration-thickness:3px; text-underline-offset:6px; }
+  .C .fill { position:absolute; left:0; right:0; bottom:0; background:var(--band); }
+  .C .ftime { position:relative; padding:0 14px; font-family:'Anek Bangla'; font-stretch:115%; font-weight:800; font-size:88px; line-height:1.2; margin-top:120px; display:flex; }
+  .C .ftime i { font-style:normal; width:.72em; text-align:center; } .C .ftime i.c { width:.3em; }
+  .C .ctrlrow { position:relative; margin-top:auto; padding:0 22px 28px; display:flex; gap:12px; }
+  .C .ghost { background:transparent; color:var(--tx); border:2px solid var(--tx); }
+</style>
+</head>
+<body data-theme="light">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- Kaku: original geometric crow. Parts take colors from CSS custom properties. -->
+    <symbol id="crow" viewBox="0 0 120 112">
+      <polygon points="86,66 118,86 112,96 80,80" fill="var(--crow2)" stroke="var(--edge)" stroke-width="2"/>
+      <path d="M40 56 C40 38 60 32 76 40 C94 48 96 72 86 84 C76 96 52 96 44 84 C40 76 40 66 40 56Z" fill="var(--crow)" stroke="var(--edge)" stroke-width="2"/>
+      <path d="M56 58 Q74 60 86 78" stroke="var(--crow2)" stroke-width="4" fill="none" stroke-linecap="square"/>
+      <line x1="58" y1="92" x2="56" y2="106" stroke="var(--leg)" stroke-width="3"/>
+      <line x1="68" y1="92" x2="70" y2="106" stroke="var(--leg)" stroke-width="3"/>
+      <circle cx="44" cy="42" r="18" fill="var(--crow)" stroke="var(--edge)" stroke-width="2"/>
+      <polygon points="28,38 4,46 28,51" fill="var(--sig)"/>
+      <circle cx="40" cy="38" r="5.5" fill="var(--eye)"/>
+      <circle cx="38.5" cy="38.5" r="2.6" fill="#17181C"/>
+      <path d="M33 30 L47 33" stroke="var(--sig)" stroke-width="2.5" stroke-linecap="square"/>
+    </symbol>
+    <symbol id="crow-shout" viewBox="0 0 120 112">
+      <polygon points="86,62 118,78 114,90 80,78" fill="var(--crow2)" stroke="var(--edge)" stroke-width="2"/>
+      <path d="M42 54 C42 36 62 30 78 38 C96 46 96 70 86 82 C76 94 54 94 46 82 C42 74 42 64 42 54Z" fill="var(--crow)" stroke="var(--edge)" stroke-width="2"/>
+      <path d="M58 56 Q76 58 88 76" stroke="var(--crow2)" stroke-width="4" fill="none"/>
+      <line x1="60" y1="90" x2="58" y2="106" stroke="var(--leg)" stroke-width="3"/>
+      <line x1="70" y1="90" x2="72" y2="106" stroke="var(--leg)" stroke-width="3"/>
+      <circle cx="44" cy="36" r="18" fill="var(--crow)" stroke="var(--edge)" stroke-width="2"/>
+      <polygon points="28,30 2,26 28,38" fill="var(--sig)"/>
+      <polygon points="28,42 6,52 28,46" fill="var(--sig)"/>
+      <circle cx="41" cy="31" r="5.5" fill="var(--eye)"/>
+      <circle cx="39.5" cy="31" r="2.6" fill="#17181C"/>
+      <path d="M32 22 L48 27" stroke="var(--sig)" stroke-width="2.5"/>
+    </symbol>
+    <symbol id="crow-sleep" viewBox="0 0 120 112">
+      <polygon points="86,70 118,90 112,98 80,84" fill="var(--crow2)" stroke="var(--edge)" stroke-width="2"/>
+      <path d="M38 64 C38 44 60 38 76 46 C94 54 96 76 86 88 C76 98 52 98 44 88 C38 80 38 72 38 64Z" fill="var(--crow)" stroke="var(--edge)" stroke-width="2"/>
+      <line x1="58" y1="96" x2="56" y2="106" stroke="var(--leg)" stroke-width="3"/>
+      <line x1="68" y1="96" x2="70" y2="106" stroke="var(--leg)" stroke-width="3"/>
+      <circle cx="48" cy="56" r="17" fill="var(--crow)" stroke="var(--edge)" stroke-width="2"/>
+      <polygon points="34,58 16,68 36,66" fill="var(--sig)"/>
+      <path d="M38 52 Q43 56 48 52" stroke="var(--eye)" stroke-width="2.5" fill="none"/>
+      <text x="58" y="30" font-family="Anek Bangla" font-weight="800" font-size="16" fill="var(--mu)">z</text>
+      <text x="70" y="18" font-family="Anek Bangla" font-weight="800" font-size="12" fill="var(--mu)">z</text>
+    </symbol>
+    <!-- Khata tally: one bundle of five -->
+    <symbol id="tally5" viewBox="0 0 30 40">
+      <g stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round"><line x1="5" y1="5" x2="5" y2="35"/><line x1="11" y1="4" x2="11" y2="35"/><line x1="17" y1="5" x2="17" y2="36"/><line x1="23" y1="4" x2="23" y2="35"/></g>
+      <line x1="1" y1="30" x2="28" y2="10" stroke="var(--red)" stroke-width="2.4" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="redtick" viewBox="0 0 52 40"><path d="M4 22 C10 26 14 31 18 36 C26 20 36 10 49 3" stroke="var(--red)" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<h1>লেগে থাকো: তিনটা চেহারা</h1>
+<p class="lede">Today, focus and an empty state for each direction. All content is real Bangla at 6 PM: ৩টা কাজের ১টা হয়েছে. Light and dark switch at the top. These are static mockups, not code.</p>
+
+<div class="toolbar">
+  <button aria-pressed="true" data-t="light">Light</button>
+  <button aria-pressed="false" data-t="dark">Dark</button>
+</div>
+
+<h2>Audit: what we have now</h2>
+<div class="audit">
+  <figure><img src="audit/today_goals_bn_light.png" alt="Current Today"><figcaption class="cap">Today</figcaption></figure>
+  <figure><img src="audit/focus_bn_light.png" alt="Current focus"><figcaption class="cap">Focus</figcaption></figure>
+  <figure><img src="audit/today_empty_bn_dark.png" alt="Current empty"><figcaption class="cap">Empty (dark)</figcaption></figure>
+  <figure><img src="audit/today_alldone_bn_light.png" alt="Current all done"><figcaption class="cap">All done</figcaption></figure>
+</div>
+<ul class="notes">
+  <li><b>No focal point.</b> Three identical cards, each with a full-strength “শুরু করুন”. The eye has nowhere to land, so nothing says “this one, now”.</li>
+  <li><b>The date is the loudest text on Today.</b> “সোমবার ২৮ ডিসেম্বর” is bigger than every goal, and the score (“৩টির মধ্যে ১টি সম্পন্ন”) is small and grey.</li>
+  <li><b>Done says it three times:</b> a green ring, a green tick and the word “সম্পন্ন”, plus an empty band under it. A finished goal still takes as much space as an open one.</li>
+  <li><b>Palette:</b> cream #FBF6EF, terracotta #B4472A, honey streak. It's the default “warm wellness app” palette, and it says nothing about nagging or crows or Bangladesh.</li>
+  <li><b>Pills everywhere:</b> buttons, the FAB and the nav indicator are all stock Material 3.</li>
+  <li><b>Focus is 70% empty ring.</b> A small icon tile, a centered title and an empty grey ring at 20:00 make up the whole idea of the screen.</li>
+  <li><b>Empty state is the template:</b> a centered sun icon, a title, grey text and a pill. The best moment for personality is spent on clip art.</li>
+  <li><b>Copy is translated English:</b> “একটি দৈনিক লক্ষ্য ঠিক করুন, আমরা আপনাকে লেগে থাকতে সাহায্য করব।” “সেশনটি শেষ করবেন?” “সম্পন্ন করুন”. Formal, noun-heavy, and nobody talks like that. “স্ট্রিক” is a loanword where Bangla has its own words.</li>
+</ul>
+
+<!-- ======================= A ======================= -->
+<h2>A · কাকু: the crow who won't leave you alone <span class="rec">Recommended</span></h2>
+<div class="meta">
+  <div><b>Idea</b>A rooftop crow perches on your unfinished goal and gets louder as the day goes on. Once the goal is done it falls asleep. Focus is a wire, and Kaku hops along it as time passes.</div>
+  <div><b>Palette</b><span class="sw" style="background:#ECEDE8"></span>Concrete #ECEDE8 <span class="sw" style="background:#17181C"></span>Soot #17181C<br><span class="sw" style="background:#F4D21F"></span>Signal #F4D21F (fill, 11.9 with soot) <span class="sw" style="background:#4F6274"></span>Muted #4F6274 (5.4) <span class="sw" style="background:#1B6E45"></span>Done #1B6E45 (5.3)</div>
+  <div><b>Type, shape, icons</b>Anek Bangla, condensed and heavy, for headings and numbers; Hind Siliguri for body. 4dp corners, a beak-cut corner on the focal block, hairline rules instead of cards, 2px square-cap icons.</div>
+  <div><b>Motion, voice</b>The head bobs while a goal is pending, a hop on done, a peck on tap. With reduce motion it shows static poses. The voice is a cheeky neighbour who uses তুমি. <br><b>Remember</b>The crow sitting on your unfinished goal.</div>
+</div>
+<div class="row">
+  <div><div class="phone A">
+    <div class="status"><span>৬:০৫</span><span>▮▮▮ ৮২%</span></div>
+    <div class="date">সোমবার, ২৮ ডিসেম্বর</div>
+    <div class="count">৩টার মধ্যে <em>১টা</em> হলো</div>
+    <div class="perch">
+      <div class="bubble">সন্ধ্যা হয়ে গেল। বইটা কি আজ খোলা হবে?</div>
+      <svg class="crow" viewBox="0 0 120 112"><use href="#crow-shout"/></svg>
+      <div class="focal">
+        <div class="t">বই পড়া</div>
+        <div class="m">২০ মিনিট · এখনও শুরুই হয়নি</div>
+        <span class="btn">▶ শুরু করি</span><span class="side">হয়ে গেছে</span>
+      </div>
+    </div>
+    <div class="list">
+      <div class="li"><div class="n">বিকেলে হাঁটা<small>৩০ মিনিট</small></div><span class="go">শুরু</span></div>
+      <div class="li done"><div class="n">কোরআন তিলাওয়াত<small>১৫ মিনিট</small></div><span class="ok">✓ হয়ে গেছে</span></div>
+    </div>
+    <div class="fab">+</div>
+    <div class="nav"><span class="on">আজ</span><span>টানা দিন</span><span>সেটিংস</span></div>
+  </div><p class="cap">Today: the crow and the yellow block are the only focal point</p></div>
+
+  <div><div class="phone A focus">
+    <div class="status"><span>৬:১২</span><span>▮▮▮ ৮১%</span></div>
+    <div class="ftop"><span>⌄ ছোট করো</span><span>আজকের হিসাবে</span></div>
+    <div class="ftitle">বই পড়া</div>
+    <div class="timer"><i>১</i><i>২</i><i class="c">:</i><i>৪</i><i>০</i></div>
+    <div class="left">মিনিট বাকি · ৮ মিনিট হয়ে গেছে</div>
+    <div class="wire">
+      <div class="pole" style="left:16px"></div><div class="pole" style="right:16px"></div>
+      <div class="done" style="width:40%"></div>
+      <svg class="crow" style="left:40%" viewBox="0 0 120 112"><use href="#crow"/></svg>
+    </div>
+    <p class="say">চুপ করে বসে আছি। তুমি পড়ো।</p>
+    <div class="ctrl"><span class="btn p">❚❚ একটু থামি</span><span class="btn e">■ শেষ</span></div>
+  </div><p class="cap">Focus: Kaku walks the wire toward the far pole</p></div>
+
+  <div><div class="phone A">
+    <div class="status"><span>৯:৩০</span><span>▮▮▮ ৯৮%</span></div>
+    <div class="notif"><svg width="28" viewBox="0 0 120 112"><use href="#crow-shout"/></svg><div><b>লেগে থাকো</b><br>কা! বই পড়াটা এখনও বাকি, ২০ মিনিট লাগবে।</div></div>
+    <div class="emptywire">
+      <div class="caw">কা?</div>
+      <div class="w"></div>
+      <svg class="crow" viewBox="0 0 120 112"><use href="#crow"/></svg>
+    </div>
+    <div class="empty">
+      <div class="t">কিছুই নেই?<br>তাহলে কাকে জ্বালাব?</div>
+      <p>রোজ একটা কাজ ঠিক করো: বই, হাঁটা, তিলাওয়াত, যা খুশি। হয়ে না যাওয়া পর্যন্ত আমি মনে করিয়ে দিতে থাকব।</p>
+      <span class="btn">+ প্রথম কাজটা ঠিক করি</span>
+    </div>
+    <div class="nav"><span class="on">আজ</span><span>টানা দিন</span><span>সেটিংস</span></div>
+  </div><p class="cap">Empty, with the Phase 4 notification voice above it</p></div>
+</div>
+
+<!-- ======================= B ======================= -->
+<h2>B · খাতা: the exercise book</h2>
+<div class="meta">
+  <div><b>Idea</b>Today is a page in a school khata: goals are written lines, done is a red-pen tick and the streak is tally marks in the margin.</div>
+  <div><b>Palette</b><span class="sw" style="background:#F6F7F3"></span>Paper #F6F7F3 <span class="sw" style="background:#1F3A8A"></span>Ink #1F3A8A (9.6)<br><span class="sw" style="background:#C62828"></span>Margin red #C62828 (5.2) <span class="sw" style="background:#26262B"></span>Graphite #26262B · dark mode is a blackboard, #1B2421</div>
+  <div><b>Type, shape, icons</b>Tiro Bangla serif for headings and numbers, Hind Siliguri for body. Ruled lines and a red margin, no cards, 2dp corners, pen-stroke icons.</div>
+  <div><b>Motion, voice</b>The tick draws itself and tallies strike through. The voice is a warm older sibling.<br><b>Remember</b>The red tick and the bundles of five.</div>
+</div>
+<div class="row">
+  <div><div class="phone B"><div class="status"><span>৬:০৫</span><span>▮▮▮ ৮২%</span></div><div class="pg">
+    <svg class="tally" viewBox="0 0 30 90"><use href="#tally5" width="30" height="40"/><use href="#tally5" y="46" width="30" height="40"/></svg>
+    <div class="tdate">তারিখ: ২৮/১২/২০২৬ · ১০ দিন টানা</div>
+    <div class="h">আজকের পড়া</div>
+    <div class="line focal"><span class="num">১.</span><div class="t">বই পড়া</div><div class="m">২০ মিনিট · এখনও বাকি</div><span class="btn">✎ শুরু করে ফেলো</span><span class="link">হয়ে গেছে</span></div>
+    <div class="line"><span class="num">২.</span><div class="t">বিকেলে হাঁটা</div><div class="m">৩০ মিনিট</div></div>
+    <div class="line done"><span class="num">৩.</span><div class="t">কোরআন তিলাওয়াত</div><div class="m">১৫ মিনিট</div><svg class="tick"><use href="#redtick"/></svg></div>
+    <div class="nav"><span class="on">আজ</span><span>হিসাব</span><span>সেটিংস</span></div>
+  </div></div><p class="cap">Today</p></div>
+
+  <div><div class="phone B"><div class="status"><span>৬:১২</span><span>▮▮▮ ৮১%</span></div><div class="pg">
+    <div class="tdate">⌄ ছোট করো</div>
+    <div class="h">বই পড়া চলছে</div>
+    <div class="clock"><i>১</i><i>২</i><i class="c">:</i><i>৪</i><i>০</i></div>
+    <div class="under"><b style="width:40%"></b></div>
+    <p class="tdate" style="margin-top:14px">আর ১২ মিনিট। পাতাটা শেষ করো।</p>
+    <div class="ctrlrow"><span class="btn">❚❚ একটু থামি</span><span class="link">■ আজ এখানেই</span></div>
+  </div></div><p class="cap">Focus: the red underline fills in</p></div>
+
+  <div><div class="phone B"><div class="status"><span>৯:৩০</span><span>▮▮▮ ৯৮%</span></div><div class="pg">
+    <div class="tdate">তারিখ: ২৮/১২/২০২৬</div>
+    <div class="h" style="margin-top:120px">খাতা একদম ফাঁকা।</div>
+    <p style="font-size:16px; color:var(--mu)">প্রথম লাইনটা তুমিই লেখো। রোজ কী করতে চাও?</p>
+    <span class="btn" style="align-self:flex-start; margin-top:20px">✎ লিখে ফেলো</span>
+    <div class="nav"><span class="on">আজ</span><span>হিসাব</span><span>সেটিংস</span></div>
+  </div></div><p class="cap">Empty</p></div>
+</div>
+
+<!-- ======================= C ======================= -->
+<h2>C · আজই: the day runs out</h2>
+<div class="meta">
+  <div><b>Idea</b>Pure typography. The background moves through four fixed phases (morning, noon, dusk, night), so the screen literally darkens while a goal waits.</div>
+  <div><b>Palette</b><span class="sw" style="background:#E9F0F4"></span>Morning #E9F0F4 <span class="sw" style="background:#FF6B3D"></span>Dusk #FF6B3D (ink 6.8) <span class="sw" style="background:#0D1230"></span>Night #0D1230 (16.2)<br><span class="sw" style="background:#3D3DF5"></span>Electric #3D3DF5 (6.6 on white)</div>
+  <div><b>Type, shape, icons</b>Anek Bangla, wide and extra-bold, at huge sizes. Full-bleed bands, no corners, no cards, almost no icons.</div>
+  <div><b>Motion, voice</b>Slow fades between phases and rolling numbers. With reduce motion the phases swap instantly. The voice is blunt and short.<br><b>Remember</b>The screen gets darker the longer you wait.</div>
+</div>
+<div class="row">
+  <div><div class="phone C"><div class="status"><span>৬:০৫</span><span>▮▮▮ ৮২%</span></div>
+    <div class="left"><div class="big wide">আর ৬ ঘণ্টা</div><div class="sub">আজকের দিন শেষ হতে · ৩টার ১টা হলো</div></div>
+    <div class="hero"><div class="lab">এখনই</div><div class="t">বই পড়া</div><div class="m">২০ মিনিট</div><span class="btn">▶ শুরু</span></div>
+    <div class="band"><div class="r"><span>বিকেলে হাঁটা</span><small>৩০ মিনিট</small></div><div class="r"><span style="opacity:.75">কোরআন তিলাওয়াত</span><small>✓ হয়েছে</small></div></div>
+    <div class="nav"><span class="on">আজ</span><span>টানা</span><span>সেটিংস</span></div>
+  </div><p class="cap">Today, in the dusk phase</p></div>
+
+  <div><div class="phone C night"><div class="status"><span>৬:১২</span><span>▮▮▮ ৮১%</span></div>
+    <div class="fill" style="height:40%"></div>
+    <div class="left" style="position:relative"><div class="sub">⌄ বই পড়া</div></div>
+    <div class="ftime"><i>১</i><i>২</i><i class="c">:</i><i>৪</i><i>০</i></div>
+    <div class="left" style="position:relative"><div class="sub">মিনিট বাকি। ফোন রাখো।</div></div>
+    <div class="ctrlrow"><span class="btn">❚❚ থামাও</span><span class="btn ghost">■ শেষ</span></div>
+  </div><p class="cap">Focus: the band rises from the bottom</p></div>
+
+  <div><div class="phone C morning"><div class="status"><span>৯:৩০</span><span>▮▮▮ ৯৮%</span></div>
+    <div class="left" style="margin-top:150px"><div class="big wide" style="font-size:92px">ফাঁকা।</div><div class="sub" style="font-size:18px; margin-top:8px">আজকের দিনটা কিসে লাগাবে?</div><span class="btn">+ একটা কাজ বেছে নাও</span></div>
+    <div class="nav"><span class="on">আজ</span><span>টানা</span><span>সেটিংস</span></div>
+  </div><p class="cap">Empty, in the morning phase</p></div>
+</div>
+
+<script>
+  document.querySelectorAll('.toolbar button').forEach(b => b.onclick = () => {
+    document.body.dataset.theme = b.dataset.t;
+    document.querySelectorAll('.toolbar button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  });
+</script>
+</body>
+</html>
