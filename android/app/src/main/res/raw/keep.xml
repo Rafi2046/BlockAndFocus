@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Release builds shrink resources; keep the notification icon, which is
+<!-- Release builds shrink resources; keep the notification icons, which are
      only referenced by name from Dart. -->
 <resources xmlns:tools="http://schemas.android.com/tools"
-    tools:keep="@drawable/ic_stat_focus" />
+    tools:keep="@drawable/ic_stat_focus,@drawable/kaku_watching,@drawable/kaku_shouting,@drawable/kaku_sulking,@drawable/kaku_asleep" />

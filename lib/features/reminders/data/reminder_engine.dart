@@ -19,7 +19,7 @@ import 'snapshot_loader.dart';
 
 /// Whether the `kaku_*` large icons are bundled. The app and the action
 /// isolate must agree, so both read this.
-const bool kakuLargeIcons = false;
+const bool kakuLargeIcons = true;
 
 typedef L10nFor = AppLocalizations Function(String? localeTag);
 

@@ -13,6 +13,9 @@ enum KakuPose {
 
   /// Head tucked, eye shut: all done, or a rest day.
   asleep,
+
+  /// Back turned, eye half shut: late-day reminders, still on your side.
+  sulking,
 }
 
 /// Colors Kaku is drawn with, taken from the theme.

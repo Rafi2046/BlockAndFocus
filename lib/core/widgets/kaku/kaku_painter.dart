@@ -18,6 +18,11 @@ class KakuPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     canvas.save();
     canvas.scale(size.width / box.width, size.height / box.height);
+    if (pose == KakuPose.sulking) {
+      // Turned away: the same crow, mirrored.
+      canvas.translate(box.width, 0);
+      canvas.scale(-1, 1);
+    }
     final fill = Paint()..color = inks.body;
     final shade = Paint()..color = inks.shade;
     final edge = Paint()
@@ -32,6 +37,7 @@ class KakuPainter extends CustomPainter {
       KakuPose.shouting => const Offset(44, 36),
       KakuPose.proud => const Offset(46, 32),
       KakuPose.asleep => const Offset(48, 56),
+      KakuPose.sulking => const Offset(46, 46),
     };
     final drop = asleep ? 6.0 : 0.0;
 
@@ -112,7 +118,7 @@ class KakuPainter extends CustomPainter {
           ]),
           beak,
         );
-      case KakuPose.watching || KakuPose.asleep:
+      case KakuPose.watching || KakuPose.asleep || KakuPose.sulking:
         final tip = pose == KakuPose.asleep ? 10.0 : 4.0;
         canvas.drawPath(
           tri([
@@ -145,6 +151,21 @@ class KakuPainter extends CustomPainter {
       2.6,
       Paint()..color = inks.pupil,
     );
+    if (pose == KakuPose.sulking) {
+      // A heavy lid over the top half, and a flat brow.
+      canvas.drawRect(
+        Rect.fromLTRB(eye.dx - 6, eye.dy - 6, eye.dx + 6, eye.dy),
+        Paint()..color = inks.body,
+      );
+      canvas.drawLine(
+        Offset(eye.dx - 7, eye.dy),
+        Offset(eye.dx + 7, eye.dy),
+        Paint()
+          ..color = inks.beak
+          ..strokeWidth = 2.5,
+      );
+      return;
+    }
     // The brow: raised when proud, low and cross when shouting.
     final tilt = pose == KakuPose.shouting
         ? 5.0
