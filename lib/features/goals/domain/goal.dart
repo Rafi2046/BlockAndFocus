@@ -3,7 +3,7 @@ import 'package:flutter/foundation.dart';
 import '../../../core/time/local_date.dart';
 import 'goal_color.dart';
 import 'goal_icon.dart';
-import 'reminder_intensity.dart';
+import 'goal_reminder.dart';
 import 'weekday_set.dart';
 
 @immutable
@@ -17,8 +17,7 @@ final class Goal {
     required this.repeatDays,
     required this.startDate,
     required this.historyThrough,
-    required this.reminderStartMinutes,
-    required this.reminderIntensity,
+    required this.reminder,
     required this.archivedAt,
     required this.deletedAt,
     required this.createdAt,
@@ -35,8 +34,7 @@ final class Goal {
 
   /// The last day already backfilled; null before the first backfill.
   final LocalDate? historyThrough;
-  final int reminderStartMinutes;
-  final ReminderIntensity reminderIntensity;
+  final GoalReminder reminder;
   final DateTime? archivedAt;
   final DateTime? deletedAt;
   final DateTime createdAt;

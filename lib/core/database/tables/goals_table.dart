@@ -31,11 +31,16 @@ class Goals extends Table {
   TextColumn get historyThrough =>
       text().map(const LocalDateConverter()).nullable()();
 
-  /// Minutes after local midnight. Used from Phase 4.
+  /// Reminders for this goal. On by default (schema v3).
+  BoolColumn get remindersEnabled =>
+      boolean().withDefault(const Constant(true))();
+
+  /// Minutes after local midnight: when reminders for this goal start.
   IntColumn get reminderStartMinutes => integer()
       .withDefault(const Constant(540))
       .check(reminderStartMinutes.isBetweenValues(0, 1439))();
 
+  /// `gentle`, `normal` or `persistent` (shown as Crazy). Never rename.
   TextColumn get reminderIntensity =>
       text().withDefault(const Constant('normal'))();
 

@@ -1,5 +1,6 @@
 import 'package:drift/drift.dart';
 import 'package:drift_flutter/drift_flutter.dart';
+import 'package:sqlite3/common.dart' show CommonDatabase;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../time/local_date.dart';
@@ -8,22 +9,54 @@ import 'converters.dart';
 import 'tables/daily_logs_table.dart';
 import 'tables/focus_sessions_table.dart';
 import 'tables/goals_table.dart';
+import 'tables/reminder_log_table.dart';
+import 'tables/reminder_mutes_table.dart';
+import 'tables/reminder_state_table.dart';
 
 export 'tables/daily_logs_table.dart';
 export 'tables/focus_sessions_table.dart';
 export 'tables/goals_table.dart';
+export 'tables/reminder_log_table.dart';
+export 'tables/reminder_mutes_table.dart';
+export 'tables/reminder_state_table.dart';
 
 part 'app_database.g.dart';
 
-@DriftDatabase(tables: [Goals, DailyLogs, FocusSessions])
+@DriftDatabase(
+  tables: [
+    Goals,
+    DailyLogs,
+    FocusSessions,
+    ReminderMutes,
+    ReminderState,
+    ReminderLog,
+  ],
+)
 class AppDatabase extends _$AppDatabase {
   AppDatabase(super.executor);
 
   /// The on-device database. Opens lazily on the first query.
-  factory AppDatabase.device() => AppDatabase(driftDatabase(name: 'goal_app'));
+  ///
+  /// The app and the notification-action isolate each open their own
+  /// connection to this file. WAL lets one read while the other writes, and
+  /// the busy timeout makes a rare simultaneous write wait instead of
+  /// failing with "database is locked".
+  factory AppDatabase.device() => AppDatabase(
+    driftDatabase(
+      name: 'goal_app',
+      native: const DriftNativeOptions(setup: configureConnection),
+    ),
+  );
+
+  /// Pragmas for every on-device connection. Top-level-safe: it's sent to
+  /// drift's background isolate.
+  static void configureConnection(CommonDatabase db) {
+    db.execute('PRAGMA journal_mode = WAL');
+    db.execute('PRAGMA busy_timeout = 5000');
+  }
 
   /// Bump with a migration and `dart run drift_dev make-migrations`.
-  static const int currentSchemaVersion = 2;
+  static const int currentSchemaVersion = 3;
 
   @override
   int get schemaVersion => currentSchemaVersion;
@@ -63,6 +96,14 @@ class AppDatabase extends _$AppDatabase {
       await m.createTable(schema.focusSessions);
       await m.create(schema.focusSessionsGoalDate);
       await m.create(schema.focusSessionsOneActive);
+    },
+    from2To3: (m, schema) async {
+      // Every existing goal gets reminders on (the column default).
+      await m.addColumn(schema.goals, schema.goals.remindersEnabled);
+      await m.createTable(schema.reminderMutes);
+      await m.createTable(schema.reminderState);
+      await m.createTable(schema.reminderLog);
+      await m.create(schema.reminderLogFiresAt);
     },
   );
 }

@@ -3,6 +3,7 @@ import '../domain/daily_log.dart';
 import '../domain/goal.dart';
 import '../domain/goal_color.dart';
 import '../domain/goal_icon.dart';
+import '../domain/goal_reminder.dart';
 import '../domain/reminder_intensity.dart';
 import '../domain/weekday_set.dart';
 
@@ -16,8 +17,11 @@ extension GoalRowMapper on GoalRow {
     repeatDays: WeekdaySet.fromMask(repeatDays),
     startDate: startDate,
     historyThrough: historyThrough,
-    reminderStartMinutes: reminderStartMinutes,
-    reminderIntensity: ReminderIntensity.fromKey(reminderIntensity),
+    reminder: GoalReminder(
+      enabled: remindersEnabled,
+      startMinutes: reminderStartMinutes,
+      intensity: ReminderIntensity.fromKey(reminderIntensity),
+    ),
     archivedAt: archivedAt,
     deletedAt: deletedAt,
     createdAt: createdAt,

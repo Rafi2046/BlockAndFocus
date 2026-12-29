@@ -95,6 +95,21 @@ class $GoalsTable extends Goals with TableInfo<$GoalsTable, GoalRow> {
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   ).withConverter<LocalDate?>($GoalsTable.$converterhistoryThroughn);
+  static const VerificationMeta _remindersEnabledMeta = const VerificationMeta(
+    'remindersEnabled',
+  );
+  @override
+  late final GeneratedColumn<bool> remindersEnabled = GeneratedColumn<bool>(
+    'reminders_enabled',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("reminders_enabled" IN (0, 1))',
+    ),
+    defaultValue: const Constant(true),
+  );
   static const VerificationMeta _reminderStartMinutesMeta =
       const VerificationMeta('reminderStartMinutes');
   @override
@@ -174,6 +189,7 @@ class $GoalsTable extends Goals with TableInfo<$GoalsTable, GoalRow> {
     repeatDays,
     startDate,
     historyThrough,
+    remindersEnabled,
     reminderStartMinutes,
     reminderIntensity,
     archivedAt,
@@ -238,6 +254,15 @@ class $GoalsTable extends Goals with TableInfo<$GoalsTable, GoalRow> {
       );
     } else if (isInserting) {
       context.missing(_repeatDaysMeta);
+    }
+    if (data.containsKey('reminders_enabled')) {
+      context.handle(
+        _remindersEnabledMeta,
+        remindersEnabled.isAcceptableOrUnknown(
+          data['reminders_enabled']!,
+          _remindersEnabledMeta,
+        ),
+      );
     }
     if (data.containsKey('reminder_start_minutes')) {
       context.handle(
@@ -330,6 +355,10 @@ class $GoalsTable extends Goals with TableInfo<$GoalsTable, GoalRow> {
           data['${effectivePrefix}history_through'],
         ),
       ),
+      remindersEnabled: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}reminders_enabled'],
+      )!,
       reminderStartMinutes: attachedDatabase.typeMapping.read(
         DriftSqlType.int,
         data['${effectivePrefix}reminder_start_minutes'],
@@ -387,8 +416,13 @@ class GoalRow extends DataClass implements Insertable<GoalRow> {
   /// The last day whose logs have been backfilled. Null until the first run.
   final LocalDate? historyThrough;
 
-  /// Minutes after local midnight. Used from Phase 4.
+  /// Reminders for this goal. On by default (schema v3).
+  final bool remindersEnabled;
+
+  /// Minutes after local midnight: when reminders for this goal start.
   final int reminderStartMinutes;
+
+  /// `gentle`, `normal` or `persistent` (shown as Crazy). Never rename.
   final String reminderIntensity;
   final DateTime? archivedAt;
   final DateTime? deletedAt;
@@ -403,6 +437,7 @@ class GoalRow extends DataClass implements Insertable<GoalRow> {
     required this.repeatDays,
     required this.startDate,
     this.historyThrough,
+    required this.remindersEnabled,
     required this.reminderStartMinutes,
     required this.reminderIntensity,
     this.archivedAt,
@@ -429,6 +464,7 @@ class GoalRow extends DataClass implements Insertable<GoalRow> {
         $GoalsTable.$converterhistoryThroughn.toSql(historyThrough),
       );
     }
+    map['reminders_enabled'] = Variable<bool>(remindersEnabled);
     map['reminder_start_minutes'] = Variable<int>(reminderStartMinutes);
     map['reminder_intensity'] = Variable<String>(reminderIntensity);
     if (!nullToAbsent || archivedAt != null) {
@@ -454,6 +490,7 @@ class GoalRow extends DataClass implements Insertable<GoalRow> {
       historyThrough: historyThrough == null && nullToAbsent
           ? const Value.absent()
           : Value(historyThrough),
+      remindersEnabled: Value(remindersEnabled),
       reminderStartMinutes: Value(reminderStartMinutes),
       reminderIntensity: Value(reminderIntensity),
       archivedAt: archivedAt == null && nullToAbsent
@@ -481,6 +518,7 @@ class GoalRow extends DataClass implements Insertable<GoalRow> {
       repeatDays: serializer.fromJson<int>(json['repeatDays']),
       startDate: serializer.fromJson<LocalDate>(json['startDate']),
       historyThrough: serializer.fromJson<LocalDate?>(json['historyThrough']),
+      remindersEnabled: serializer.fromJson<bool>(json['remindersEnabled']),
       reminderStartMinutes: serializer.fromJson<int>(
         json['reminderStartMinutes'],
       ),
@@ -503,6 +541,7 @@ class GoalRow extends DataClass implements Insertable<GoalRow> {
       'repeatDays': serializer.toJson<int>(repeatDays),
       'startDate': serializer.toJson<LocalDate>(startDate),
       'historyThrough': serializer.toJson<LocalDate?>(historyThrough),
+      'remindersEnabled': serializer.toJson<bool>(remindersEnabled),
       'reminderStartMinutes': serializer.toJson<int>(reminderStartMinutes),
       'reminderIntensity': serializer.toJson<String>(reminderIntensity),
       'archivedAt': serializer.toJson<DateTime?>(archivedAt),
@@ -521,6 +560,7 @@ class GoalRow extends DataClass implements Insertable<GoalRow> {
     int? repeatDays,
     LocalDate? startDate,
     Value<LocalDate?> historyThrough = const Value.absent(),
+    bool? remindersEnabled,
     int? reminderStartMinutes,
     String? reminderIntensity,
     Value<DateTime?> archivedAt = const Value.absent(),
@@ -538,6 +578,7 @@ class GoalRow extends DataClass implements Insertable<GoalRow> {
     historyThrough: historyThrough.present
         ? historyThrough.value
         : this.historyThrough,
+    remindersEnabled: remindersEnabled ?? this.remindersEnabled,
     reminderStartMinutes: reminderStartMinutes ?? this.reminderStartMinutes,
     reminderIntensity: reminderIntensity ?? this.reminderIntensity,
     archivedAt: archivedAt.present ? archivedAt.value : this.archivedAt,
@@ -561,6 +602,9 @@ class GoalRow extends DataClass implements Insertable<GoalRow> {
       historyThrough: data.historyThrough.present
           ? data.historyThrough.value
           : this.historyThrough,
+      remindersEnabled: data.remindersEnabled.present
+          ? data.remindersEnabled.value
+          : this.remindersEnabled,
       reminderStartMinutes: data.reminderStartMinutes.present
           ? data.reminderStartMinutes.value
           : this.reminderStartMinutes,
@@ -587,6 +631,7 @@ class GoalRow extends DataClass implements Insertable<GoalRow> {
           ..write('repeatDays: $repeatDays, ')
           ..write('startDate: $startDate, ')
           ..write('historyThrough: $historyThrough, ')
+          ..write('remindersEnabled: $remindersEnabled, ')
           ..write('reminderStartMinutes: $reminderStartMinutes, ')
           ..write('reminderIntensity: $reminderIntensity, ')
           ..write('archivedAt: $archivedAt, ')
@@ -607,6 +652,7 @@ class GoalRow extends DataClass implements Insertable<GoalRow> {
     repeatDays,
     startDate,
     historyThrough,
+    remindersEnabled,
     reminderStartMinutes,
     reminderIntensity,
     archivedAt,
@@ -626,6 +672,7 @@ class GoalRow extends DataClass implements Insertable<GoalRow> {
           other.repeatDays == this.repeatDays &&
           other.startDate == this.startDate &&
           other.historyThrough == this.historyThrough &&
+          other.remindersEnabled == this.remindersEnabled &&
           other.reminderStartMinutes == this.reminderStartMinutes &&
           other.reminderIntensity == this.reminderIntensity &&
           other.archivedAt == this.archivedAt &&
@@ -643,6 +690,7 @@ class GoalsCompanion extends UpdateCompanion<GoalRow> {
   final Value<int> repeatDays;
   final Value<LocalDate> startDate;
   final Value<LocalDate?> historyThrough;
+  final Value<bool> remindersEnabled;
   final Value<int> reminderStartMinutes;
   final Value<String> reminderIntensity;
   final Value<DateTime?> archivedAt;
@@ -658,6 +706,7 @@ class GoalsCompanion extends UpdateCompanion<GoalRow> {
     this.repeatDays = const Value.absent(),
     this.startDate = const Value.absent(),
     this.historyThrough = const Value.absent(),
+    this.remindersEnabled = const Value.absent(),
     this.reminderStartMinutes = const Value.absent(),
     this.reminderIntensity = const Value.absent(),
     this.archivedAt = const Value.absent(),
@@ -674,6 +723,7 @@ class GoalsCompanion extends UpdateCompanion<GoalRow> {
     required int repeatDays,
     required LocalDate startDate,
     this.historyThrough = const Value.absent(),
+    this.remindersEnabled = const Value.absent(),
     this.reminderStartMinutes = const Value.absent(),
     this.reminderIntensity = const Value.absent(),
     this.archivedAt = const Value.absent(),
@@ -697,6 +747,7 @@ class GoalsCompanion extends UpdateCompanion<GoalRow> {
     Expression<int>? repeatDays,
     Expression<String>? startDate,
     Expression<String>? historyThrough,
+    Expression<bool>? remindersEnabled,
     Expression<int>? reminderStartMinutes,
     Expression<String>? reminderIntensity,
     Expression<DateTime>? archivedAt,
@@ -713,6 +764,7 @@ class GoalsCompanion extends UpdateCompanion<GoalRow> {
       if (repeatDays != null) 'repeat_days': repeatDays,
       if (startDate != null) 'start_date': startDate,
       if (historyThrough != null) 'history_through': historyThrough,
+      if (remindersEnabled != null) 'reminders_enabled': remindersEnabled,
       if (reminderStartMinutes != null)
         'reminder_start_minutes': reminderStartMinutes,
       if (reminderIntensity != null) 'reminder_intensity': reminderIntensity,
@@ -732,6 +784,7 @@ class GoalsCompanion extends UpdateCompanion<GoalRow> {
     Value<int>? repeatDays,
     Value<LocalDate>? startDate,
     Value<LocalDate?>? historyThrough,
+    Value<bool>? remindersEnabled,
     Value<int>? reminderStartMinutes,
     Value<String>? reminderIntensity,
     Value<DateTime?>? archivedAt,
@@ -748,6 +801,7 @@ class GoalsCompanion extends UpdateCompanion<GoalRow> {
       repeatDays: repeatDays ?? this.repeatDays,
       startDate: startDate ?? this.startDate,
       historyThrough: historyThrough ?? this.historyThrough,
+      remindersEnabled: remindersEnabled ?? this.remindersEnabled,
       reminderStartMinutes: reminderStartMinutes ?? this.reminderStartMinutes,
       reminderIntensity: reminderIntensity ?? this.reminderIntensity,
       archivedAt: archivedAt ?? this.archivedAt,
@@ -788,6 +842,9 @@ class GoalsCompanion extends UpdateCompanion<GoalRow> {
         $GoalsTable.$converterhistoryThroughn.toSql(historyThrough.value),
       );
     }
+    if (remindersEnabled.present) {
+      map['reminders_enabled'] = Variable<bool>(remindersEnabled.value);
+    }
     if (reminderStartMinutes.present) {
       map['reminder_start_minutes'] = Variable<int>(reminderStartMinutes.value);
     }
@@ -820,6 +877,7 @@ class GoalsCompanion extends UpdateCompanion<GoalRow> {
           ..write('repeatDays: $repeatDays, ')
           ..write('startDate: $startDate, ')
           ..write('historyThrough: $historyThrough, ')
+          ..write('remindersEnabled: $remindersEnabled, ')
           ..write('reminderStartMinutes: $reminderStartMinutes, ')
           ..write('reminderIntensity: $reminderIntensity, ')
           ..write('archivedAt: $archivedAt, ')
@@ -1998,12 +2056,1392 @@ class FocusSessionsCompanion extends UpdateCompanion<FocusSessionRow> {
   }
 }
 
+class $ReminderMutesTable extends ReminderMutes
+    with TableInfo<$ReminderMutesTable, ReminderMuteRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $ReminderMutesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _goalIdMeta = const VerificationMeta('goalId');
+  @override
+  late final GeneratedColumn<int> goalId = GeneratedColumn<int>(
+    'goal_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES goals (id) ON DELETE CASCADE',
+    ),
+  );
+  @override
+  late final GeneratedColumnWithTypeConverter<LocalDate, String> date =
+      GeneratedColumn<String>(
+        'date',
+        aliasedName,
+        false,
+        type: DriftSqlType.string,
+        requiredDuringInsert: true,
+      ).withConverter<LocalDate>($ReminderMutesTable.$converterdate);
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [goalId, date, createdAt];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'reminder_mutes';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<ReminderMuteRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('goal_id')) {
+      context.handle(
+        _goalIdMeta,
+        goalId.isAcceptableOrUnknown(data['goal_id']!, _goalIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_goalIdMeta);
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {goalId, date};
+  @override
+  ReminderMuteRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return ReminderMuteRow(
+      goalId: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}goal_id'],
+      )!,
+      date: $ReminderMutesTable.$converterdate.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.string,
+          data['${effectivePrefix}date'],
+        )!,
+      ),
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+    );
+  }
+
+  @override
+  $ReminderMutesTable createAlias(String alias) {
+    return $ReminderMutesTable(attachedDatabase, alias);
+  }
+
+  static TypeConverter<LocalDate, String> $converterdate =
+      const LocalDateConverter();
+}
+
+class ReminderMuteRow extends DataClass implements Insertable<ReminderMuteRow> {
+  final int goalId;
+
+  /// The local day the mute applies to.
+  final LocalDate date;
+  final DateTime createdAt;
+  const ReminderMuteRow({
+    required this.goalId,
+    required this.date,
+    required this.createdAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['goal_id'] = Variable<int>(goalId);
+    {
+      map['date'] = Variable<String>(
+        $ReminderMutesTable.$converterdate.toSql(date),
+      );
+    }
+    map['created_at'] = Variable<DateTime>(createdAt);
+    return map;
+  }
+
+  ReminderMutesCompanion toCompanion(bool nullToAbsent) {
+    return ReminderMutesCompanion(
+      goalId: Value(goalId),
+      date: Value(date),
+      createdAt: Value(createdAt),
+    );
+  }
+
+  factory ReminderMuteRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return ReminderMuteRow(
+      goalId: serializer.fromJson<int>(json['goalId']),
+      date: serializer.fromJson<LocalDate>(json['date']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'goalId': serializer.toJson<int>(goalId),
+      'date': serializer.toJson<LocalDate>(date),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+    };
+  }
+
+  ReminderMuteRow copyWith({
+    int? goalId,
+    LocalDate? date,
+    DateTime? createdAt,
+  }) => ReminderMuteRow(
+    goalId: goalId ?? this.goalId,
+    date: date ?? this.date,
+    createdAt: createdAt ?? this.createdAt,
+  );
+  ReminderMuteRow copyWithCompanion(ReminderMutesCompanion data) {
+    return ReminderMuteRow(
+      goalId: data.goalId.present ? data.goalId.value : this.goalId,
+      date: data.date.present ? data.date.value : this.date,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ReminderMuteRow(')
+          ..write('goalId: $goalId, ')
+          ..write('date: $date, ')
+          ..write('createdAt: $createdAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(goalId, date, createdAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is ReminderMuteRow &&
+          other.goalId == this.goalId &&
+          other.date == this.date &&
+          other.createdAt == this.createdAt);
+}
+
+class ReminderMutesCompanion extends UpdateCompanion<ReminderMuteRow> {
+  final Value<int> goalId;
+  final Value<LocalDate> date;
+  final Value<DateTime> createdAt;
+  final Value<int> rowid;
+  const ReminderMutesCompanion({
+    this.goalId = const Value.absent(),
+    this.date = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  ReminderMutesCompanion.insert({
+    required int goalId,
+    required LocalDate date,
+    required DateTime createdAt,
+    this.rowid = const Value.absent(),
+  }) : goalId = Value(goalId),
+       date = Value(date),
+       createdAt = Value(createdAt);
+  static Insertable<ReminderMuteRow> custom({
+    Expression<int>? goalId,
+    Expression<String>? date,
+    Expression<DateTime>? createdAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (goalId != null) 'goal_id': goalId,
+      if (date != null) 'date': date,
+      if (createdAt != null) 'created_at': createdAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  ReminderMutesCompanion copyWith({
+    Value<int>? goalId,
+    Value<LocalDate>? date,
+    Value<DateTime>? createdAt,
+    Value<int>? rowid,
+  }) {
+    return ReminderMutesCompanion(
+      goalId: goalId ?? this.goalId,
+      date: date ?? this.date,
+      createdAt: createdAt ?? this.createdAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (goalId.present) {
+      map['goal_id'] = Variable<int>(goalId.value);
+    }
+    if (date.present) {
+      map['date'] = Variable<String>(
+        $ReminderMutesTable.$converterdate.toSql(date.value),
+      );
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ReminderMutesCompanion(')
+          ..write('goalId: $goalId, ')
+          ..write('date: $date, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $ReminderStateTable extends ReminderState
+    with TableInfo<$ReminderStateTable, ReminderStateRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $ReminderStateTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    check: () => id.equals(1),
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(1),
+  );
+  static const VerificationMeta _masterEnabledMeta = const VerificationMeta(
+    'masterEnabled',
+  );
+  @override
+  late final GeneratedColumn<bool> masterEnabled = GeneratedColumn<bool>(
+    'master_enabled',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("master_enabled" IN (0, 1))',
+    ),
+    defaultValue: const Constant(true),
+  );
+  static const VerificationMeta _quietStartMeta = const VerificationMeta(
+    'quietStart',
+  );
+  @override
+  late final GeneratedColumn<int> quietStart = GeneratedColumn<int>(
+    'quiet_start',
+    aliasedName,
+    false,
+    check: () => ComparableExpr(quietStart).isBetweenValues(0, 1439),
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(22 * 60 + 30),
+  );
+  static const VerificationMeta _quietEndMeta = const VerificationMeta(
+    'quietEnd',
+  );
+  @override
+  late final GeneratedColumn<int> quietEnd = GeneratedColumn<int>(
+    'quiet_end',
+    aliasedName,
+    false,
+    check: () => ComparableExpr(quietEnd).isBetweenValues(0, 1439),
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(7 * 60),
+  );
+  static const VerificationMeta _snoozedUntilMeta = const VerificationMeta(
+    'snoozedUntil',
+  );
+  @override
+  late final GeneratedColumn<DateTime> snoozedUntil = GeneratedColumn<DateTime>(
+    'snoozed_until',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _localeTagMeta = const VerificationMeta(
+    'localeTag',
+  );
+  @override
+  late final GeneratedColumn<String> localeTag = GeneratedColumn<String>(
+    'locale_tag',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _fastIntervalsMeta = const VerificationMeta(
+    'fastIntervals',
+  );
+  @override
+  late final GeneratedColumn<bool> fastIntervals = GeneratedColumn<bool>(
+    'fast_intervals',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("fast_intervals" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  static const VerificationMeta _lastPlannedAtMeta = const VerificationMeta(
+    'lastPlannedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> lastPlannedAt =
+      GeneratedColumn<DateTime>(
+        'last_planned_at',
+        aliasedName,
+        true,
+        type: DriftSqlType.dateTime,
+        requiredDuringInsert: false,
+      );
+  static const VerificationMeta _lastActionMeta = const VerificationMeta(
+    'lastAction',
+  );
+  @override
+  late final GeneratedColumn<String> lastAction = GeneratedColumn<String>(
+    'last_action',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _lastActionAtMeta = const VerificationMeta(
+    'lastActionAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> lastActionAt = GeneratedColumn<DateTime>(
+    'last_action_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    masterEnabled,
+    quietStart,
+    quietEnd,
+    snoozedUntil,
+    localeTag,
+    fastIntervals,
+    lastPlannedAt,
+    lastAction,
+    lastActionAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'reminder_state';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<ReminderStateRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('master_enabled')) {
+      context.handle(
+        _masterEnabledMeta,
+        masterEnabled.isAcceptableOrUnknown(
+          data['master_enabled']!,
+          _masterEnabledMeta,
+        ),
+      );
+    }
+    if (data.containsKey('quiet_start')) {
+      context.handle(
+        _quietStartMeta,
+        quietStart.isAcceptableOrUnknown(data['quiet_start']!, _quietStartMeta),
+      );
+    }
+    if (data.containsKey('quiet_end')) {
+      context.handle(
+        _quietEndMeta,
+        quietEnd.isAcceptableOrUnknown(data['quiet_end']!, _quietEndMeta),
+      );
+    }
+    if (data.containsKey('snoozed_until')) {
+      context.handle(
+        _snoozedUntilMeta,
+        snoozedUntil.isAcceptableOrUnknown(
+          data['snoozed_until']!,
+          _snoozedUntilMeta,
+        ),
+      );
+    }
+    if (data.containsKey('locale_tag')) {
+      context.handle(
+        _localeTagMeta,
+        localeTag.isAcceptableOrUnknown(data['locale_tag']!, _localeTagMeta),
+      );
+    }
+    if (data.containsKey('fast_intervals')) {
+      context.handle(
+        _fastIntervalsMeta,
+        fastIntervals.isAcceptableOrUnknown(
+          data['fast_intervals']!,
+          _fastIntervalsMeta,
+        ),
+      );
+    }
+    if (data.containsKey('last_planned_at')) {
+      context.handle(
+        _lastPlannedAtMeta,
+        lastPlannedAt.isAcceptableOrUnknown(
+          data['last_planned_at']!,
+          _lastPlannedAtMeta,
+        ),
+      );
+    }
+    if (data.containsKey('last_action')) {
+      context.handle(
+        _lastActionMeta,
+        lastAction.isAcceptableOrUnknown(data['last_action']!, _lastActionMeta),
+      );
+    }
+    if (data.containsKey('last_action_at')) {
+      context.handle(
+        _lastActionAtMeta,
+        lastActionAt.isAcceptableOrUnknown(
+          data['last_action_at']!,
+          _lastActionAtMeta,
+        ),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  ReminderStateRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return ReminderStateRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      masterEnabled: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}master_enabled'],
+      )!,
+      quietStart: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}quiet_start'],
+      )!,
+      quietEnd: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}quiet_end'],
+      )!,
+      snoozedUntil: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}snoozed_until'],
+      ),
+      localeTag: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}locale_tag'],
+      ),
+      fastIntervals: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}fast_intervals'],
+      )!,
+      lastPlannedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}last_planned_at'],
+      ),
+      lastAction: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}last_action'],
+      ),
+      lastActionAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}last_action_at'],
+      ),
+    );
+  }
+
+  @override
+  $ReminderStateTable createAlias(String alias) {
+    return $ReminderStateTable(attachedDatabase, alias);
+  }
+}
+
+class ReminderStateRow extends DataClass
+    implements Insertable<ReminderStateRow> {
+  final int id;
+  final bool masterEnabled;
+
+  /// Quiet hours, in minutes after local midnight. May cross midnight.
+  final int quietStart;
+  final int quietEnd;
+
+  /// The whole stream is silent until this instant.
+  final DateTime? snoozedUntil;
+
+  /// The app language, for text rendered in the background isolate.
+  final String? localeTag;
+
+  /// Debug builds only: minutes instead of hours, for phone testing.
+  final bool fastIntervals;
+  final DateTime? lastPlannedAt;
+  final String? lastAction;
+  final DateTime? lastActionAt;
+  const ReminderStateRow({
+    required this.id,
+    required this.masterEnabled,
+    required this.quietStart,
+    required this.quietEnd,
+    this.snoozedUntil,
+    this.localeTag,
+    required this.fastIntervals,
+    this.lastPlannedAt,
+    this.lastAction,
+    this.lastActionAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['master_enabled'] = Variable<bool>(masterEnabled);
+    map['quiet_start'] = Variable<int>(quietStart);
+    map['quiet_end'] = Variable<int>(quietEnd);
+    if (!nullToAbsent || snoozedUntil != null) {
+      map['snoozed_until'] = Variable<DateTime>(snoozedUntil);
+    }
+    if (!nullToAbsent || localeTag != null) {
+      map['locale_tag'] = Variable<String>(localeTag);
+    }
+    map['fast_intervals'] = Variable<bool>(fastIntervals);
+    if (!nullToAbsent || lastPlannedAt != null) {
+      map['last_planned_at'] = Variable<DateTime>(lastPlannedAt);
+    }
+    if (!nullToAbsent || lastAction != null) {
+      map['last_action'] = Variable<String>(lastAction);
+    }
+    if (!nullToAbsent || lastActionAt != null) {
+      map['last_action_at'] = Variable<DateTime>(lastActionAt);
+    }
+    return map;
+  }
+
+  ReminderStateCompanion toCompanion(bool nullToAbsent) {
+    return ReminderStateCompanion(
+      id: Value(id),
+      masterEnabled: Value(masterEnabled),
+      quietStart: Value(quietStart),
+      quietEnd: Value(quietEnd),
+      snoozedUntil: snoozedUntil == null && nullToAbsent
+          ? const Value.absent()
+          : Value(snoozedUntil),
+      localeTag: localeTag == null && nullToAbsent
+          ? const Value.absent()
+          : Value(localeTag),
+      fastIntervals: Value(fastIntervals),
+      lastPlannedAt: lastPlannedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(lastPlannedAt),
+      lastAction: lastAction == null && nullToAbsent
+          ? const Value.absent()
+          : Value(lastAction),
+      lastActionAt: lastActionAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(lastActionAt),
+    );
+  }
+
+  factory ReminderStateRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return ReminderStateRow(
+      id: serializer.fromJson<int>(json['id']),
+      masterEnabled: serializer.fromJson<bool>(json['masterEnabled']),
+      quietStart: serializer.fromJson<int>(json['quietStart']),
+      quietEnd: serializer.fromJson<int>(json['quietEnd']),
+      snoozedUntil: serializer.fromJson<DateTime?>(json['snoozedUntil']),
+      localeTag: serializer.fromJson<String?>(json['localeTag']),
+      fastIntervals: serializer.fromJson<bool>(json['fastIntervals']),
+      lastPlannedAt: serializer.fromJson<DateTime?>(json['lastPlannedAt']),
+      lastAction: serializer.fromJson<String?>(json['lastAction']),
+      lastActionAt: serializer.fromJson<DateTime?>(json['lastActionAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'masterEnabled': serializer.toJson<bool>(masterEnabled),
+      'quietStart': serializer.toJson<int>(quietStart),
+      'quietEnd': serializer.toJson<int>(quietEnd),
+      'snoozedUntil': serializer.toJson<DateTime?>(snoozedUntil),
+      'localeTag': serializer.toJson<String?>(localeTag),
+      'fastIntervals': serializer.toJson<bool>(fastIntervals),
+      'lastPlannedAt': serializer.toJson<DateTime?>(lastPlannedAt),
+      'lastAction': serializer.toJson<String?>(lastAction),
+      'lastActionAt': serializer.toJson<DateTime?>(lastActionAt),
+    };
+  }
+
+  ReminderStateRow copyWith({
+    int? id,
+    bool? masterEnabled,
+    int? quietStart,
+    int? quietEnd,
+    Value<DateTime?> snoozedUntil = const Value.absent(),
+    Value<String?> localeTag = const Value.absent(),
+    bool? fastIntervals,
+    Value<DateTime?> lastPlannedAt = const Value.absent(),
+    Value<String?> lastAction = const Value.absent(),
+    Value<DateTime?> lastActionAt = const Value.absent(),
+  }) => ReminderStateRow(
+    id: id ?? this.id,
+    masterEnabled: masterEnabled ?? this.masterEnabled,
+    quietStart: quietStart ?? this.quietStart,
+    quietEnd: quietEnd ?? this.quietEnd,
+    snoozedUntil: snoozedUntil.present ? snoozedUntil.value : this.snoozedUntil,
+    localeTag: localeTag.present ? localeTag.value : this.localeTag,
+    fastIntervals: fastIntervals ?? this.fastIntervals,
+    lastPlannedAt: lastPlannedAt.present
+        ? lastPlannedAt.value
+        : this.lastPlannedAt,
+    lastAction: lastAction.present ? lastAction.value : this.lastAction,
+    lastActionAt: lastActionAt.present ? lastActionAt.value : this.lastActionAt,
+  );
+  ReminderStateRow copyWithCompanion(ReminderStateCompanion data) {
+    return ReminderStateRow(
+      id: data.id.present ? data.id.value : this.id,
+      masterEnabled: data.masterEnabled.present
+          ? data.masterEnabled.value
+          : this.masterEnabled,
+      quietStart: data.quietStart.present
+          ? data.quietStart.value
+          : this.quietStart,
+      quietEnd: data.quietEnd.present ? data.quietEnd.value : this.quietEnd,
+      snoozedUntil: data.snoozedUntil.present
+          ? data.snoozedUntil.value
+          : this.snoozedUntil,
+      localeTag: data.localeTag.present ? data.localeTag.value : this.localeTag,
+      fastIntervals: data.fastIntervals.present
+          ? data.fastIntervals.value
+          : this.fastIntervals,
+      lastPlannedAt: data.lastPlannedAt.present
+          ? data.lastPlannedAt.value
+          : this.lastPlannedAt,
+      lastAction: data.lastAction.present
+          ? data.lastAction.value
+          : this.lastAction,
+      lastActionAt: data.lastActionAt.present
+          ? data.lastActionAt.value
+          : this.lastActionAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ReminderStateRow(')
+          ..write('id: $id, ')
+          ..write('masterEnabled: $masterEnabled, ')
+          ..write('quietStart: $quietStart, ')
+          ..write('quietEnd: $quietEnd, ')
+          ..write('snoozedUntil: $snoozedUntil, ')
+          ..write('localeTag: $localeTag, ')
+          ..write('fastIntervals: $fastIntervals, ')
+          ..write('lastPlannedAt: $lastPlannedAt, ')
+          ..write('lastAction: $lastAction, ')
+          ..write('lastActionAt: $lastActionAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    masterEnabled,
+    quietStart,
+    quietEnd,
+    snoozedUntil,
+    localeTag,
+    fastIntervals,
+    lastPlannedAt,
+    lastAction,
+    lastActionAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is ReminderStateRow &&
+          other.id == this.id &&
+          other.masterEnabled == this.masterEnabled &&
+          other.quietStart == this.quietStart &&
+          other.quietEnd == this.quietEnd &&
+          other.snoozedUntil == this.snoozedUntil &&
+          other.localeTag == this.localeTag &&
+          other.fastIntervals == this.fastIntervals &&
+          other.lastPlannedAt == this.lastPlannedAt &&
+          other.lastAction == this.lastAction &&
+          other.lastActionAt == this.lastActionAt);
+}
+
+class ReminderStateCompanion extends UpdateCompanion<ReminderStateRow> {
+  final Value<int> id;
+  final Value<bool> masterEnabled;
+  final Value<int> quietStart;
+  final Value<int> quietEnd;
+  final Value<DateTime?> snoozedUntil;
+  final Value<String?> localeTag;
+  final Value<bool> fastIntervals;
+  final Value<DateTime?> lastPlannedAt;
+  final Value<String?> lastAction;
+  final Value<DateTime?> lastActionAt;
+  const ReminderStateCompanion({
+    this.id = const Value.absent(),
+    this.masterEnabled = const Value.absent(),
+    this.quietStart = const Value.absent(),
+    this.quietEnd = const Value.absent(),
+    this.snoozedUntil = const Value.absent(),
+    this.localeTag = const Value.absent(),
+    this.fastIntervals = const Value.absent(),
+    this.lastPlannedAt = const Value.absent(),
+    this.lastAction = const Value.absent(),
+    this.lastActionAt = const Value.absent(),
+  });
+  ReminderStateCompanion.insert({
+    this.id = const Value.absent(),
+    this.masterEnabled = const Value.absent(),
+    this.quietStart = const Value.absent(),
+    this.quietEnd = const Value.absent(),
+    this.snoozedUntil = const Value.absent(),
+    this.localeTag = const Value.absent(),
+    this.fastIntervals = const Value.absent(),
+    this.lastPlannedAt = const Value.absent(),
+    this.lastAction = const Value.absent(),
+    this.lastActionAt = const Value.absent(),
+  });
+  static Insertable<ReminderStateRow> custom({
+    Expression<int>? id,
+    Expression<bool>? masterEnabled,
+    Expression<int>? quietStart,
+    Expression<int>? quietEnd,
+    Expression<DateTime>? snoozedUntil,
+    Expression<String>? localeTag,
+    Expression<bool>? fastIntervals,
+    Expression<DateTime>? lastPlannedAt,
+    Expression<String>? lastAction,
+    Expression<DateTime>? lastActionAt,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (masterEnabled != null) 'master_enabled': masterEnabled,
+      if (quietStart != null) 'quiet_start': quietStart,
+      if (quietEnd != null) 'quiet_end': quietEnd,
+      if (snoozedUntil != null) 'snoozed_until': snoozedUntil,
+      if (localeTag != null) 'locale_tag': localeTag,
+      if (fastIntervals != null) 'fast_intervals': fastIntervals,
+      if (lastPlannedAt != null) 'last_planned_at': lastPlannedAt,
+      if (lastAction != null) 'last_action': lastAction,
+      if (lastActionAt != null) 'last_action_at': lastActionAt,
+    });
+  }
+
+  ReminderStateCompanion copyWith({
+    Value<int>? id,
+    Value<bool>? masterEnabled,
+    Value<int>? quietStart,
+    Value<int>? quietEnd,
+    Value<DateTime?>? snoozedUntil,
+    Value<String?>? localeTag,
+    Value<bool>? fastIntervals,
+    Value<DateTime?>? lastPlannedAt,
+    Value<String?>? lastAction,
+    Value<DateTime?>? lastActionAt,
+  }) {
+    return ReminderStateCompanion(
+      id: id ?? this.id,
+      masterEnabled: masterEnabled ?? this.masterEnabled,
+      quietStart: quietStart ?? this.quietStart,
+      quietEnd: quietEnd ?? this.quietEnd,
+      snoozedUntil: snoozedUntil ?? this.snoozedUntil,
+      localeTag: localeTag ?? this.localeTag,
+      fastIntervals: fastIntervals ?? this.fastIntervals,
+      lastPlannedAt: lastPlannedAt ?? this.lastPlannedAt,
+      lastAction: lastAction ?? this.lastAction,
+      lastActionAt: lastActionAt ?? this.lastActionAt,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (masterEnabled.present) {
+      map['master_enabled'] = Variable<bool>(masterEnabled.value);
+    }
+    if (quietStart.present) {
+      map['quiet_start'] = Variable<int>(quietStart.value);
+    }
+    if (quietEnd.present) {
+      map['quiet_end'] = Variable<int>(quietEnd.value);
+    }
+    if (snoozedUntil.present) {
+      map['snoozed_until'] = Variable<DateTime>(snoozedUntil.value);
+    }
+    if (localeTag.present) {
+      map['locale_tag'] = Variable<String>(localeTag.value);
+    }
+    if (fastIntervals.present) {
+      map['fast_intervals'] = Variable<bool>(fastIntervals.value);
+    }
+    if (lastPlannedAt.present) {
+      map['last_planned_at'] = Variable<DateTime>(lastPlannedAt.value);
+    }
+    if (lastAction.present) {
+      map['last_action'] = Variable<String>(lastAction.value);
+    }
+    if (lastActionAt.present) {
+      map['last_action_at'] = Variable<DateTime>(lastActionAt.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ReminderStateCompanion(')
+          ..write('id: $id, ')
+          ..write('masterEnabled: $masterEnabled, ')
+          ..write('quietStart: $quietStart, ')
+          ..write('quietEnd: $quietEnd, ')
+          ..write('snoozedUntil: $snoozedUntil, ')
+          ..write('localeTag: $localeTag, ')
+          ..write('fastIntervals: $fastIntervals, ')
+          ..write('lastPlannedAt: $lastPlannedAt, ')
+          ..write('lastAction: $lastAction, ')
+          ..write('lastActionAt: $lastActionAt')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $ReminderLogTable extends ReminderLog
+    with TableInfo<$ReminderLogTable, ReminderLogRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $ReminderLogTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _notificationIdMeta = const VerificationMeta(
+    'notificationId',
+  );
+  @override
+  late final GeneratedColumn<int> notificationId = GeneratedColumn<int>(
+    'notification_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _firesAtMeta = const VerificationMeta(
+    'firesAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> firesAt = GeneratedColumn<DateTime>(
+    'fires_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _kindMeta = const VerificationMeta('kind');
+  @override
+  late final GeneratedColumn<String> kind = GeneratedColumn<String>(
+    'kind',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _leadGoalIdMeta = const VerificationMeta(
+    'leadGoalId',
+  );
+  @override
+  late final GeneratedColumn<int> leadGoalId = GeneratedColumn<int>(
+    'lead_goal_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _lineIdMeta = const VerificationMeta('lineId');
+  @override
+  late final GeneratedColumn<String> lineId = GeneratedColumn<String>(
+    'line_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _appliedAtMeta = const VerificationMeta(
+    'appliedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> appliedAt = GeneratedColumn<DateTime>(
+    'applied_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    notificationId,
+    firesAt,
+    kind,
+    leadGoalId,
+    lineId,
+    appliedAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'reminder_log';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<ReminderLogRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('notification_id')) {
+      context.handle(
+        _notificationIdMeta,
+        notificationId.isAcceptableOrUnknown(
+          data['notification_id']!,
+          _notificationIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_notificationIdMeta);
+    }
+    if (data.containsKey('fires_at')) {
+      context.handle(
+        _firesAtMeta,
+        firesAt.isAcceptableOrUnknown(data['fires_at']!, _firesAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_firesAtMeta);
+    }
+    if (data.containsKey('kind')) {
+      context.handle(
+        _kindMeta,
+        kind.isAcceptableOrUnknown(data['kind']!, _kindMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_kindMeta);
+    }
+    if (data.containsKey('lead_goal_id')) {
+      context.handle(
+        _leadGoalIdMeta,
+        leadGoalId.isAcceptableOrUnknown(
+          data['lead_goal_id']!,
+          _leadGoalIdMeta,
+        ),
+      );
+    }
+    if (data.containsKey('line_id')) {
+      context.handle(
+        _lineIdMeta,
+        lineId.isAcceptableOrUnknown(data['line_id']!, _lineIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_lineIdMeta);
+    }
+    if (data.containsKey('applied_at')) {
+      context.handle(
+        _appliedAtMeta,
+        appliedAt.isAcceptableOrUnknown(data['applied_at']!, _appliedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_appliedAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  ReminderLogRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return ReminderLogRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      notificationId: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}notification_id'],
+      )!,
+      firesAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}fires_at'],
+      )!,
+      kind: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}kind'],
+      )!,
+      leadGoalId: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}lead_goal_id'],
+      ),
+      lineId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}line_id'],
+      )!,
+      appliedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}applied_at'],
+      )!,
+    );
+  }
+
+  @override
+  $ReminderLogTable createAlias(String alias) {
+    return $ReminderLogTable(attachedDatabase, alias);
+  }
+}
+
+class ReminderLogRow extends DataClass implements Insertable<ReminderLogRow> {
+  final int id;
+  final int notificationId;
+  final DateTime firesAt;
+  final String kind;
+  final int? leadGoalId;
+  final String lineId;
+  final DateTime appliedAt;
+  const ReminderLogRow({
+    required this.id,
+    required this.notificationId,
+    required this.firesAt,
+    required this.kind,
+    this.leadGoalId,
+    required this.lineId,
+    required this.appliedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['notification_id'] = Variable<int>(notificationId);
+    map['fires_at'] = Variable<DateTime>(firesAt);
+    map['kind'] = Variable<String>(kind);
+    if (!nullToAbsent || leadGoalId != null) {
+      map['lead_goal_id'] = Variable<int>(leadGoalId);
+    }
+    map['line_id'] = Variable<String>(lineId);
+    map['applied_at'] = Variable<DateTime>(appliedAt);
+    return map;
+  }
+
+  ReminderLogCompanion toCompanion(bool nullToAbsent) {
+    return ReminderLogCompanion(
+      id: Value(id),
+      notificationId: Value(notificationId),
+      firesAt: Value(firesAt),
+      kind: Value(kind),
+      leadGoalId: leadGoalId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(leadGoalId),
+      lineId: Value(lineId),
+      appliedAt: Value(appliedAt),
+    );
+  }
+
+  factory ReminderLogRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return ReminderLogRow(
+      id: serializer.fromJson<int>(json['id']),
+      notificationId: serializer.fromJson<int>(json['notificationId']),
+      firesAt: serializer.fromJson<DateTime>(json['firesAt']),
+      kind: serializer.fromJson<String>(json['kind']),
+      leadGoalId: serializer.fromJson<int?>(json['leadGoalId']),
+      lineId: serializer.fromJson<String>(json['lineId']),
+      appliedAt: serializer.fromJson<DateTime>(json['appliedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'notificationId': serializer.toJson<int>(notificationId),
+      'firesAt': serializer.toJson<DateTime>(firesAt),
+      'kind': serializer.toJson<String>(kind),
+      'leadGoalId': serializer.toJson<int?>(leadGoalId),
+      'lineId': serializer.toJson<String>(lineId),
+      'appliedAt': serializer.toJson<DateTime>(appliedAt),
+    };
+  }
+
+  ReminderLogRow copyWith({
+    int? id,
+    int? notificationId,
+    DateTime? firesAt,
+    String? kind,
+    Value<int?> leadGoalId = const Value.absent(),
+    String? lineId,
+    DateTime? appliedAt,
+  }) => ReminderLogRow(
+    id: id ?? this.id,
+    notificationId: notificationId ?? this.notificationId,
+    firesAt: firesAt ?? this.firesAt,
+    kind: kind ?? this.kind,
+    leadGoalId: leadGoalId.present ? leadGoalId.value : this.leadGoalId,
+    lineId: lineId ?? this.lineId,
+    appliedAt: appliedAt ?? this.appliedAt,
+  );
+  ReminderLogRow copyWithCompanion(ReminderLogCompanion data) {
+    return ReminderLogRow(
+      id: data.id.present ? data.id.value : this.id,
+      notificationId: data.notificationId.present
+          ? data.notificationId.value
+          : this.notificationId,
+      firesAt: data.firesAt.present ? data.firesAt.value : this.firesAt,
+      kind: data.kind.present ? data.kind.value : this.kind,
+      leadGoalId: data.leadGoalId.present
+          ? data.leadGoalId.value
+          : this.leadGoalId,
+      lineId: data.lineId.present ? data.lineId.value : this.lineId,
+      appliedAt: data.appliedAt.present ? data.appliedAt.value : this.appliedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ReminderLogRow(')
+          ..write('id: $id, ')
+          ..write('notificationId: $notificationId, ')
+          ..write('firesAt: $firesAt, ')
+          ..write('kind: $kind, ')
+          ..write('leadGoalId: $leadGoalId, ')
+          ..write('lineId: $lineId, ')
+          ..write('appliedAt: $appliedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    notificationId,
+    firesAt,
+    kind,
+    leadGoalId,
+    lineId,
+    appliedAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is ReminderLogRow &&
+          other.id == this.id &&
+          other.notificationId == this.notificationId &&
+          other.firesAt == this.firesAt &&
+          other.kind == this.kind &&
+          other.leadGoalId == this.leadGoalId &&
+          other.lineId == this.lineId &&
+          other.appliedAt == this.appliedAt);
+}
+
+class ReminderLogCompanion extends UpdateCompanion<ReminderLogRow> {
+  final Value<int> id;
+  final Value<int> notificationId;
+  final Value<DateTime> firesAt;
+  final Value<String> kind;
+  final Value<int?> leadGoalId;
+  final Value<String> lineId;
+  final Value<DateTime> appliedAt;
+  const ReminderLogCompanion({
+    this.id = const Value.absent(),
+    this.notificationId = const Value.absent(),
+    this.firesAt = const Value.absent(),
+    this.kind = const Value.absent(),
+    this.leadGoalId = const Value.absent(),
+    this.lineId = const Value.absent(),
+    this.appliedAt = const Value.absent(),
+  });
+  ReminderLogCompanion.insert({
+    this.id = const Value.absent(),
+    required int notificationId,
+    required DateTime firesAt,
+    required String kind,
+    this.leadGoalId = const Value.absent(),
+    required String lineId,
+    required DateTime appliedAt,
+  }) : notificationId = Value(notificationId),
+       firesAt = Value(firesAt),
+       kind = Value(kind),
+       lineId = Value(lineId),
+       appliedAt = Value(appliedAt);
+  static Insertable<ReminderLogRow> custom({
+    Expression<int>? id,
+    Expression<int>? notificationId,
+    Expression<DateTime>? firesAt,
+    Expression<String>? kind,
+    Expression<int>? leadGoalId,
+    Expression<String>? lineId,
+    Expression<DateTime>? appliedAt,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (notificationId != null) 'notification_id': notificationId,
+      if (firesAt != null) 'fires_at': firesAt,
+      if (kind != null) 'kind': kind,
+      if (leadGoalId != null) 'lead_goal_id': leadGoalId,
+      if (lineId != null) 'line_id': lineId,
+      if (appliedAt != null) 'applied_at': appliedAt,
+    });
+  }
+
+  ReminderLogCompanion copyWith({
+    Value<int>? id,
+    Value<int>? notificationId,
+    Value<DateTime>? firesAt,
+    Value<String>? kind,
+    Value<int?>? leadGoalId,
+    Value<String>? lineId,
+    Value<DateTime>? appliedAt,
+  }) {
+    return ReminderLogCompanion(
+      id: id ?? this.id,
+      notificationId: notificationId ?? this.notificationId,
+      firesAt: firesAt ?? this.firesAt,
+      kind: kind ?? this.kind,
+      leadGoalId: leadGoalId ?? this.leadGoalId,
+      lineId: lineId ?? this.lineId,
+      appliedAt: appliedAt ?? this.appliedAt,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (notificationId.present) {
+      map['notification_id'] = Variable<int>(notificationId.value);
+    }
+    if (firesAt.present) {
+      map['fires_at'] = Variable<DateTime>(firesAt.value);
+    }
+    if (kind.present) {
+      map['kind'] = Variable<String>(kind.value);
+    }
+    if (leadGoalId.present) {
+      map['lead_goal_id'] = Variable<int>(leadGoalId.value);
+    }
+    if (lineId.present) {
+      map['line_id'] = Variable<String>(lineId.value);
+    }
+    if (appliedAt.present) {
+      map['applied_at'] = Variable<DateTime>(appliedAt.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ReminderLogCompanion(')
+          ..write('id: $id, ')
+          ..write('notificationId: $notificationId, ')
+          ..write('firesAt: $firesAt, ')
+          ..write('kind: $kind, ')
+          ..write('leadGoalId: $leadGoalId, ')
+          ..write('lineId: $lineId, ')
+          ..write('appliedAt: $appliedAt')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
   late final $GoalsTable goals = $GoalsTable(this);
   late final $DailyLogsTable dailyLogs = $DailyLogsTable(this);
   late final $FocusSessionsTable focusSessions = $FocusSessionsTable(this);
+  late final $ReminderMutesTable reminderMutes = $ReminderMutesTable(this);
+  late final $ReminderStateTable reminderState = $ReminderStateTable(this);
+  late final $ReminderLogTable reminderLog = $ReminderLogTable(this);
   late final Index dailyLogsDate = Index(
     'daily_logs_date',
     'CREATE INDEX daily_logs_date ON daily_logs (date)',
@@ -2016,6 +3454,10 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     'focus_sessions_one_active',
     'CREATE UNIQUE INDEX focus_sessions_one_active ON focus_sessions ((state IN (\'running\', \'paused\'))) WHERE state IN (\'running\', \'paused\')',
   );
+  late final Index reminderLogFiresAt = Index(
+    'reminder_log_fires_at',
+    'CREATE INDEX reminder_log_fires_at ON reminder_log (fires_at)',
+  );
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -2024,10 +3466,24 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     goals,
     dailyLogs,
     focusSessions,
+    reminderMutes,
+    reminderState,
+    reminderLog,
     dailyLogsDate,
     focusSessionsGoalDate,
     focusSessionsOneActive,
+    reminderLogFiresAt,
   ];
+  @override
+  StreamQueryUpdateRules get streamUpdateRules => const StreamQueryUpdateRules([
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'goals',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('reminder_mutes', kind: UpdateKind.delete)],
+    ),
+  ]);
   @override
   DriftDatabaseOptions get options =>
       const DriftDatabaseOptions(storeDateTimeAsText: true);
@@ -2042,6 +3498,7 @@ typedef $$GoalsTableCreateCompanionBuilder = GoalsCompanion Function({
   required int repeatDays,
   required LocalDate startDate,
   Value<LocalDate?> historyThrough,
+  Value<bool> remindersEnabled,
   Value<int> reminderStartMinutes,
   Value<String> reminderIntensity,
   Value<DateTime?> archivedAt,
@@ -2058,6 +3515,7 @@ typedef $$GoalsTableUpdateCompanionBuilder = GoalsCompanion Function({
   Value<int> repeatDays,
   Value<LocalDate> startDate,
   Value<LocalDate?> historyThrough,
+  Value<bool> remindersEnabled,
   Value<int> reminderStartMinutes,
   Value<String> reminderIntensity,
   Value<DateTime?> archivedAt,
@@ -2101,6 +3559,24 @@ final class $$GoalsTableReferences
     ).filter((f) => f.goalId.id.sqlEquals($_itemColumn<int>('id')!));
 
     final cache = $_typedResult.readTableOrNull(_focusSessionsRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+
+  static MultiTypedResultKey<$ReminderMutesTable, List<ReminderMuteRow>>
+  _reminderMutesRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.reminderMutes,
+    aliasName: 'goals__id__reminder_mutes__goal_id',
+  );
+
+  $$ReminderMutesTableProcessedTableManager get reminderMutesRefs {
+    final manager = $$ReminderMutesTableTableManager(
+      $_db,
+      $_db.reminderMutes,
+    ).filter((f) => f.goalId.id.sqlEquals($_itemColumn<int>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_reminderMutesRefsTable($_db));
     return ProcessedTableManager(
       manager.$state.copyWith(prefetchedData: cache),
     );
@@ -2155,6 +3631,11 @@ class $$GoalsTableFilterComposer extends Composer<_$AppDatabase, $GoalsTable> {
   get historyThrough => $composableBuilder(
     column: $table.historyThrough,
     builder: (column) => ColumnWithTypeConverterFilters(column),
+  );
+
+  ColumnFilters<bool> get remindersEnabled => $composableBuilder(
+    column: $table.remindersEnabled,
+    builder: (column) => ColumnFilters(column),
   );
 
   ColumnFilters<int> get reminderStartMinutes => $composableBuilder(
@@ -2236,6 +3717,31 @@ class $$GoalsTableFilterComposer extends Composer<_$AppDatabase, $GoalsTable> {
     );
     return f(composer);
   }
+
+  Expression<bool> reminderMutesRefs(
+    Expression<bool> Function($$ReminderMutesTableFilterComposer f) f,
+  ) {
+    final $$ReminderMutesTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.reminderMutes,
+      getReferencedColumn: (t) => t.goalId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ReminderMutesTableFilterComposer(
+            $db: $db,
+            $table: $db.reminderMutes,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
 }
 
 class $$GoalsTableOrderingComposer
@@ -2284,6 +3790,11 @@ class $$GoalsTableOrderingComposer
 
   ColumnOrderings<String> get historyThrough => $composableBuilder(
     column: $table.historyThrough,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get remindersEnabled => $composableBuilder(
+    column: $table.remindersEnabled,
     builder: (column) => ColumnOrderings(column),
   );
 
@@ -2358,6 +3869,11 @@ class $$GoalsTableAnnotationComposer
         builder: (column) => column,
       );
 
+  GeneratedColumn<bool> get remindersEnabled => $composableBuilder(
+    column: $table.remindersEnabled,
+    builder: (column) => column,
+  );
+
   GeneratedColumn<int> get reminderStartMinutes => $composableBuilder(
     column: $table.reminderStartMinutes,
     builder: (column) => column,
@@ -2431,6 +3947,31 @@ class $$GoalsTableAnnotationComposer
     );
     return f(composer);
   }
+
+  Expression<T> reminderMutesRefs<T extends Object>(
+    Expression<T> Function($$ReminderMutesTableAnnotationComposer a) f,
+  ) {
+    final $$ReminderMutesTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.reminderMutes,
+      getReferencedColumn: (t) => t.goalId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ReminderMutesTableAnnotationComposer(
+            $db: $db,
+            $table: $db.reminderMutes,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
 }
 
 class $$GoalsTableTableManager
@@ -2446,7 +3987,11 @@ class $$GoalsTableTableManager
           $$GoalsTableUpdateCompanionBuilder,
           (GoalRow, $$GoalsTableReferences),
           GoalRow,
-          PrefetchHooks Function({bool dailyLogsRefs, bool focusSessionsRefs})
+          PrefetchHooks Function({
+            bool dailyLogsRefs,
+            bool focusSessionsRefs,
+            bool reminderMutesRefs,
+          })
         > {
   $$GoalsTableTableManager(_$AppDatabase db, $GoalsTable table)
     : super(
@@ -2469,6 +4014,7 @@ class $$GoalsTableTableManager
                 Value<int> repeatDays = const Value.absent(),
                 Value<LocalDate> startDate = const Value.absent(),
                 Value<LocalDate?> historyThrough = const Value.absent(),
+                Value<bool> remindersEnabled = const Value.absent(),
                 Value<int> reminderStartMinutes = const Value.absent(),
                 Value<String> reminderIntensity = const Value.absent(),
                 Value<DateTime?> archivedAt = const Value.absent(),
@@ -2484,6 +4030,7 @@ class $$GoalsTableTableManager
                 repeatDays: repeatDays,
                 startDate: startDate,
                 historyThrough: historyThrough,
+                remindersEnabled: remindersEnabled,
                 reminderStartMinutes: reminderStartMinutes,
                 reminderIntensity: reminderIntensity,
                 archivedAt: archivedAt,
@@ -2501,6 +4048,7 @@ class $$GoalsTableTableManager
                 required int repeatDays,
                 required LocalDate startDate,
                 Value<LocalDate?> historyThrough = const Value.absent(),
+                Value<bool> remindersEnabled = const Value.absent(),
                 Value<int> reminderStartMinutes = const Value.absent(),
                 Value<String> reminderIntensity = const Value.absent(),
                 Value<DateTime?> archivedAt = const Value.absent(),
@@ -2516,6 +4064,7 @@ class $$GoalsTableTableManager
                 repeatDays: repeatDays,
                 startDate: startDate,
                 historyThrough: historyThrough,
+                remindersEnabled: remindersEnabled,
                 reminderStartMinutes: reminderStartMinutes,
                 reminderIntensity: reminderIntensity,
                 archivedAt: archivedAt,
@@ -2532,12 +4081,17 @@ class $$GoalsTableTableManager
               )
               .toList(),
           prefetchHooksCallback:
-              ({dailyLogsRefs = false, focusSessionsRefs = false}) {
+              ({
+                dailyLogsRefs = false,
+                focusSessionsRefs = false,
+                reminderMutesRefs = false,
+              }) {
                 return PrefetchHooks(
                   db: db,
                   explicitlyWatchedTables: [
                     if (dailyLogsRefs) db.dailyLogs,
                     if (focusSessionsRefs) db.focusSessions,
+                    if (reminderMutesRefs) db.reminderMutes,
                   ],
                   addJoins: null,
                   getPrefetchedDataCallback: (items) async {
@@ -2582,6 +4136,26 @@ class $$GoalsTableTableManager
                           referencedColumn: 'goal_id',
                           typedResults: items,
                         ),
+                      if (reminderMutesRefs)
+                        await $_getPrefetchedDataByColumns<
+                          GoalRow,
+                          $GoalsTable,
+                          ReminderMuteRow,
+                          $ReminderMutesTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$GoalsTableReferences
+                              ._reminderMutesRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$GoalsTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).reminderMutesRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'goal_id',
+                          typedResults: items,
+                        ),
                     ];
                   },
                 );
@@ -2602,7 +4176,11 @@ typedef $$GoalsTableProcessedTableManager =
       $$GoalsTableUpdateCompanionBuilder,
       (GoalRow, $$GoalsTableReferences),
       GoalRow,
-      PrefetchHooks Function({bool dailyLogsRefs, bool focusSessionsRefs})
+      PrefetchHooks Function({
+        bool dailyLogsRefs,
+        bool focusSessionsRefs,
+        bool reminderMutesRefs,
+      })
     >;
 typedef $$DailyLogsTableCreateCompanionBuilder = DailyLogsCompanion Function({
   Value<int> id,
@@ -3393,6 +4971,850 @@ typedef $$FocusSessionsTableProcessedTableManager =
       FocusSessionRow,
       PrefetchHooks Function({bool goalId})
     >;
+typedef $$ReminderMutesTableCreateCompanionBuilder =
+    ReminderMutesCompanion Function({
+      required int goalId,
+      required LocalDate date,
+      required DateTime createdAt,
+      Value<int> rowid,
+    });
+typedef $$ReminderMutesTableUpdateCompanionBuilder =
+    ReminderMutesCompanion Function({
+      Value<int> goalId,
+      Value<LocalDate> date,
+      Value<DateTime> createdAt,
+      Value<int> rowid,
+    });
+
+final class $$ReminderMutesTableReferences
+    extends
+        BaseReferences<_$AppDatabase, $ReminderMutesTable, ReminderMuteRow> {
+  $$ReminderMutesTableReferences(
+    super.$_db,
+    super.$_table,
+    super.$_typedResult,
+  );
+
+  static $GoalsTable _goalIdTable(_$AppDatabase db) =>
+      db.goals.createAlias('reminder_mutes__goal_id__goals__id');
+
+  $$GoalsTableProcessedTableManager get goalId {
+    final $_column = $_itemColumn<int>('goal_id')!;
+
+    final manager = $$GoalsTableTableManager(
+      $_db,
+      $_db.goals,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_goalIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$ReminderMutesTableFilterComposer
+    extends Composer<_$AppDatabase, $ReminderMutesTable> {
+  $$ReminderMutesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnWithTypeConverterFilters<LocalDate, LocalDate, String> get date =>
+      $composableBuilder(
+        column: $table.date,
+        builder: (column) => ColumnWithTypeConverterFilters(column),
+      );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$GoalsTableFilterComposer get goalId {
+    final $$GoalsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.goalId,
+      referencedTable: $db.goals,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$GoalsTableFilterComposer(
+            $db: $db,
+            $table: $db.goals,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$ReminderMutesTableOrderingComposer
+    extends Composer<_$AppDatabase, $ReminderMutesTable> {
+  $$ReminderMutesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get date => $composableBuilder(
+    column: $table.date,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$GoalsTableOrderingComposer get goalId {
+    final $$GoalsTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.goalId,
+      referencedTable: $db.goals,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$GoalsTableOrderingComposer(
+            $db: $db,
+            $table: $db.goals,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$ReminderMutesTableAnnotationComposer
+    extends Composer<_$AppDatabase, $ReminderMutesTable> {
+  $$ReminderMutesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumnWithTypeConverter<LocalDate, String> get date =>
+      $composableBuilder(column: $table.date, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  $$GoalsTableAnnotationComposer get goalId {
+    final $$GoalsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.goalId,
+      referencedTable: $db.goals,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$GoalsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.goals,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$ReminderMutesTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $ReminderMutesTable,
+          ReminderMuteRow,
+          $$ReminderMutesTableFilterComposer,
+          $$ReminderMutesTableOrderingComposer,
+          $$ReminderMutesTableAnnotationComposer,
+          $$ReminderMutesTableCreateCompanionBuilder,
+          $$ReminderMutesTableUpdateCompanionBuilder,
+          (ReminderMuteRow, $$ReminderMutesTableReferences),
+          ReminderMuteRow,
+          PrefetchHooks Function({bool goalId})
+        > {
+  $$ReminderMutesTableTableManager(_$AppDatabase db, $ReminderMutesTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$ReminderMutesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$ReminderMutesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$ReminderMutesTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> goalId = const Value.absent(),
+                Value<LocalDate> date = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => ReminderMutesCompanion(
+                goalId: goalId,
+                date: date,
+                createdAt: createdAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required int goalId,
+                required LocalDate date,
+                required DateTime createdAt,
+                Value<int> rowid = const Value.absent(),
+              }) => ReminderMutesCompanion.insert(
+                goalId: goalId,
+                date: date,
+                createdAt: createdAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$ReminderMutesTable, ReminderMuteRow>(table),
+                  $$ReminderMutesTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({goalId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (goalId) {
+                      state = state.withJoin(
+                        currentTable: table,
+                        currentColumn: table.goalId,
+                        referencedTable: $$ReminderMutesTableReferences
+                            ._goalIdTable(db),
+                        referencedColumn: $$ReminderMutesTableReferences
+                            ._goalIdTable(db)
+                            .id,
+                      ) as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$ReminderMutesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $ReminderMutesTable,
+      ReminderMuteRow,
+      $$ReminderMutesTableFilterComposer,
+      $$ReminderMutesTableOrderingComposer,
+      $$ReminderMutesTableAnnotationComposer,
+      $$ReminderMutesTableCreateCompanionBuilder,
+      $$ReminderMutesTableUpdateCompanionBuilder,
+      (ReminderMuteRow, $$ReminderMutesTableReferences),
+      ReminderMuteRow,
+      PrefetchHooks Function({bool goalId})
+    >;
+typedef $$ReminderStateTableCreateCompanionBuilder =
+    ReminderStateCompanion Function({
+      Value<int> id,
+      Value<bool> masterEnabled,
+      Value<int> quietStart,
+      Value<int> quietEnd,
+      Value<DateTime?> snoozedUntil,
+      Value<String?> localeTag,
+      Value<bool> fastIntervals,
+      Value<DateTime?> lastPlannedAt,
+      Value<String?> lastAction,
+      Value<DateTime?> lastActionAt,
+    });
+typedef $$ReminderStateTableUpdateCompanionBuilder =
+    ReminderStateCompanion Function({
+      Value<int> id,
+      Value<bool> masterEnabled,
+      Value<int> quietStart,
+      Value<int> quietEnd,
+      Value<DateTime?> snoozedUntil,
+      Value<String?> localeTag,
+      Value<bool> fastIntervals,
+      Value<DateTime?> lastPlannedAt,
+      Value<String?> lastAction,
+      Value<DateTime?> lastActionAt,
+    });
+
+class $$ReminderStateTableFilterComposer
+    extends Composer<_$AppDatabase, $ReminderStateTable> {
+  $$ReminderStateTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get masterEnabled => $composableBuilder(
+    column: $table.masterEnabled,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get quietStart => $composableBuilder(
+    column: $table.quietStart,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get quietEnd => $composableBuilder(
+    column: $table.quietEnd,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get snoozedUntil => $composableBuilder(
+    column: $table.snoozedUntil,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get localeTag => $composableBuilder(
+    column: $table.localeTag,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get fastIntervals => $composableBuilder(
+    column: $table.fastIntervals,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get lastPlannedAt => $composableBuilder(
+    column: $table.lastPlannedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get lastAction => $composableBuilder(
+    column: $table.lastAction,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get lastActionAt => $composableBuilder(
+    column: $table.lastActionAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$ReminderStateTableOrderingComposer
+    extends Composer<_$AppDatabase, $ReminderStateTable> {
+  $$ReminderStateTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get masterEnabled => $composableBuilder(
+    column: $table.masterEnabled,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get quietStart => $composableBuilder(
+    column: $table.quietStart,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get quietEnd => $composableBuilder(
+    column: $table.quietEnd,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get snoozedUntil => $composableBuilder(
+    column: $table.snoozedUntil,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get localeTag => $composableBuilder(
+    column: $table.localeTag,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get fastIntervals => $composableBuilder(
+    column: $table.fastIntervals,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get lastPlannedAt => $composableBuilder(
+    column: $table.lastPlannedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get lastAction => $composableBuilder(
+    column: $table.lastAction,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get lastActionAt => $composableBuilder(
+    column: $table.lastActionAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$ReminderStateTableAnnotationComposer
+    extends Composer<_$AppDatabase, $ReminderStateTable> {
+  $$ReminderStateTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<bool> get masterEnabled => $composableBuilder(
+    column: $table.masterEnabled,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get quietStart => $composableBuilder(
+    column: $table.quietStart,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get quietEnd =>
+      $composableBuilder(column: $table.quietEnd, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get snoozedUntil => $composableBuilder(
+    column: $table.snoozedUntil,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get localeTag =>
+      $composableBuilder(column: $table.localeTag, builder: (column) => column);
+
+  GeneratedColumn<bool> get fastIntervals => $composableBuilder(
+    column: $table.fastIntervals,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get lastPlannedAt => $composableBuilder(
+    column: $table.lastPlannedAt,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get lastAction => $composableBuilder(
+    column: $table.lastAction,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get lastActionAt => $composableBuilder(
+    column: $table.lastActionAt,
+    builder: (column) => column,
+  );
+}
+
+class $$ReminderStateTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $ReminderStateTable,
+          ReminderStateRow,
+          $$ReminderStateTableFilterComposer,
+          $$ReminderStateTableOrderingComposer,
+          $$ReminderStateTableAnnotationComposer,
+          $$ReminderStateTableCreateCompanionBuilder,
+          $$ReminderStateTableUpdateCompanionBuilder,
+          (
+            ReminderStateRow,
+            BaseReferences<
+              _$AppDatabase,
+              $ReminderStateTable,
+              ReminderStateRow
+            >,
+          ),
+          ReminderStateRow,
+          PrefetchHooks Function()
+        > {
+  $$ReminderStateTableTableManager(_$AppDatabase db, $ReminderStateTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$ReminderStateTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$ReminderStateTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$ReminderStateTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<bool> masterEnabled = const Value.absent(),
+                Value<int> quietStart = const Value.absent(),
+                Value<int> quietEnd = const Value.absent(),
+                Value<DateTime?> snoozedUntil = const Value.absent(),
+                Value<String?> localeTag = const Value.absent(),
+                Value<bool> fastIntervals = const Value.absent(),
+                Value<DateTime?> lastPlannedAt = const Value.absent(),
+                Value<String?> lastAction = const Value.absent(),
+                Value<DateTime?> lastActionAt = const Value.absent(),
+              }) => ReminderStateCompanion(
+                id: id,
+                masterEnabled: masterEnabled,
+                quietStart: quietStart,
+                quietEnd: quietEnd,
+                snoozedUntil: snoozedUntil,
+                localeTag: localeTag,
+                fastIntervals: fastIntervals,
+                lastPlannedAt: lastPlannedAt,
+                lastAction: lastAction,
+                lastActionAt: lastActionAt,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<bool> masterEnabled = const Value.absent(),
+                Value<int> quietStart = const Value.absent(),
+                Value<int> quietEnd = const Value.absent(),
+                Value<DateTime?> snoozedUntil = const Value.absent(),
+                Value<String?> localeTag = const Value.absent(),
+                Value<bool> fastIntervals = const Value.absent(),
+                Value<DateTime?> lastPlannedAt = const Value.absent(),
+                Value<String?> lastAction = const Value.absent(),
+                Value<DateTime?> lastActionAt = const Value.absent(),
+              }) => ReminderStateCompanion.insert(
+                id: id,
+                masterEnabled: masterEnabled,
+                quietStart: quietStart,
+                quietEnd: quietEnd,
+                snoozedUntil: snoozedUntil,
+                localeTag: localeTag,
+                fastIntervals: fastIntervals,
+                lastPlannedAt: lastPlannedAt,
+                lastAction: lastAction,
+                lastActionAt: lastActionAt,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$ReminderStateTable, ReminderStateRow>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $ReminderStateTable,
+                    ReminderStateRow
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$ReminderStateTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $ReminderStateTable,
+      ReminderStateRow,
+      $$ReminderStateTableFilterComposer,
+      $$ReminderStateTableOrderingComposer,
+      $$ReminderStateTableAnnotationComposer,
+      $$ReminderStateTableCreateCompanionBuilder,
+      $$ReminderStateTableUpdateCompanionBuilder,
+      (
+        ReminderStateRow,
+        BaseReferences<_$AppDatabase, $ReminderStateTable, ReminderStateRow>,
+      ),
+      ReminderStateRow,
+      PrefetchHooks Function()
+    >;
+typedef $$ReminderLogTableCreateCompanionBuilder =
+    ReminderLogCompanion Function({
+      Value<int> id,
+      required int notificationId,
+      required DateTime firesAt,
+      required String kind,
+      Value<int?> leadGoalId,
+      required String lineId,
+      required DateTime appliedAt,
+    });
+typedef $$ReminderLogTableUpdateCompanionBuilder =
+    ReminderLogCompanion Function({
+      Value<int> id,
+      Value<int> notificationId,
+      Value<DateTime> firesAt,
+      Value<String> kind,
+      Value<int?> leadGoalId,
+      Value<String> lineId,
+      Value<DateTime> appliedAt,
+    });
+
+class $$ReminderLogTableFilterComposer
+    extends Composer<_$AppDatabase, $ReminderLogTable> {
+  $$ReminderLogTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get notificationId => $composableBuilder(
+    column: $table.notificationId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get firesAt => $composableBuilder(
+    column: $table.firesAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get kind => $composableBuilder(
+    column: $table.kind,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get leadGoalId => $composableBuilder(
+    column: $table.leadGoalId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get lineId => $composableBuilder(
+    column: $table.lineId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get appliedAt => $composableBuilder(
+    column: $table.appliedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$ReminderLogTableOrderingComposer
+    extends Composer<_$AppDatabase, $ReminderLogTable> {
+  $$ReminderLogTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get notificationId => $composableBuilder(
+    column: $table.notificationId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get firesAt => $composableBuilder(
+    column: $table.firesAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get kind => $composableBuilder(
+    column: $table.kind,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get leadGoalId => $composableBuilder(
+    column: $table.leadGoalId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get lineId => $composableBuilder(
+    column: $table.lineId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get appliedAt => $composableBuilder(
+    column: $table.appliedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$ReminderLogTableAnnotationComposer
+    extends Composer<_$AppDatabase, $ReminderLogTable> {
+  $$ReminderLogTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<int> get notificationId => $composableBuilder(
+    column: $table.notificationId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get firesAt =>
+      $composableBuilder(column: $table.firesAt, builder: (column) => column);
+
+  GeneratedColumn<String> get kind =>
+      $composableBuilder(column: $table.kind, builder: (column) => column);
+
+  GeneratedColumn<int> get leadGoalId => $composableBuilder(
+    column: $table.leadGoalId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get lineId =>
+      $composableBuilder(column: $table.lineId, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get appliedAt =>
+      $composableBuilder(column: $table.appliedAt, builder: (column) => column);
+}
+
+class $$ReminderLogTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $ReminderLogTable,
+          ReminderLogRow,
+          $$ReminderLogTableFilterComposer,
+          $$ReminderLogTableOrderingComposer,
+          $$ReminderLogTableAnnotationComposer,
+          $$ReminderLogTableCreateCompanionBuilder,
+          $$ReminderLogTableUpdateCompanionBuilder,
+          (
+            ReminderLogRow,
+            BaseReferences<_$AppDatabase, $ReminderLogTable, ReminderLogRow>,
+          ),
+          ReminderLogRow,
+          PrefetchHooks Function()
+        > {
+  $$ReminderLogTableTableManager(_$AppDatabase db, $ReminderLogTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$ReminderLogTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$ReminderLogTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$ReminderLogTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<int> notificationId = const Value.absent(),
+                Value<DateTime> firesAt = const Value.absent(),
+                Value<String> kind = const Value.absent(),
+                Value<int?> leadGoalId = const Value.absent(),
+                Value<String> lineId = const Value.absent(),
+                Value<DateTime> appliedAt = const Value.absent(),
+              }) => ReminderLogCompanion(
+                id: id,
+                notificationId: notificationId,
+                firesAt: firesAt,
+                kind: kind,
+                leadGoalId: leadGoalId,
+                lineId: lineId,
+                appliedAt: appliedAt,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required int notificationId,
+                required DateTime firesAt,
+                required String kind,
+                Value<int?> leadGoalId = const Value.absent(),
+                required String lineId,
+                required DateTime appliedAt,
+              }) => ReminderLogCompanion.insert(
+                id: id,
+                notificationId: notificationId,
+                firesAt: firesAt,
+                kind: kind,
+                leadGoalId: leadGoalId,
+                lineId: lineId,
+                appliedAt: appliedAt,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$ReminderLogTable, ReminderLogRow>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $ReminderLogTable,
+                    ReminderLogRow
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$ReminderLogTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $ReminderLogTable,
+      ReminderLogRow,
+      $$ReminderLogTableFilterComposer,
+      $$ReminderLogTableOrderingComposer,
+      $$ReminderLogTableAnnotationComposer,
+      $$ReminderLogTableCreateCompanionBuilder,
+      $$ReminderLogTableUpdateCompanionBuilder,
+      (
+        ReminderLogRow,
+        BaseReferences<_$AppDatabase, $ReminderLogTable, ReminderLogRow>,
+      ),
+      ReminderLogRow,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -3403,4 +5825,10 @@ class $AppDatabaseManager {
       $$DailyLogsTableTableManager(_db, _db.dailyLogs);
   $$FocusSessionsTableTableManager get focusSessions =>
       $$FocusSessionsTableTableManager(_db, _db.focusSessions);
+  $$ReminderMutesTableTableManager get reminderMutes =>
+      $$ReminderMutesTableTableManager(_db, _db.reminderMutes);
+  $$ReminderStateTableTableManager get reminderState =>
+      $$ReminderStateTableTableManager(_db, _db.reminderState);
+  $$ReminderLogTableTableManager get reminderLog =>
+      $$ReminderLogTableTableManager(_db, _db.reminderLog);
 }

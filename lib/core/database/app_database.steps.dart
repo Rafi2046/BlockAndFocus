@@ -407,8 +407,411 @@ i1.GeneratedColumn<String> _column_26(String aliasedName) =>
       type: i1.DriftSqlType.string,
       $customConstraints: 'NULL',
     );
+
+final class Schema3 extends i0.VersionedSchema {
+  Schema3({required super.database}) : super(version: 3);
+  @override
+  late final List<i1.DatabaseSchemaEntity> entities = [
+    goals,
+    dailyLogs,
+    focusSessions,
+    reminderMutes,
+    reminderState,
+    reminderLog,
+    dailyLogsDate,
+    focusSessionsGoalDate,
+    focusSessionsOneActive,
+    reminderLogFiresAt,
+  ];
+  late final Shape3 goals = Shape3(
+    source: i0.VersionedTable(
+      entityName: 'goals',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: [],
+      columns: [
+        _column_0,
+        _column_1,
+        _column_2,
+        _column_3,
+        _column_4,
+        _column_5,
+        _column_6,
+        _column_7,
+        _column_27,
+        _column_8,
+        _column_9,
+        _column_10,
+        _column_11,
+        _column_12,
+        _column_13,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape1 dailyLogs = Shape1(
+    source: i0.VersionedTable(
+      entityName: 'daily_logs',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['UNIQUE (goal_id, date)'],
+      columns: [
+        _column_0,
+        _column_14,
+        _column_15,
+        _column_4,
+        _column_16,
+        _column_17,
+        _column_18,
+        _column_19,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape2 focusSessions = Shape2(
+    source: i0.VersionedTable(
+      entityName: 'focus_sessions',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: [
+        'CHECK (accumulated_seconds <= planned_seconds)',
+        'CHECK ((state = \'running\') = (last_resumed_at IS NOT NULL))',
+        'CHECK ((state = \'paused\') = (paused_at IS NOT NULL))',
+        'CHECK ((state IN (\'completed\', \'ended\')) = (ended_at IS NOT NULL))',
+      ],
+      columns: [
+        _column_0,
+        _column_14,
+        _column_15,
+        _column_20,
+        _column_21,
+        _column_22,
+        _column_23,
+        _column_24,
+        _column_25,
+        _column_26,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape4 reminderMutes = Shape4(
+    source: i0.VersionedTable(
+      entityName: 'reminder_mutes',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY (goal_id, date)'],
+      columns: [_column_28, _column_15, _column_12],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape5 reminderState = Shape5(
+    source: i0.VersionedTable(
+      entityName: 'reminder_state',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY (id)'],
+      columns: [
+        _column_29,
+        _column_30,
+        _column_31,
+        _column_32,
+        _column_33,
+        _column_34,
+        _column_35,
+        _column_36,
+        _column_37,
+        _column_38,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape6 reminderLog = Shape6(
+    source: i0.VersionedTable(
+      entityName: 'reminder_log',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: [],
+      columns: [
+        _column_0,
+        _column_39,
+        _column_40,
+        _column_41,
+        _column_42,
+        _column_43,
+        _column_44,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  final i1.Index dailyLogsDate = i1.Index(
+    'daily_logs_date',
+    'CREATE INDEX daily_logs_date ON daily_logs (date)',
+  );
+  final i1.Index focusSessionsGoalDate = i1.Index(
+    'focus_sessions_goal_date',
+    'CREATE INDEX focus_sessions_goal_date ON focus_sessions (goal_id, date)',
+  );
+  final i1.Index focusSessionsOneActive = i1.Index(
+    'focus_sessions_one_active',
+    'CREATE UNIQUE INDEX focus_sessions_one_active ON focus_sessions ((state IN (\'running\', \'paused\'))) WHERE state IN (\'running\', \'paused\')',
+  );
+  final i1.Index reminderLogFiresAt = i1.Index(
+    'reminder_log_fires_at',
+    'CREATE INDEX reminder_log_fires_at ON reminder_log (fires_at)',
+  );
+}
+
+class Shape3 extends i0.VersionedTable {
+  Shape3({required super.source, required super.alias}) : super.aliased();
+  i1.GeneratedColumn<int> get id =>
+      columnsByName['id']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<String> get title =>
+      columnsByName['title']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get iconKey =>
+      columnsByName['icon_key']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get colorKey =>
+      columnsByName['color_key']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<int> get targetMinutes =>
+      columnsByName['target_minutes']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get repeatDays =>
+      columnsByName['repeat_days']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<String> get startDate =>
+      columnsByName['start_date']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get historyThrough =>
+      columnsByName['history_through']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<int> get remindersEnabled =>
+      columnsByName['reminders_enabled']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get reminderStartMinutes =>
+      columnsByName['reminder_start_minutes']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<String> get reminderIntensity =>
+      columnsByName['reminder_intensity']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get archivedAt =>
+      columnsByName['archived_at']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get deletedAt =>
+      columnsByName['deleted_at']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get createdAt =>
+      columnsByName['created_at']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get updatedAt =>
+      columnsByName['updated_at']! as i1.GeneratedColumn<String>;
+}
+
+i1.GeneratedColumn<int> _column_27(String aliasedName) =>
+    i1.GeneratedColumn<int>(
+      'reminders_enabled',
+      aliasedName,
+      false,
+      type: i1.DriftSqlType.int,
+      $customConstraints:
+          'NOT NULL DEFAULT 1 CHECK (reminders_enabled IN (0, 1))',
+      defaultValue: const i1.CustomExpression('1'),
+    );
+
+class Shape4 extends i0.VersionedTable {
+  Shape4({required super.source, required super.alias}) : super.aliased();
+  i1.GeneratedColumn<int> get goalId =>
+      columnsByName['goal_id']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<String> get date =>
+      columnsByName['date']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get createdAt =>
+      columnsByName['created_at']! as i1.GeneratedColumn<String>;
+}
+
+i1.GeneratedColumn<int> _column_28(String aliasedName) =>
+    i1.GeneratedColumn<int>(
+      'goal_id',
+      aliasedName,
+      false,
+      type: i1.DriftSqlType.int,
+      $customConstraints: 'NOT NULL REFERENCES goals(id) ON DELETE CASCADE',
+    );
+
+class Shape5 extends i0.VersionedTable {
+  Shape5({required super.source, required super.alias}) : super.aliased();
+  i1.GeneratedColumn<int> get id =>
+      columnsByName['id']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get masterEnabled =>
+      columnsByName['master_enabled']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get quietStart =>
+      columnsByName['quiet_start']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get quietEnd =>
+      columnsByName['quiet_end']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<String> get snoozedUntil =>
+      columnsByName['snoozed_until']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get localeTag =>
+      columnsByName['locale_tag']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<int> get fastIntervals =>
+      columnsByName['fast_intervals']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<String> get lastPlannedAt =>
+      columnsByName['last_planned_at']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get lastAction =>
+      columnsByName['last_action']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get lastActionAt =>
+      columnsByName['last_action_at']! as i1.GeneratedColumn<String>;
+}
+
+i1.GeneratedColumn<int> _column_29(String aliasedName) =>
+    i1.GeneratedColumn<int>(
+      'id',
+      aliasedName,
+      false,
+      type: i1.DriftSqlType.int,
+      $customConstraints: 'NOT NULL DEFAULT 1 CHECK (id = 1)',
+      defaultValue: const i1.CustomExpression('1'),
+    );
+i1.GeneratedColumn<int> _column_30(String aliasedName) =>
+    i1.GeneratedColumn<int>(
+      'master_enabled',
+      aliasedName,
+      false,
+      type: i1.DriftSqlType.int,
+      $customConstraints: 'NOT NULL DEFAULT 1 CHECK (master_enabled IN (0, 1))',
+      defaultValue: const i1.CustomExpression('1'),
+    );
+i1.GeneratedColumn<int> _column_31(String aliasedName) =>
+    i1.GeneratedColumn<int>(
+      'quiet_start',
+      aliasedName,
+      false,
+      type: i1.DriftSqlType.int,
+      $customConstraints:
+          'NOT NULL DEFAULT 1350 CHECK (quiet_start BETWEEN 0 AND 1439)',
+      defaultValue: const i1.CustomExpression('1350'),
+    );
+i1.GeneratedColumn<int> _column_32(String aliasedName) =>
+    i1.GeneratedColumn<int>(
+      'quiet_end',
+      aliasedName,
+      false,
+      type: i1.DriftSqlType.int,
+      $customConstraints:
+          'NOT NULL DEFAULT 420 CHECK (quiet_end BETWEEN 0 AND 1439)',
+      defaultValue: const i1.CustomExpression('420'),
+    );
+i1.GeneratedColumn<String> _column_33(String aliasedName) =>
+    i1.GeneratedColumn<String>(
+      'snoozed_until',
+      aliasedName,
+      true,
+      type: i1.DriftSqlType.string,
+      $customConstraints: 'NULL',
+    );
+i1.GeneratedColumn<String> _column_34(String aliasedName) =>
+    i1.GeneratedColumn<String>(
+      'locale_tag',
+      aliasedName,
+      true,
+      type: i1.DriftSqlType.string,
+      $customConstraints: 'NULL',
+    );
+i1.GeneratedColumn<int> _column_35(String aliasedName) =>
+    i1.GeneratedColumn<int>(
+      'fast_intervals',
+      aliasedName,
+      false,
+      type: i1.DriftSqlType.int,
+      $customConstraints: 'NOT NULL DEFAULT 0 CHECK (fast_intervals IN (0, 1))',
+      defaultValue: const i1.CustomExpression('0'),
+    );
+i1.GeneratedColumn<String> _column_36(String aliasedName) =>
+    i1.GeneratedColumn<String>(
+      'last_planned_at',
+      aliasedName,
+      true,
+      type: i1.DriftSqlType.string,
+      $customConstraints: 'NULL',
+    );
+i1.GeneratedColumn<String> _column_37(String aliasedName) =>
+    i1.GeneratedColumn<String>(
+      'last_action',
+      aliasedName,
+      true,
+      type: i1.DriftSqlType.string,
+      $customConstraints: 'NULL',
+    );
+i1.GeneratedColumn<String> _column_38(String aliasedName) =>
+    i1.GeneratedColumn<String>(
+      'last_action_at',
+      aliasedName,
+      true,
+      type: i1.DriftSqlType.string,
+      $customConstraints: 'NULL',
+    );
+
+class Shape6 extends i0.VersionedTable {
+  Shape6({required super.source, required super.alias}) : super.aliased();
+  i1.GeneratedColumn<int> get id =>
+      columnsByName['id']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get notificationId =>
+      columnsByName['notification_id']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<String> get firesAt =>
+      columnsByName['fires_at']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get kind =>
+      columnsByName['kind']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<int> get leadGoalId =>
+      columnsByName['lead_goal_id']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<String> get lineId =>
+      columnsByName['line_id']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get appliedAt =>
+      columnsByName['applied_at']! as i1.GeneratedColumn<String>;
+}
+
+i1.GeneratedColumn<int> _column_39(String aliasedName) =>
+    i1.GeneratedColumn<int>(
+      'notification_id',
+      aliasedName,
+      false,
+      type: i1.DriftSqlType.int,
+      $customConstraints: 'NOT NULL',
+    );
+i1.GeneratedColumn<String> _column_40(String aliasedName) =>
+    i1.GeneratedColumn<String>(
+      'fires_at',
+      aliasedName,
+      false,
+      type: i1.DriftSqlType.string,
+      $customConstraints: 'NOT NULL',
+    );
+i1.GeneratedColumn<String> _column_41(String aliasedName) =>
+    i1.GeneratedColumn<String>(
+      'kind',
+      aliasedName,
+      false,
+      type: i1.DriftSqlType.string,
+      $customConstraints: 'NOT NULL',
+    );
+i1.GeneratedColumn<int> _column_42(String aliasedName) =>
+    i1.GeneratedColumn<int>(
+      'lead_goal_id',
+      aliasedName,
+      true,
+      type: i1.DriftSqlType.int,
+      $customConstraints: 'NULL',
+    );
+i1.GeneratedColumn<String> _column_43(String aliasedName) =>
+    i1.GeneratedColumn<String>(
+      'line_id',
+      aliasedName,
+      false,
+      type: i1.DriftSqlType.string,
+      $customConstraints: 'NOT NULL',
+    );
+i1.GeneratedColumn<String> _column_44(String aliasedName) =>
+    i1.GeneratedColumn<String>(
+      'applied_at',
+      aliasedName,
+      false,
+      type: i1.DriftSqlType.string,
+      $customConstraints: 'NOT NULL',
+    );
 i0.MigrationStepWithVersion migrationSteps({
   required Future<void> Function(i1.Migrator m, Schema2 schema) from1To2,
+  required Future<void> Function(i1.Migrator m, Schema3 schema) from2To3,
 }) {
   return (currentVersion, database) async {
     switch (currentVersion) {
@@ -417,6 +820,11 @@ i0.MigrationStepWithVersion migrationSteps({
         final migrator = i1.Migrator(database, schema);
         await from1To2(migrator, schema);
         return 2;
+      case 2:
+        final schema = Schema3(database: database);
+        final migrator = i1.Migrator(database, schema);
+        await from2To3(migrator, schema);
+        return 3;
       default:
         throw ArgumentError.value('Unknown migration from $currentVersion');
     }
@@ -425,6 +833,7 @@ i0.MigrationStepWithVersion migrationSteps({
 
 i1.OnUpgrade stepByStep({
   required Future<void> Function(i1.Migrator m, Schema2 schema) from1To2,
+  required Future<void> Function(i1.Migrator m, Schema3 schema) from2To3,
 }) => i0.VersionedSchema.stepByStepHelper(
-  step: migrationSteps(from1To2: from1To2),
+  step: migrationSteps(from1To2: from1To2, from2To3: from2To3),
 );

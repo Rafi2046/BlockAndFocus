@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'goal.dart';
 import 'goal_color.dart';
 import 'goal_icon.dart';
+import 'goal_reminder.dart';
 import 'weekday_set.dart';
 
 /// Fields the editor validates, in on-screen order.
@@ -21,6 +22,7 @@ final class GoalDraft {
     required this.color,
     required this.targetMinutes,
     required this.repeatDays,
+    this.reminder = GoalReminder.standard,
   });
 
   factory GoalDraft.fromGoal(Goal goal) => GoalDraft(
@@ -29,6 +31,7 @@ final class GoalDraft {
     color: goal.color,
     targetMinutes: goal.targetMinutes,
     repeatDays: goal.repeatDays,
+    reminder: goal.reminder,
   );
 
   static const GoalDraft blank = GoalDraft(
@@ -52,6 +55,7 @@ final class GoalDraft {
   /// Null while the custom minutes field is empty or not a number.
   final int? targetMinutes;
   final WeekdaySet repeatDays;
+  final GoalReminder reminder;
 
   String get trimmedTitle => title.trim();
 
@@ -78,6 +82,7 @@ final class GoalDraft {
     GoalColor? color,
     int? Function()? targetMinutes,
     WeekdaySet? repeatDays,
+    GoalReminder? reminder,
   }) {
     return GoalDraft(
       title: title ?? this.title,
@@ -87,6 +92,7 @@ final class GoalDraft {
           ? targetMinutes()
           : this.targetMinutes,
       repeatDays: repeatDays ?? this.repeatDays,
+      reminder: reminder ?? this.reminder,
     );
   }
 
@@ -97,9 +103,10 @@ final class GoalDraft {
       other.icon == icon &&
       other.color == color &&
       other.targetMinutes == targetMinutes &&
-      other.repeatDays == repeatDays;
+      other.repeatDays == repeatDays &&
+      other.reminder == reminder;
 
   @override
   int get hashCode =>
-      Object.hash(title, icon, color, targetMinutes, repeatDays);
+      Object.hash(title, icon, color, targetMinutes, repeatDays, reminder);
 }

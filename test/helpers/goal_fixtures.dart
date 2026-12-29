@@ -3,7 +3,7 @@ import 'package:goal_app/features/goals/domain/daily_log.dart';
 import 'package:goal_app/features/goals/domain/goal.dart';
 import 'package:goal_app/features/goals/domain/goal_color.dart';
 import 'package:goal_app/features/goals/domain/goal_icon.dart';
-import 'package:goal_app/features/goals/domain/reminder_intensity.dart';
+import 'package:goal_app/features/goals/domain/goal_reminder.dart';
 import 'package:goal_app/features/goals/domain/weekday_set.dart';
 
 Goal testGoal({
@@ -12,6 +12,7 @@ Goal testGoal({
   int targetMinutes = 20,
   WeekdaySet repeatDays = WeekdaySet.everyDay,
   LocalDate? startDate,
+  GoalReminder reminder = GoalReminder.standard,
 }) {
   final created = DateTime.utc(2026, 12, 1);
   return Goal(
@@ -23,8 +24,7 @@ Goal testGoal({
     repeatDays: repeatDays,
     startDate: startDate ?? LocalDate(2026, 12, 1),
     historyThrough: null,
-    reminderStartMinutes: 540,
-    reminderIntensity: ReminderIntensity.normal,
+    reminder: reminder,
     archivedAt: null,
     deletedAt: null,
     createdAt: created,
