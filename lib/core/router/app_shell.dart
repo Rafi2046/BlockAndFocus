@@ -3,8 +3,8 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../features/focus/widgets/focus_open_listener.dart';
 import '../../features/focus/widgets/mini_session_bar.dart';
-import '../../features/today/widgets/add_goal_fab.dart';
 import '../l10n/l10n.dart';
+import '../theme/theme_context.dart';
 
 /// Bottom navigation around the three top-level tabs. Each tab keeps its own
 /// navigation stack.
@@ -18,36 +18,43 @@ class AppShell extends StatelessWidget {
     final l10n = context.l10n;
     return Scaffold(
       body: FocusOpenListener(child: navigationShell),
-      floatingActionButton: navigationShell.currentIndex == 0
-          ? const AddGoalFab()
-          : null,
       bottomNavigationBar: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
           const MiniSessionBar(),
-          NavigationBar(
-            selectedIndex: navigationShell.currentIndex,
-            onDestinationSelected: (index) => navigationShell.goBranch(
-              index,
-              initialLocation: index == navigationShell.currentIndex,
+          DecoratedBox(
+            decoration: BoxDecoration(
+              border: Border(
+                top: BorderSide(
+                  color: context.colors.borderSubtle,
+                  width: context.elevation.borderWidth,
+                ),
+              ),
             ),
-            destinations: [
-              NavigationDestination(
-                icon: const Icon(Icons.today_outlined),
-                selectedIcon: const Icon(Icons.today),
-                label: l10n.navToday,
+            child: NavigationBar(
+              selectedIndex: navigationShell.currentIndex,
+              onDestinationSelected: (index) => navigationShell.goBranch(
+                index,
+                initialLocation: index == navigationShell.currentIndex,
               ),
-              NavigationDestination(
-                icon: const Icon(Icons.local_fire_department_outlined),
-                selectedIcon: const Icon(Icons.local_fire_department),
-                label: l10n.navStreak,
-              ),
-              NavigationDestination(
-                icon: const Icon(Icons.settings_outlined),
-                selectedIcon: const Icon(Icons.settings),
-                label: l10n.navSettings,
-              ),
-            ],
+              destinations: [
+                NavigationDestination(
+                  icon: const Icon(Icons.today_outlined),
+                  selectedIcon: const Icon(Icons.today_sharp),
+                  label: l10n.navToday,
+                ),
+                NavigationDestination(
+                  icon: const Icon(Icons.local_fire_department_outlined),
+                  selectedIcon: const Icon(Icons.local_fire_department_sharp),
+                  label: l10n.navStreak,
+                ),
+                NavigationDestination(
+                  icon: const Icon(Icons.settings_outlined),
+                  selectedIcon: const Icon(Icons.settings_sharp),
+                  label: l10n.navSettings,
+                ),
+              ],
+            ),
           ),
         ],
       ),

@@ -39,7 +39,7 @@ class _ProgressSectionState extends State<ProgressSection> {
           size: 96,
           strokeWidth: 8,
           color: colors.success,
-          child: Icon(Icons.check_rounded, color: colors.success),
+          child: Icon(Icons.check_sharp, color: colors.success),
         ),
         Column(
           mainAxisSize: MainAxisSize.min,

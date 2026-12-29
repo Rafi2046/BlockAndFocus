@@ -6,9 +6,9 @@ import 'package:material_ui/material_ui.dart';
 import '../../../core/theme/app_motion.dart';
 import '../../../core/theme/theme_context.dart';
 
-/// The app's own completion moment: the ring swells once while warm sparks
-/// rise and fade around it, with a firm haptic tap. With reduce motion on,
-/// only the haptic plays and the ring stays still.
+/// The app's own completion moment: Kaku (the [ring] slot) swells once while
+/// yellow sparks rise and fade around it, with a firm haptic tap. With reduce
+/// motion on, only the haptic plays and Kaku stays still.
 class CompletionCelebration extends StatefulWidget {
   const CompletionCelebration({
     super.key,
@@ -84,7 +84,7 @@ class _CompletionCelebrationState extends State<CompletionCelebration>
   }
 }
 
-/// Small rounded sparks that leave the ring's edge and fade outward.
+/// Small sharp sparks that leave the ring's edge and fade outward.
 class _SparksPainter extends CustomPainter {
   _SparksPainter({
     required this.progress,
@@ -117,7 +117,7 @@ class _SparksPainter extends CustomPainter {
       canvas.drawRRect(
         RRect.fromRectAndRadius(
           Rect.fromCenter(center: offset, width: side, height: side),
-          Radius.circular(side / 3),
+          Radius.circular(side / 8),
         ),
         paint,
       );

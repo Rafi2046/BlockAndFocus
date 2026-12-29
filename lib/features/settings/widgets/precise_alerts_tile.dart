@@ -19,7 +19,7 @@ class PreciseAlertsTile extends ConsumerWidget {
       leading: const Icon(Icons.alarm_on_outlined),
       title: Text(l10n.settingsPreciseAlerts),
       subtitle: Text(l10n.settingsPreciseAlertsBody),
-      trailing: const Icon(Icons.open_in_new_rounded),
+      trailing: const Icon(Icons.open_in_new_sharp),
       onTap: () =>
           ref.read(preciseAlertsProvider.notifier).openSystemSettings(),
     );

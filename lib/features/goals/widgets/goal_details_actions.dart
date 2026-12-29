@@ -56,7 +56,7 @@ class GoalDetailsActions extends ConsumerWidget {
         SizedBox(height: context.spacing.md),
         AppButton(
           label: l10n.goalDelete,
-          icon: Icons.delete_outline_rounded,
+          icon: Icons.delete_outline_sharp,
           variant: AppButtonVariant.destructive,
           onPressed: delete,
         ),

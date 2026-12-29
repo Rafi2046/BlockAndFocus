@@ -1,9 +1,11 @@
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/error/failure.dart';
 import '../../../core/l10n/failure_messages.dart';
 import '../../../core/l10n/l10n.dart';
+import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/error_state.dart';
 import '../../../core/widgets/loading_state.dart';
 import '../../../core/widgets/result_feedback.dart';
@@ -14,7 +16,8 @@ import '../widgets/completion_celebration.dart';
 import '../widgets/end_session_sheet.dart';
 import '../widgets/finished_focus_body.dart';
 
-/// Full-screen focus view. Leaving it never ends the session.
+/// Full-screen focus view, always in the dark theme (Kaku's rooftop at
+/// night) whatever the app theme is. Leaving it never ends the session.
 class FocusScreen extends ConsumerWidget {
   const FocusScreen({super.key, required this.sessionId});
 
@@ -33,12 +36,12 @@ class FocusScreen extends ConsumerWidget {
       }
     }
 
-    return Scaffold(
+    final scaffold = Scaffold(
       appBar: AppBar(
         automaticallyImplyLeading: false,
         leading: IconButton(
           tooltip: context.l10n.focusClose,
-          icon: const Icon(Icons.keyboard_arrow_down_rounded),
+          icon: const Icon(Icons.keyboard_arrow_down_sharp),
           onPressed: close,
         ),
       ),
@@ -63,6 +66,10 @@ class FocusScreen extends ConsumerWidget {
         AsyncError(:final error) => ErrorState(failure: failureFrom(error)),
         _ => const LoadingState(),
       },
+    );
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: SystemUiOverlayStyle.light,
+      child: Theme(data: AppTheme.dark, child: scaffold),
     );
   }
 }

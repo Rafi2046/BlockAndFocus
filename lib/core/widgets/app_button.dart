@@ -2,9 +2,19 @@ import 'package:material_ui/material_ui.dart';
 
 import '../theme/theme_context.dart';
 
-enum AppButtonVariant { primary, secondary, text, destructive }
+enum AppButtonVariant {
+  primary,
 
-/// The app's one button. At least 48dp tall, takes no taps while loading.
+  /// Signal yellow: the one focal action on a screen, on a plain page.
+  signal,
+  secondary,
+  text,
+  destructive,
+}
+
+/// The app's one button: sharp corners, at least 48dp tall, takes no taps
+/// while loading. Inside the yellow focal block, use the block's theme (see
+/// `FocalBlock`), so primary and text buttons turn soot.
 ///
 /// [AppButtonVariant.destructive] must carry an [icon] and a label that names
 /// the action ("Delete goal"), so the danger isn't conveyed by color alone.
@@ -46,7 +56,7 @@ class AppButton extends StatelessWidget {
         EdgeInsets.symmetric(horizontal: spacing.xl, vertical: spacing.md),
       ),
       shape: WidgetStatePropertyAll(
-        RoundedRectangleBorder(borderRadius: context.radii.pillAll),
+        RoundedRectangleBorder(borderRadius: context.radii.mdAll),
       ),
       textStyle: WidgetStatePropertyAll(context.textTheme.labelLarge),
     );
@@ -62,6 +72,14 @@ class AppButton extends StatelessWidget {
         style: style,
         child: content,
       ),
+      AppButtonVariant.signal => FilledButton(
+        onPressed: callback,
+        style: style.copyWith(
+          backgroundColor: WidgetStatePropertyAll(colors.signal),
+          foregroundColor: WidgetStatePropertyAll(colors.onSignal),
+        ),
+        child: content,
+      ),
       AppButtonVariant.destructive => FilledButton(
         onPressed: callback,
         style: style.copyWith(
@@ -74,6 +92,9 @@ class AppButton extends StatelessWidget {
         onPressed: callback,
         style: style.copyWith(
           side: WidgetStatePropertyAll(BorderSide(color: colors.outline)),
+          // Plain text color: in dark mode primary is the signal yellow,
+          // which belongs to one action per screen.
+          foregroundColor: WidgetStatePropertyAll(colors.textPrimary),
         ),
         child: content,
       ),

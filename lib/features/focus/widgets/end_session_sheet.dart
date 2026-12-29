@@ -29,14 +29,14 @@ class _EndBody extends StatelessWidget {
         SizedBox(height: spacing.xl),
         AppButton(
           label: l10n.focusKeepGoing,
-          icon: Icons.play_arrow_rounded,
+          icon: Icons.play_arrow_sharp,
           expand: true,
           onPressed: () => Navigator.of(context).pop(false),
         ),
         SizedBox(height: spacing.sm),
         AppButton(
           label: l10n.focusEnd,
-          icon: Icons.stop_rounded,
+          icon: Icons.stop_sharp,
           variant: AppButtonVariant.secondary,
           expand: true,
           onPressed: () => Navigator.of(context).pop(true),

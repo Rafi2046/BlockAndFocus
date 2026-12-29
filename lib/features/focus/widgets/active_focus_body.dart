@@ -3,12 +3,12 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../core/l10n/l10n.dart';
 import '../../../core/theme/theme_context.dart';
-import '../../goals/widgets/goal_icon_badge.dart';
 import '../view_models/focus_view_model.dart';
 import 'focus_controls.dart';
-import 'focus_timer_ring.dart';
+import 'focus_timer.dart';
 
-/// The calm running/paused view: goal, ring with time left, controls.
+/// The running/paused view: the goal, the timer with Kaku on the wire, and
+/// the controls at the bottom. Left-aligned; the digits are the focal point.
 class ActiveFocusBody extends StatelessWidget {
   const ActiveFocusBody({
     super.key,
@@ -30,30 +30,26 @@ class ActiveFocusBody extends StatelessWidget {
     final locale = Localizations.localeOf(context).toLanguageTag();
     return LayoutBuilder(
       builder: (context, constraints) {
-        final ring = (constraints.maxWidth - spacing.xxxl * 2).clamp(
-          160.0,
-          300.0,
-        );
         return SingleChildScrollView(
-          padding: EdgeInsets.all(spacing.xl),
+          padding: EdgeInsets.fromLTRB(
+            spacing.xl,
+            spacing.sm,
+            spacing.xl,
+            spacing.xl,
+          ),
           child: ConstrainedBox(
             constraints: BoxConstraints(
-              minHeight: constraints.maxHeight - spacing.xl * 2,
+              minHeight: constraints.maxHeight - spacing.sm - spacing.xl,
             ),
             child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    if (goal != null) ...[
-                      GoalIconBadge(icon: goal.icon, color: goal.color),
-                      SizedBox(height: spacing.md),
-                      Text(
-                        goal.title,
-                        style: context.textTheme.headlineSmall,
-                        textAlign: TextAlign.center,
-                      ),
-                    ],
+                    if (goal != null)
+                      Text(goal.title, style: context.textTheme.headlineMedium),
                     if (view.forEarlierDay)
                       Text(
                         context.l10n.focusForDay(
@@ -63,13 +59,12 @@ class ActiveFocusBody extends StatelessWidget {
                         style: context.textTheme.bodyMedium?.copyWith(
                           color: context.colors.textMuted,
                         ),
-                        textAlign: TextAlign.center,
                       ),
                   ],
                 ),
                 Padding(
                   padding: EdgeInsets.symmetric(vertical: spacing.xxl),
-                  child: FocusTimerRing(session: view.session, size: ring),
+                  child: FocusTimer(session: view.session),
                 ),
                 FocusControls(
                   isPaused: view.session.isPaused,

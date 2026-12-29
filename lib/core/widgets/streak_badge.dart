@@ -37,7 +37,7 @@ class StreakBadge extends StatelessWidget {
         ),
         decoration: BoxDecoration(
           color: background,
-          borderRadius: context.radii.pillAll,
+          borderRadius: context.radii.mdAll,
           border: isActive ? null : Border.all(color: colors.outline),
         ),
         child: Row(

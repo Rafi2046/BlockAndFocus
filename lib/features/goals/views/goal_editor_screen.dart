@@ -91,7 +91,7 @@ class _GoalEditorScreenState extends ConsumerState<GoalEditorScreen> {
                   padding: EdgeInsets.all(context.spacing.lg),
                   child: AppButton(
                     label: l10n.editorSave,
-                    icon: Icons.check_rounded,
+                    icon: Icons.check_sharp,
                     expand: true,
                     isLoading: form.isSaving,
                     onPressed: _save,

@@ -16,7 +16,13 @@ class ButtonsSection extends StatelessWidget {
       children: [
         AppButton(
           label: l10n.galleryPrimary,
-          icon: Icons.play_arrow_rounded,
+          icon: Icons.play_arrow_sharp,
+          onPressed: noop,
+        ),
+        AppButton(
+          label: l10n.galleryPrimary,
+          icon: Icons.play_arrow_sharp,
+          variant: AppButtonVariant.signal,
           onPressed: noop,
         ),
         AppButton(

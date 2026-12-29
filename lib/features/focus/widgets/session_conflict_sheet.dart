@@ -35,14 +35,14 @@ class _ConflictBody extends StatelessWidget {
         SizedBox(height: spacing.xl),
         AppButton(
           label: l10n.conflictReturn,
-          icon: Icons.arrow_forward_rounded,
+          icon: Icons.arrow_forward_sharp,
           expand: true,
           onPressed: () => pick(ConflictChoice.returnToActive),
         ),
         SizedBox(height: spacing.sm),
         AppButton(
           label: l10n.conflictEndAndStart,
-          icon: Icons.stop_rounded,
+          icon: Icons.stop_sharp,
           variant: AppButtonVariant.secondary,
           expand: true,
           onPressed: () => pick(ConflictChoice.endAndStart),

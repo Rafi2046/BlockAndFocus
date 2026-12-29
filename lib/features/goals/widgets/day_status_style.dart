@@ -7,12 +7,12 @@ import '../domain/day_history.dart';
 /// Each status has its own icon, so history never relies on color alone.
 extension DayStatusStyle on DayStatus {
   IconData get icon => switch (this) {
-    DayStatus.completed => Icons.check_circle_rounded,
+    DayStatus.completed => Icons.check_circle_sharp,
     DayStatus.missed => Icons.cancel_outlined,
-    DayStatus.pending => Icons.radio_button_unchecked_rounded,
+    DayStatus.pending => Icons.radio_button_unchecked_sharp,
     DayStatus.restDay => Icons.bedtime_outlined,
-    DayStatus.beforeStart => Icons.remove_rounded,
-    DayStatus.noRecord => Icons.more_horiz_rounded,
+    DayStatus.beforeStart => Icons.remove_sharp,
+    DayStatus.noRecord => Icons.more_horiz_sharp,
   };
 
   Color color(AppColors colors) => switch (this) {

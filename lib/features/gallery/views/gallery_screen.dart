@@ -5,6 +5,7 @@ import '../../../core/theme/theme_context.dart';
 import '../widgets/buttons_section.dart';
 import '../widgets/cards_section.dart';
 import '../widgets/gallery_toolbar.dart';
+import '../widgets/kaku_section.dart';
 import '../widgets/progress_section.dart';
 import '../widgets/sheet_section.dart';
 import '../widgets/states_section.dart';
@@ -44,6 +45,7 @@ class _GalleryScreenState extends State<GalleryScreen> {
               child: ListView(
                 padding: EdgeInsets.all(context.spacing.screen),
                 children: const [
+                  KakuSection(),
                   ButtonsSection(),
                   CardsSection(),
                   ProgressSection(),

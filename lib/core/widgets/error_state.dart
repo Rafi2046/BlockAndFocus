@@ -20,7 +20,7 @@ class ErrorState extends StatelessWidget {
     final l10n = context.l10n;
     final retry = onRetry;
     return StateLayout(
-      icon: Icon(Icons.error_outline, color: context.colors.dangerInk),
+      art: Icon(Icons.error_outline_sharp, color: context.colors.dangerInk),
       title: l10n.errorTitle,
       message: failure.message(l10n),
       liveRegion: true,
@@ -28,7 +28,7 @@ class ErrorState extends StatelessWidget {
           ? null
           : AppButton(
               label: l10n.actionRetry,
-              icon: Icons.refresh,
+              icon: Icons.refresh_sharp,
               variant: AppButtonVariant.secondary,
               onPressed: retry,
             ),

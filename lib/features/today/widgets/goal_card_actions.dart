@@ -4,8 +4,9 @@ import '../../../core/l10n/l10n.dart';
 import '../../../core/theme/theme_context.dart';
 import '../../../core/widgets/app_button.dart';
 
-/// Start (or Continue / Back to session) with "Mark as done" as a secondary
-/// action; or the done state with an optional same-day undo.
+/// The focal block's actions: Start (or Continue / Back to session) with
+/// "Mark as done" as a secondary action; or the done state with an optional
+/// same-day undo. Colors come from the surrounding theme (see FocalBlock).
 class GoalCardActions extends StatelessWidget {
   const GoalCardActions({
     super.key,
@@ -46,14 +47,12 @@ class GoalCardActions extends StatelessWidget {
                 : hasProgress
                 ? l10n.goalContinue
                 : l10n.goalStart,
-            icon: inSession
-                ? Icons.timelapse_rounded
-                : Icons.play_arrow_rounded,
+            icon: inSession ? Icons.timelapse_sharp : Icons.play_arrow_sharp,
             onPressed: onStart,
           ),
           AppButton(
             label: l10n.goalMarkDone,
-            icon: Icons.check_rounded,
+            icon: Icons.check_sharp,
             variant: AppButtonVariant.text,
             onPressed: onMarkDone,
           ),
@@ -63,7 +62,7 @@ class GoalCardActions extends StatelessWidget {
     final success = context.colors.success;
     return Row(
       children: [
-        Icon(Icons.check_circle_rounded, color: success),
+        Icon(Icons.check_sharp, color: success),
         SizedBox(width: context.spacing.sm),
         Expanded(
           child: Text(
@@ -74,7 +73,7 @@ class GoalCardActions extends StatelessWidget {
         if (canUndo)
           AppButton(
             label: l10n.goalUndo,
-            icon: Icons.undo_rounded,
+            icon: Icons.undo_sharp,
             variant: AppButtonVariant.text,
             onPressed: onUndo,
           ),

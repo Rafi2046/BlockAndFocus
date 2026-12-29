@@ -29,7 +29,7 @@ class _DeleteBody extends StatelessWidget {
         SizedBox(height: spacing.xl),
         AppButton(
           label: l10n.goalDelete,
-          icon: Icons.delete_outline_rounded,
+          icon: Icons.delete_outline_sharp,
           variant: AppButtonVariant.destructive,
           expand: true,
           onPressed: () => Navigator.of(context).pop(true),

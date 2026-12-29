@@ -13,7 +13,6 @@ class StreakScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(title: Text(l10n.navStreak)),
       body: EmptyState(
-        icon: Icons.local_fire_department_outlined,
         title: l10n.streakEmptyTitle,
         message: l10n.streakEmptyMessage,
       ),

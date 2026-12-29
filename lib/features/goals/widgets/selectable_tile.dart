@@ -77,7 +77,7 @@ class SelectableTile extends StatelessWidget {
                       child: Tooltip(
                         message: context.l10n.selectedLabel,
                         child: Icon(
-                          Icons.check_circle_rounded,
+                          Icons.check_circle_sharp,
                           size: context.spacing.lg,
                           color: colors.primary,
                         ),

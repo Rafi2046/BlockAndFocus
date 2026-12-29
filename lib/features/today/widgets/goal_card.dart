@@ -1,15 +1,12 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../../../core/l10n/l10n.dart';
-import '../../../core/theme/theme_context.dart';
-import '../../../core/widgets/app_card.dart';
 import '../../focus/domain/focus_session.dart';
-import '../../goals/widgets/goal_icon_badge.dart';
 import '../view_models/today_state.dart';
-import 'goal_card_actions.dart';
-import 'goal_progress_ring.dart';
+import 'focal_goal.dart';
+import 'goal_row.dart';
 
-/// A goal scheduled today: icon, title, target, progress and actions.
+/// A goal scheduled today. The [focal] goal (the one to do now) is the loud
+/// yellow block with Kaku perched on it; every other goal is a quiet row.
 class GoalCard extends StatelessWidget {
   const GoalCard({
     super.key,
@@ -19,11 +16,13 @@ class GoalCard extends StatelessWidget {
     required this.onStart,
     required this.onMarkDone,
     required this.onUndo,
+    this.focal = false,
     this.session,
   });
 
   final TodayItem item;
   final bool canUndo;
+  final bool focal;
 
   /// This goal's active session for today, if any.
   final FocusSession? session;
@@ -34,54 +33,25 @@ class GoalCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final goal = item.goal;
-    final spacing = context.spacing;
-    final colors = context.colors;
-    final target = item.log?.targetMinutes ?? goal.targetMinutes;
-    return AppCard(
-      onTap: onOpen,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Row(
-            children: [
-              GoalIconBadge(icon: goal.icon, color: goal.color),
-              SizedBox(width: spacing.md),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      goal.title,
-                      style: context.textTheme.titleMedium,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                    Text(
-                      context.l10n.goalMinutes(target),
-                      style: context.textTheme.bodyMedium?.copyWith(
-                        color: colors.textMuted,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              SizedBox(width: spacing.sm),
-              GoalProgressRing(item: item, session: session),
-            ],
-          ),
-          SizedBox(height: spacing.md),
-          GoalCardActions(
-            isDone: item.isDone,
-            canUndo: canUndo,
-            hasProgress: (item.log?.completedSeconds ?? 0) > 0,
-            inSession: session != null,
-            onStart: onStart,
-            onMarkDone: onMarkDone,
-            onUndo: onUndo,
-          ),
-        ],
-      ),
+    if (focal) {
+      return FocalGoal(
+        item: item,
+        canUndo: canUndo,
+        session: session,
+        onOpen: onOpen,
+        onStart: onStart,
+        onMarkDone: onMarkDone,
+        onUndo: onUndo,
+      );
+    }
+    return GoalRow(
+      item: item,
+      canUndo: canUndo,
+      session: session,
+      onOpen: onOpen,
+      onStart: onStart,
+      onMarkDone: onMarkDone,
+      onUndo: onUndo,
     );
   }
 }

@@ -49,7 +49,7 @@ class InlineError extends StatelessWidget {
         padding: EdgeInsets.only(top: context.spacing.sm),
         child: Row(
           children: [
-            Icon(Icons.error_outline_rounded, color: ink),
+            Icon(Icons.error_outline_sharp, color: ink),
             SizedBox(width: context.spacing.xs),
             Expanded(
               child: Text(

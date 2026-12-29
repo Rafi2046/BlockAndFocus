@@ -8,6 +8,7 @@ import '../../../core/router/routes.dart';
 import '../../../core/theme/theme_context.dart';
 import '../../../core/widgets/empty_state.dart';
 import '../../../core/widgets/error_state.dart';
+import '../../../core/widgets/kaku/kaku.dart';
 import '../../../core/widgets/loading_state.dart';
 import '../../../core/widgets/result_feedback.dart';
 import '../view_models/archived_goals_view_model.dart';
@@ -36,7 +37,7 @@ class ArchivedGoalsScreen extends ConsumerWidget {
       appBar: AppBar(title: Text(l10n.archivedGoalsTitle)),
       body: switch (archived) {
         AsyncData(:final value) when value.isEmpty => EmptyState(
-          icon: Icons.inventory_2_outlined,
+          pose: KakuPose.asleep,
           title: l10n.archivedEmptyTitle,
           message: l10n.archivedEmptyMessage,
         ),
