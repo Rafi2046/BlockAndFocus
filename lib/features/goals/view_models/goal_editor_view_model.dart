@@ -5,6 +5,7 @@ import '../../../core/error/result.dart';
 import '../data/goal_repository.dart';
 import '../domain/goal_color.dart';
 import '../domain/goal_draft.dart';
+import '../domain/goal_reminder.dart';
 import '../domain/goal_icon.dart';
 import '../domain/goal_preset.dart';
 import 'goal_editor_state.dart';
@@ -51,6 +52,9 @@ class GoalEditorViewModel extends AsyncNotifier<GoalEditorState> {
   void setIcon(GoalIcon icon) => _update((d) => d.copyWith(icon: icon));
 
   void setColor(GoalColor color) => _update((d) => d.copyWith(color: color));
+
+  void setReminder(GoalReminder reminder) =>
+      _update((d) => d.copyWith(reminder: reminder));
 
   void toggleDay(int weekday) =>
       _update((d) => d.copyWith(repeatDays: d.repeatDays.toggle(weekday)));

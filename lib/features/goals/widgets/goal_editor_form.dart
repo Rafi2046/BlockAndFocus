@@ -12,6 +12,7 @@ import 'goal_labels.dart';
 import 'icon_picker.dart';
 import 'minutes_picker.dart';
 import 'preset_row.dart';
+import 'reminder_section.dart';
 import 'title_field.dart';
 import 'weekday_picker.dart';
 
@@ -82,6 +83,13 @@ class GoalEditorForm extends ConsumerWidget {
             child: WeekdayPicker(
               selected: draft.repeatDays,
               onToggle: vm.toggleDay,
+            ),
+          ),
+          EditorSection(
+            label: l10n.reminderSection,
+            child: ReminderSection(
+              reminder: draft.reminder,
+              onChanged: vm.setReminder,
             ),
           ),
         ],
