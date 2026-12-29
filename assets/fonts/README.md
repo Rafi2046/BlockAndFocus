@@ -6,29 +6,37 @@ ships in `assets/licenses/` and is registered with `LicenseRegistry` in
 
 | Family | Files | Source | License |
 |---|---|---|---|
-| Baloo Da 2 (Ek Type) | `BalooDa2-SemiBold.ttf`, `BalooDa2-Bold.ttf` | google/fonts `ofl/balooda2/BalooDa2[wght].ttf` | `BalooDa2-OFL.txt` |
+| Anek Bangla (EkType) | `AnekBangla-SemiCondensed{SemiBold,Bold,ExtraBold}.ttf` | google/fonts `ofl/anekbangla/AnekBangla[wdth,wght].ttf` | `AnekBangla-OFL.txt` |
 | Hind Siliguri (Indian Type Foundry) | `HindSiliguri-{Regular,Medium,SemiBold}.ttf` | google/fonts `ofl/hindsiliguri/` (static, unmodified) | `HindSiliguri-OFL.txt` |
 
 ## Reserved Font Name
 
 Neither license declares a Reserved Font Name: the copyright lines contain no
-"with Reserved Font Name" clause. The generated Baloo Da 2 statics may
-therefore keep the name "Baloo Da 2". Re-check this if a font is updated.
+"with Reserved Font Name" clause. The generated Anek Bangla statics may
+therefore keep the name "Anek Bangla". Re-check this if a font is updated.
 
-## Regenerating the Baloo Da 2 statics
+## Regenerating the Anek Bangla statics
 
-Flutter does not reliably map `fontWeight` to a variable font's `wght` axis,
-so two static weights are generated once with fontTools (not a project
-dependency):
+Flutter does not reliably map `fontWeight` to a variable font's axes, so
+three static weights are generated once, at the named SemiCondensed width
+(87.5), with fontTools (not a project dependency):
 
 ```sh
 python3 -m venv /tmp/fontenv && /tmp/fontenv/bin/pip install fonttools==4.60.2
-fonttools varLib.instancer 'BalooDa2[wght].ttf' wght=600 --update-name-table -o BalooDa2-SemiBold.ttf
-fonttools varLib.instancer 'BalooDa2[wght].ttf' wght=700 --update-name-table -o BalooDa2-Bold.ttf
+for w in 600:SemiBold 700:Bold 800:ExtraBold; do
+  /tmp/fontenv/bin/fonttools varLib.instancer 'AnekBangla[wdth,wght].ttf' \
+    wght=${w%%:*} wdth=87.5 --update-name-table \
+    -o AnekBangla-SemiCondensed${w##*:}.ttf
+done
 ```
+
+## Metrics
+
+Anek Bangla's natural line height (hhea ascent + descent) is 1.87; Hind
+Siliguri's is 1.62. Heading styles use 1.9 so Bangla conjuncts never clip.
 
 ## Digits
 
-Baloo Da 2 has tabular figures (`tnum`) for Latin digits only. Its Bangla
-digits, and all Hind Siliguri digits, are proportional. Use the
-`TabularDigits` approach described in CLAUDE.md for any changing number.
+Both fonts' default digits are proportional, Latin and Bangla. Any changing
+number (the timer) lays out each digit in a fixed-width cell: see
+`TimeDisplay`.

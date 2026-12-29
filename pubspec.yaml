@@ -41,12 +41,14 @@ flutter:
 
   # Static instances generated from the variable font; see assets/fonts/README.md.
   fonts:
-    - family: BalooDa2
+    - family: AnekBangla
       fonts:
-        - asset: assets/fonts/BalooDa2-SemiBold.ttf
+        - asset: assets/fonts/AnekBangla-SemiCondensedSemiBold.ttf
           weight: 600
-        - asset: assets/fonts/BalooDa2-Bold.ttf
+        - asset: assets/fonts/AnekBangla-SemiCondensedBold.ttf
           weight: 700
+        - asset: assets/fonts/AnekBangla-SemiCondensedExtraBold.ttf
+          weight: 800
     - family: HindSiliguri
       fonts:
         - asset: assets/fonts/HindSiliguri-Regular.ttf

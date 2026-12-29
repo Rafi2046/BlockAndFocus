@@ -12,20 +12,20 @@ final class AccentTone {
       AccentTone(Color.lerp(a.fill, b.fill, t)!, Color.lerp(a.ink, b.ink, t)!);
 }
 
-/// Accent colors users pick for goals, looked up by key. Ink meets AA
-/// (4.5:1) on its fill, on surface and on background in both themes:
-/// light 5.1–7.8, dark 6.6–11.6.
+/// Accent colors users pick for goals, looked up by key (the keys are stored,
+/// so they never change). Ink meets AA (4.5:1) on its fill, on surface and on
+/// background in both themes: light 5.8–9.2, dark 6.6–12.3.
 @immutable
 final class AccentPalette extends ThemeExtension<AccentPalette> {
   const AccentPalette(this.tones);
 
   static const AccentPalette light = AccentPalette({
-    'terracotta': AccentTone(Color(0xFFF8E1D8), Color(0xFFA23F24)),
-    'honey': AccentTone(Color(0xFFFBEBC8), Color(0xFF8A5208)),
-    'sage': AccentTone(Color(0xFFDDEBDF), Color(0xFF2F6B4A)),
-    'teal': AccentTone(Color(0xFFD3ECEA), Color(0xFF1A6A66)),
-    'sky': AccentTone(Color(0xFFDCE7F6), Color(0xFF2F5B9A)),
-    'slate': AccentTone(Color(0xFFE3E5EA), Color(0xFF4A5263)),
+    'terracotta': AccentTone(Color(0xFFF2D9CF), Color(0xFF8E3519)),
+    'honey': AccentTone(Color(0xFFF3E2B0), Color(0xFF6E4A00)),
+    'sage': AccentTone(Color(0xFFD3E4D6), Color(0xFF24593C)),
+    'teal': AccentTone(Color(0xFFCBE5E2), Color(0xFF12524F)),
+    'sky': AccentTone(Color(0xFFD5E1F2), Color(0xFF284C80)),
+    'slate': AccentTone(Color(0xFFDCDFE5), Color(0xFF3D4453)),
   });
 
   static const AccentPalette dark = AccentPalette({

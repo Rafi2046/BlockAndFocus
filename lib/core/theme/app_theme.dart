@@ -86,19 +86,42 @@ abstract final class AppTheme {
         centerTitle: false,
         titleTextStyle: textTheme.titleLarge,
       ),
+      // Kaku: the active tab is a sharp signal-yellow block with soot ink.
       navigationBarTheme: NavigationBarThemeData(
-        backgroundColor: c.surface,
-        indicatorColor: c.surfaceMuted,
+        backgroundColor: c.background,
+        indicatorColor: c.signal,
+        indicatorShape: RoundedRectangleBorder(borderRadius: radii.mdAll),
         surfaceTintColor: Colors.transparent,
         elevation: 0,
         labelTextStyle: WidgetStatePropertyAll(textTheme.labelMedium),
         iconTheme: WidgetStateProperty.resolveWith(
           (states) => IconThemeData(
             color: states.contains(WidgetState.selected)
-                ? c.primary
+                ? c.onSignal
                 : c.textMuted,
           ),
         ),
+      ),
+      floatingActionButtonTheme: FloatingActionButtonThemeData(
+        backgroundColor: c.textPrimary,
+        foregroundColor: c.background,
+        elevation: 0,
+        focusElevation: 0,
+        hoverElevation: 0,
+        highlightElevation: 0,
+        shape: RoundedRectangleBorder(borderRadius: radii.mdAll),
+        extendedTextStyle: textTheme.labelLarge,
+      ),
+      snackBarTheme: SnackBarThemeData(
+        backgroundColor: c.textPrimary,
+        contentTextStyle: textTheme.bodyMedium?.copyWith(color: c.background),
+        // Yellow reads on the soot bar in light mode only.
+        actionTextColor: brightness == Brightness.light ? c.signal : c.onSignal,
+        behavior: SnackBarBehavior.floating,
+        shape: RoundedRectangleBorder(borderRadius: radii.mdAll),
+      ),
+      inputDecorationTheme: InputDecorationTheme(
+        border: OutlineInputBorder(borderRadius: radii.mdAll),
       ),
       dividerTheme: DividerThemeData(
         color: c.borderSubtle,
@@ -116,6 +139,9 @@ abstract final class AppTheme {
       segmentedButtonTheme: SegmentedButtonThemeData(
         style: ButtonStyle(
           minimumSize: WidgetStatePropertyAll(minTarget),
+          shape: WidgetStatePropertyAll(
+            RoundedRectangleBorder(borderRadius: radii.mdAll),
+          ),
           textStyle: WidgetStatePropertyAll(textTheme.labelLarge),
           // Selection uses primary; streak colors are reserved for streaks.
           backgroundColor: WidgetStateProperty.resolveWith(
@@ -134,6 +160,7 @@ abstract final class AppTheme {
       // Selected chips match selected segments: filled primary, so selection
       // reads stronger than the outlined unselected chips.
       chipTheme: ChipThemeData(
+        shape: RoundedRectangleBorder(borderRadius: radii.mdAll),
         color: WidgetStateProperty.resolveWith(
           (states) =>
               states.contains(WidgetState.selected) ? c.primary : c.surface,

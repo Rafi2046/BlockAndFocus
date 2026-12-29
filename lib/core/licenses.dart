@@ -4,7 +4,7 @@ import 'package:flutter/services.dart';
 /// Adds each bundled font's license to the app's licenses page.
 void registerFontLicenses() {
   const fonts = {
-    'Baloo Da 2': 'assets/licenses/BalooDa2-OFL.txt',
+    'Anek Bangla': 'assets/licenses/AnekBangla-OFL.txt',
     'Hind Siliguri': 'assets/licenses/HindSiliguri-OFL.txt',
   };
   LicenseRegistry.addLicense(() async* {
