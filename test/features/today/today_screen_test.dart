@@ -53,7 +53,7 @@ void main() {
     tester,
   ) async {
     await pumpToday(tester);
-    expect(find.text('No goal yet'), findsOneWidget);
+    expect(find.text('Nothing here? Then who do I nag?'), findsOneWidget);
     expect(find.text('Add goal'), findsOneWidget);
     expect(find.byType(FloatingActionButton), findsNothing);
   });
@@ -67,7 +67,7 @@ void main() {
     expect(find.text('0 of 1 done'), findsOneWidget);
     expect(find.text('Read a book'), findsOneWidget);
 
-    await tester.tap(find.text('Mark as done'));
+    await tester.tap(find.text('I did it'));
     await tester.pumpAndSettle();
     expect(find.text('1 of 1 done'), findsOneWidget);
     expect(find.text('All done for today'), findsOneWidget);
@@ -76,7 +76,7 @@ void main() {
     await tester.tap(find.text('Undo'));
     await tester.pumpAndSettle();
     expect(find.text('0 of 1 done'), findsOneWidget);
-    expect(find.text('Mark as done'), findsOneWidget);
+    expect(find.text('I did it'), findsOneWidget);
   });
 
   testWidgets('renders the date and summary in Bangla', (tester) async {
@@ -86,7 +86,7 @@ void main() {
       goals: [GoalDraft.blank.copyWith(title: 'বই পড়া')],
     );
     expect(find.textContaining('২৮'), findsOneWidget);
-    expect(find.text('১টির মধ্যে ০টি সম্পন্ন'), findsOneWidget);
+    expect(find.text('১টার মধ্যে ০টা হলো'), findsOneWidget);
     expect(find.text('২০ মিনিট'), findsOneWidget);
   });
 
@@ -104,7 +104,7 @@ void main() {
       ],
     );
     expect(tester.takeException(), isNull);
-    await tester.tap(find.text('সম্পন্ন করুন').first);
+    await tester.tap(find.text('করে ফেলেছি').first);
     await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
   });

@@ -98,16 +98,16 @@ void main() {
     await tester.tap(find.text('Discard'));
     await tester.pumpAndSettle();
     expect(find.text('New goal'), findsNothing);
-    expect(find.text('No goal yet'), findsOneWidget);
+    expect(find.text('Nothing here? Then who do I nag?'), findsOneWidget);
   });
 
   testWidgets('Bangla editor at 200% text does not overflow', (tester) async {
     tester.platformDispatcher.textScaleFactorTestValue = 2;
     addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
     await openEditor(tester, locale: 'bn');
-    await tester.tap(find.text('সংরক্ষণ করুন'));
+    await tester.tap(find.text('সেভ করো'));
     await tester.pumpAndSettle();
-    expect(find.text('লক্ষ্যের একটি নাম দিন।'), findsOneWidget);
+    expect(find.text('কাজটার একটা নাম দাও।'), findsOneWidget);
     await tester.drag(find.byType(Scrollable).first, const Offset(0, -3000));
     await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);

@@ -65,7 +65,7 @@ void main() {
     final session = await startRead();
     final (at, content) = notifications.scheduled[id]!;
     expect(at, clock.now().toUtc().add(const Duration(minutes: 20)));
-    expect(content.title, 'Focus complete: Read');
+    expect(content.title, 'Done: Read');
     expect(content.channel.name, 'Focus timer');
     expect(sessionIdFromPayload(content.payload), session.id);
   });
@@ -124,7 +124,7 @@ void main() {
     await settle();
     expect(notifications.history.length, before + 1);
     final content = notifications.scheduled[id]!.$2;
-    expect(content.title, 'ফোকাস সম্পন্ন: Read');
+    expect(content.title, 'হয়ে গেছে: Read');
     expect(content.channel.name, 'ফোকাস টাইমার');
   });
 

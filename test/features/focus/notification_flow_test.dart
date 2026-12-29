@@ -65,7 +65,7 @@ void main() {
     await tester.tap(start());
     await settle(tester);
     expect(find.text("Get a heads-up when time's up?"), findsOneWidget);
-    await tester.tap(find.text('Allow notifications'));
+    await tester.tap(find.text('Yes, tell me'));
     await settle(tester);
     expect(notifications.permissionRequests, 1);
     expect(find.text('Pause'), findsOneWidget); // the session started

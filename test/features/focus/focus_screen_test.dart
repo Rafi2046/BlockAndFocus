@@ -73,7 +73,7 @@ void main() {
     final (container, _) = await openFocus(tester);
     await tester.tap(find.text('End session'));
     await _settle(tester);
-    expect(find.text('End this session?'), findsOneWidget);
+    expect(find.text('Stop here for today?'), findsOneWidget);
     await tester.tap(find.text('Keep going'));
     await _settle(tester);
     expect(find.text('Pause'), findsOneWidget);
@@ -82,7 +82,7 @@ void main() {
     await _settle(tester);
     await tester.tap(find.text('End session').last);
     await _settle(tester);
-    expect(find.text('Session ended'), findsOneWidget);
+    expect(find.text('Stopped for now'), findsOneWidget);
     await finishApp(tester, container);
   });
 
@@ -90,7 +90,7 @@ void main() {
     tester.platformDispatcher.textScaleFactorTestValue = 2;
     addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
     final (container, _) = await openFocus(tester, locale: 'bn');
-    expect(find.text('বিরতি'), findsOneWidget);
+    expect(find.text('একটু থামি'), findsOneWidget);
     expect(tester.takeException(), isNull);
     await finishApp(tester, container);
   });

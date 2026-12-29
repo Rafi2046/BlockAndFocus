@@ -22,18 +22,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get navSettings => 'Settings';
 
   @override
-  String get todayEmptyTitle => 'No goal yet';
+  String get todayEmptyTitle => 'Nothing here? Then who do I nag?';
 
   @override
   String get todayEmptyMessage =>
-      'Set a daily goal and we\'ll help you stick with it.';
+      'Pick one thing to do every day. I\'ll keep reminding you until it\'s done.';
 
   @override
   String get streakEmptyTitle => 'Your streak starts here';
 
   @override
   String get streakEmptyMessage =>
-      'Complete today\'s goal to light your first day.';
+      'Finish today\'s goal and day one starts counting.';
 
   @override
   String get settingsTitle => 'Settings';
@@ -237,7 +237,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get goalMarkDone => 'Mark as done';
+  String get goalMarkDone => 'I did it';
 
   @override
   String get goalUndo => 'Undo';
@@ -255,11 +255,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get archivedGoalsTitle => 'Archived goals';
 
   @override
-  String get todayNothingTitle => 'Nothing scheduled today';
+  String get todayNothingTitle => 'Day off';
 
   @override
   String get todayNothingMessage =>
-      'Enjoy the rest. Your goals come back on their next day.';
+      'Nothing scheduled today. Rest up, I\'ll be back next time.';
 
   @override
   String todayNextOn(String day) {
@@ -270,7 +270,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get todayAllDoneTitle => 'All done for today';
 
   @override
-  String get todayAllDoneMessage => 'You showed up. See you tomorrow.';
+  String get todayAllDoneMessage =>
+      'I\'ll leave you alone today. Back tomorrow.';
 
   @override
   String get editorNewTitle => 'New goal';
@@ -539,10 +540,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get focusPaused => 'Paused';
 
   @override
-  String get focusEndTitle => 'End this session?';
+  String get focusEndTitle => 'Stop here for today?';
 
   @override
-  String get focusEndBody => 'The time you\'ve focused so far is saved.';
+  String get focusEndBody => 'The time you\'ve put in still counts.';
 
   @override
   String get focusKeepGoing => 'Keep going';
@@ -551,16 +552,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get focusCompleteTitle => 'Goal reached!';
 
   @override
-  String get focusCompleteBody => 'You stuck with it today.';
+  String get focusCompleteBody => 'You stuck with it today. Nap time for me.';
 
   @override
   String get focusDone => 'Done';
 
   @override
-  String get focusEndedTitle => 'Session ended';
+  String get focusEndedTitle => 'Stopped for now';
 
   @override
-  String get focusEndedBody => 'Your focus time is saved.';
+  String get focusEndedBody => 'What you did is counted.';
 
   @override
   String focusForDay(String day) {
@@ -607,21 +608,21 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String notifFocusDoneTitle(String goal) {
-    return 'Focus complete: $goal';
+    return 'Done: $goal';
   }
 
   @override
-  String get notifFocusDoneBody => 'You reached today\'s target. Nice work.';
+  String get notifFocusDoneBody => 'That\'s today\'s done. I\'ll be quiet now.';
 
   @override
   String get permTitle => 'Get a heads-up when time\'s up?';
 
   @override
   String get permBody =>
-      'We\'ll send one notification when your session reaches its target, even if the app is closed. The timer works either way.';
+      'I\'ll send one notification when your session reaches its target, even if the app is closed. The timer works either way.';
 
   @override
-  String get permAllow => 'Allow notifications';
+  String get permAllow => 'Yes, tell me';
 
   @override
   String get permNotNow => 'Not now';
@@ -632,4 +633,25 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settingsPreciseAlertsBody =>
       'Alerts may arrive a few minutes late. Tap to allow exact alarms.';
+
+  @override
+  String get kakuNotStarted => 'Not started yet? I\'m right here, waiting.';
+
+  @override
+  String get kakuStarted => 'You\'ve started. Now finish it.';
+
+  @override
+  String get kakuRunning => 'It\'s running. I\'m keeping watch.';
+
+  @override
+  String get kakuEmpty => 'Caw?';
+
+  @override
+  String get kakuFocus => 'I\'ll sit quietly. You get on with it.';
+
+  @override
+  String get kakuPaused => 'Taking a break? Not too long, mind.';
+
+  @override
+  String get galleryKaku => 'Kaku';
 }

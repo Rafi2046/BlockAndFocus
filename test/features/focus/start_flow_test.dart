@@ -33,10 +33,18 @@ void main() {
     return container;
   }
 
-  Finder startOn(String title) => find.descendant(
-    of: find.ancestor(of: find.text(title), matching: find.byType(GoalCard)),
-    matching: find.text('Start'),
-  );
+  // The focal goal has a labelled Start; quiet rows have an icon button
+  // with a Start tooltip.
+  Finder startOn(String title) {
+    final card = find.ancestor(
+      of: find.text(title),
+      matching: find.byType(GoalCard),
+    );
+    final label = find.descendant(of: card, matching: find.text('Start'));
+    return label.evaluate().isNotEmpty
+        ? label
+        : find.descendant(of: card, matching: find.byTooltip('Start'));
+  }
 
   testWidgets('Start opens the focus view; leaving shows the mini bar', (
     tester,

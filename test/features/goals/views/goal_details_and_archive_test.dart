@@ -61,7 +61,7 @@ void main() {
     await tester.tap(find.text('Delete goal').last);
     await tester.pumpAndSettle();
     expect(find.text('Goal deleted'), findsOneWidget);
-    expect(find.text('No goal yet'), findsOneWidget);
+    expect(find.text('Nothing here? Then who do I nag?'), findsOneWidget);
     await finishApp(tester, container);
   });
 
@@ -71,7 +71,7 @@ void main() {
     await tester.tap(find.text('Archive'));
     await tester.pumpAndSettle();
     expect(find.text('Goal archived'), findsOneWidget);
-    expect(find.text('No goal yet'), findsOneWidget);
+    expect(find.text('Nothing here? Then who do I nag?'), findsOneWidget);
 
     await tester.tap(find.byTooltip('Archived goals'));
     await tester.pumpAndSettle();
@@ -83,7 +83,7 @@ void main() {
     await tester.pageBack();
     await tester.pumpAndSettle();
     expect(find.text('Read'), findsOneWidget);
-    expect(find.text('Mark as done'), findsOneWidget);
+    expect(find.text('I did it'), findsOneWidget);
     await finishApp(tester, container);
   });
 }

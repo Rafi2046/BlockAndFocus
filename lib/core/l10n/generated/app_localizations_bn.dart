@@ -16,24 +16,24 @@ class AppLocalizationsBn extends AppLocalizations {
   String get navToday => 'আজ';
 
   @override
-  String get navStreak => 'স্ট্রিক';
+  String get navStreak => 'টানা দিন';
 
   @override
   String get navSettings => 'সেটিংস';
 
   @override
-  String get todayEmptyTitle => 'এখনও কোনো লক্ষ্য নেই';
+  String get todayEmptyTitle => 'কিছুই নেই? তাহলে কাকে জ্বালাব?';
 
   @override
   String get todayEmptyMessage =>
-      'একটি দৈনিক লক্ষ্য ঠিক করুন, আমরা আপনাকে লেগে থাকতে সাহায্য করব।';
+      'রোজ একটা কাজ ঠিক করো: বই, হাঁটা, তিলাওয়াত, যা খুশি। হয়ে না যাওয়া পর্যন্ত আমি মনে করিয়ে দিতে থাকব।';
 
   @override
-  String get streakEmptyTitle => 'আপনার স্ট্রিক এখান থেকে শুরু';
+  String get streakEmptyTitle => 'টানা দিনের হিসাব এখানে থাকবে';
 
   @override
   String get streakEmptyMessage =>
-      'আজকের লক্ষ্য পূরণ করে প্রথম দিনটি জ্বালিয়ে দিন।';
+      'আজকের কাজটা সেরে ফেলো, প্রথম দিনটা গোনা শুরু হবে।';
 
   @override
   String get settingsTitle => 'সেটিংস';
@@ -67,41 +67,40 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get settingsSaveFailed =>
-      'সেটিংটি সংরক্ষণ করা যায়নি। অ্যাপ বন্ধ না করা পর্যন্ত এটি চালু থাকবে।';
+      'সেটিংটা সেভ হলো না। অ্যাপ বন্ধ না করা পর্যন্ত এভাবেই থাকবে।';
 
   @override
-  String get actionRetry => 'আবার চেষ্টা করুন';
+  String get actionRetry => 'আবার চেষ্টা করো';
 
   @override
   String get actionCancel => 'বাতিল';
 
   @override
-  String get actionContinue => 'চালিয়ে যান';
+  String get actionContinue => 'চালিয়ে যাও';
 
   @override
-  String get actionDelete => 'মুছে ফেলুন';
+  String get actionDelete => 'মুছে ফেলো';
 
   @override
   String get loading => 'লোড হচ্ছে';
 
   @override
-  String get errorTitle => 'কিছু একটা সমস্যা হয়েছে';
+  String get errorTitle => 'কোথাও একটা গোলমাল হয়েছে';
 
   @override
-  String get errorStorage => 'এই ফোনে আপনার তথ্য পড়া বা সংরক্ষণ করা যায়নি।';
+  String get errorStorage => 'ফোনে তোমার তথ্য পড়া বা সেভ করা গেল না।';
 
   @override
-  String get errorValidation => 'আপনি যা লিখেছেন তা একবার দেখে নিন।';
+  String get errorValidation => 'যা লিখেছ, একবার দেখে নাও।';
 
   @override
-  String get errorNotFound => 'এই লক্ষ্যটি আর পাওয়া যাচ্ছে না।';
+  String get errorNotFound => 'এই কাজটা আর খুঁজে পাচ্ছি না।';
 
   @override
-  String get errorUnexpected =>
-      'একটি অপ্রত্যাশিত সমস্যা হয়েছে। আবার চেষ্টা করুন।';
+  String get errorUnexpected => 'হঠাৎ একটা সমস্যা হলো। আবার চেষ্টা করো।';
 
   @override
-  String get fatalErrorMessage => 'অ্যাপের এই অংশটি লোড করা যায়নি।';
+  String get fatalErrorMessage => 'অ্যাপের এই অংশটা খোলা গেল না।';
 
   @override
   String streakDays(int count) {
@@ -120,15 +119,15 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String streakBadgeLabel(String days) {
-    return 'স্ট্রিক: $days';
+    return 'টানা দিন: $days';
   }
 
   @override
-  String get streakInactiveHint => 'আজ এখনও পূরণ হয়নি';
+  String get streakInactiveHint => 'আজকেরটা এখনও হয়নি';
 
   @override
   String progressLabel(String percent) {
-    return '$percent সম্পন্ন';
+    return '$percent হয়েছে';
   }
 
   @override
@@ -165,22 +164,22 @@ class AppLocalizationsBn extends AppLocalizations {
   String get gallerySheet => 'নিচের শিট';
 
   @override
-  String get galleryPrimary => 'মনোযোগ শুরু করুন';
+  String get galleryPrimary => 'শুরু করি';
 
   @override
-  String get gallerySecondary => 'লক্ষ্য সম্পাদনা';
+  String get gallerySecondary => 'কাজটা বদলাও';
 
   @override
   String get galleryText => 'এখন নয়';
 
   @override
-  String get galleryDestructive => 'লক্ষ্য মুছে ফেলুন';
+  String get galleryDestructive => 'কাজটা মুছে ফেলো';
 
   @override
-  String get galleryLoadingButton => 'সংরক্ষণ হচ্ছে';
+  String get galleryLoadingButton => 'সেভ হচ্ছে';
 
   @override
-  String get galleryDisabled => 'নিষ্ক্রিয়';
+  String get galleryDisabled => 'বন্ধ';
 
   @override
   String get galleryCardTitle => 'বই পড়া';
@@ -189,18 +188,18 @@ class AppLocalizationsBn extends AppLocalizations {
   String get galleryCardBody => 'প্রতিদিন ২০ মিনিট';
 
   @override
-  String get galleryOpenSheet => 'নিচের শিট খুলুন';
+  String get galleryOpenSheet => 'নিচের শিট খোলো';
 
   @override
-  String get gallerySheetTitle => 'এই লক্ষ্যটি মুছে ফেলবেন?';
+  String get gallerySheetTitle => 'কাজটা মুছে ফেলবে?';
 
   @override
   String get gallerySheetBody =>
-      'আপনার স্ট্রিকের ইতিহাস থেকে যাবে। যেকোনো সময় নতুন লক্ষ্য ঠিক করতে পারবেন।';
+      'টানা দিনের হিসাব থেকে যাবে। যখন খুশি নতুন কাজ ঠিক করতে পারবে।';
 
   @override
   String get gallerySampleLong =>
-      'প্রতিদিনের ছোট ছোট পদক্ষেপ মিলেই বড় পরিবর্তন আসে। যেদিন ধীর মনে হয়, সেদিনও চালিয়ে যান, কারণ নিয়মিত উপস্থিত থাকাই অভ্যাস গড়ে তোলে।';
+      'রোজকার ছোট ছোট কাজ মিলেই বড় পরিবর্তন আসে। যেদিন গতি কম মনে হয়, সেদিনও থেমো না, রোজ হাজির থাকাটাই অভ্যাস গড়ে।';
 
   @override
   String get gallerySampleConjuncts =>
@@ -216,7 +215,7 @@ class AppLocalizationsBn extends AppLocalizations {
         intl.NumberFormat.decimalPattern(localeName);
     final String totalString = totalNumberFormat.format(total);
 
-    return '$totalStringটির মধ্যে $doneStringটি সম্পন্ন';
+    return '$totalStringটার মধ্যে $doneStringটা হলো';
   }
 
   @override
@@ -234,29 +233,29 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
-  String get goalMarkDone => 'সম্পন্ন করুন';
+  String get goalMarkDone => 'করে ফেলেছি';
 
   @override
-  String get goalUndo => 'ফিরিয়ে নিন';
+  String get goalUndo => 'ফিরিয়ে নাও';
 
   @override
-  String get goalDoneLabel => 'সম্পন্ন';
+  String get goalDoneLabel => 'হয়ে গেছে';
 
   @override
   String get goalPendingLabel => 'এখনও বাকি';
 
   @override
-  String get addGoal => 'লক্ষ্য যোগ করুন';
+  String get addGoal => 'কাজ যোগ করো';
 
   @override
-  String get archivedGoalsTitle => 'আর্কাইভ করা লক্ষ্য';
+  String get archivedGoalsTitle => 'তুলে রাখা কাজ';
 
   @override
-  String get todayNothingTitle => 'আজ কোনো লক্ষ্য নেই';
+  String get todayNothingTitle => 'আজ ছুটি';
 
   @override
   String get todayNothingMessage =>
-      'বিশ্রাম নিন। পরের নির্ধারিত দিনে লক্ষ্যগুলো আবার আসবে।';
+      'আজ কোনো কাজ নেই। জিরিয়ে নাও, পরের দিন আবার আসব।';
 
   @override
   String todayNextOn(String day) {
@@ -264,22 +263,22 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
-  String get todayAllDoneTitle => 'আজকের সব লক্ষ্য পূরণ!';
+  String get todayAllDoneTitle => 'সব হয়ে গেছে।';
 
   @override
-  String get todayAllDoneMessage => 'আপনি লেগে ছিলেন। কাল আবার দেখা হবে।';
+  String get todayAllDoneMessage => 'আজ আর জ্বালাব না। কাল আবার আসছি।';
 
   @override
-  String get editorNewTitle => 'নতুন লক্ষ্য';
+  String get editorNewTitle => 'নতুন কাজ';
 
   @override
-  String get editorEditTitle => 'লক্ষ্য সম্পাদনা';
+  String get editorEditTitle => 'কাজটা বদলাও';
 
   @override
-  String get editorSave => 'সংরক্ষণ করুন';
+  String get editorSave => 'সেভ করো';
 
   @override
-  String get editorPresets => 'যেখান থেকে শুরু';
+  String get editorPresets => 'চাইলে এখান থেকে নাও';
 
   @override
   String get presetRead => 'বই পড়া';
@@ -294,7 +293,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get presetStudy => 'পড়াশোনা';
 
   @override
-  String get fieldTitle => 'লক্ষ্য';
+  String get fieldTitle => 'কী করবে?';
 
   @override
   String get fieldTitleHint => 'যেমন: বই পড়া';
@@ -306,19 +305,19 @@ class AppLocalizationsBn extends AppLocalizations {
   String get fieldColor => 'রং';
 
   @override
-  String get fieldMinutes => 'দৈনিক লক্ষ্য';
+  String get fieldMinutes => 'রোজ কতক্ষণ';
 
   @override
-  String get fieldDays => 'যেসব দিনে';
+  String get fieldDays => 'কোন কোন দিন';
 
   @override
-  String get minutesCustom => 'নিজে লিখুন';
+  String get minutesCustom => 'নিজে লেখো';
 
   @override
   String get minutesCustomLabel => 'মিনিট';
 
   @override
-  String get errorTitleEmpty => 'লক্ষ্যের একটি নাম দিন।';
+  String get errorTitleEmpty => 'কাজটার একটা নাম দাও।';
 
   @override
   String errorTitleTooLong(int max) {
@@ -327,7 +326,7 @@ class AppLocalizationsBn extends AppLocalizations {
     );
     final String maxString = maxNumberFormat.format(max);
 
-    return '$maxStringটি অক্ষরের মধ্যে লিখুন।';
+    return '$maxString অক্ষরের মধ্যে লেখো।';
   }
 
   @override
@@ -341,11 +340,11 @@ class AppLocalizationsBn extends AppLocalizations {
     );
     final String maxString = maxNumberFormat.format(max);
 
-    return '$minString থেকে $maxString মিনিটের মধ্যে বেছে নিন।';
+    return '$minString থেকে $maxString মিনিটের মধ্যে বেছে নাও।';
   }
 
   @override
-  String get errorNoDays => 'অন্তত একটি দিন বেছে নিন।';
+  String get errorNoDays => 'অন্তত একটা দিন বেছে নাও।';
 
   @override
   String titleCounter(int count, int max) {
@@ -361,19 +360,19 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
-  String get discardTitle => 'পরিবর্তনগুলো বাদ দেবেন?';
+  String get discardTitle => 'বদলগুলো বাদ দেবে?';
 
   @override
-  String get discardBody => 'এই লক্ষ্যে করা পরিবর্তনগুলো সংরক্ষণ হবে না।';
+  String get discardBody => 'এই কাজে যা বদলেছ, সেভ হবে না।';
 
   @override
-  String get discardConfirm => 'বাদ দিন';
+  String get discardConfirm => 'বাদ দাও';
 
   @override
-  String get keepEditing => 'সম্পাদনা চালিয়ে যান';
+  String get keepEditing => 'আরও বদলাই';
 
   @override
-  String get selectedLabel => 'নির্বাচিত';
+  String get selectedLabel => 'বাছা হয়েছে';
 
   @override
   String get iconBook => 'বই';
@@ -418,7 +417,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get colorHoney => 'মধু';
 
   @override
-  String get colorSage => 'সেজ';
+  String get colorSage => 'পাতা';
 
   @override
   String get colorTeal => 'টিল';
@@ -433,66 +432,66 @@ class AppLocalizationsBn extends AppLocalizations {
   String get detailsLastSevenDays => 'গত ৭ দিন';
 
   @override
-  String get detailsRepeat => 'যেসব দিনে';
+  String get detailsRepeat => 'কোন কোন দিন';
 
   @override
   String get everyDay => 'প্রতিদিন';
 
   @override
-  String get goalArchive => 'আর্কাইভ করুন';
+  String get goalArchive => 'তুলে রাখো';
 
   @override
-  String get goalRestore => 'ফিরিয়ে আনুন';
+  String get goalRestore => 'ফিরিয়ে আনো';
 
   @override
-  String get goalDelete => 'লক্ষ্য মুছে ফেলুন';
+  String get goalDelete => 'কাজটা মুছে ফেলো';
 
   @override
-  String get goalEdit => 'সম্পাদনা';
+  String get goalEdit => 'বদলাও';
 
   @override
-  String get deleteGoalTitle => 'এই লক্ষ্যটি মুছে ফেলবেন?';
+  String get deleteGoalTitle => 'কাজটা মুছে ফেলবে?';
 
   @override
   String get deleteGoalBody =>
-      'এটি আপনার তালিকা থেকে সরে যাবে। ইতিহাস থেকে যাবে, তাই আপনার স্ট্রিক ঠিক থাকবে।';
+      'তালিকা থেকে সরে যাবে, কিন্তু আগের হিসাব থেকে যাবে। টানা দিন ঠিক থাকবে।';
 
   @override
-  String get goalArchivedNotice => 'লক্ষ্য আর্কাইভ করা হয়েছে';
+  String get goalArchivedNotice => 'কাজটা তুলে রাখা হলো';
 
   @override
-  String get goalRestoredNotice => 'লক্ষ্য ফিরিয়ে আনা হয়েছে';
+  String get goalRestoredNotice => 'কাজটা ফিরিয়ে আনা হলো';
 
   @override
-  String get goalDeletedNotice => 'লক্ষ্য মুছে ফেলা হয়েছে';
+  String get goalDeletedNotice => 'কাজটা মুছে ফেলা হলো';
 
   @override
-  String get archivedEmptyTitle => 'কোনো আর্কাইভ করা লক্ষ্য নেই';
+  String get archivedEmptyTitle => 'তুলে রাখা কিছু নেই';
 
   @override
   String get archivedEmptyMessage =>
-      'আর্কাইভ করা লক্ষ্যগুলো এখানে থাকে। যেকোনো সময় ফিরিয়ে আনতে পারবেন।';
+      'যে কাজ তুলে রাখবে, এখানে থাকবে। যখন খুশি ফিরিয়ে আনতে পারবে।';
 
   @override
-  String get archivedBadge => 'আর্কাইভ করা';
+  String get archivedBadge => 'তুলে রাখা';
 
   @override
-  String get statusCompleted => 'সম্পন্ন';
+  String get statusCompleted => 'হয়েছে';
 
   @override
-  String get statusMissed => 'বাদ পড়েছে';
+  String get statusMissed => 'হয়নি';
 
   @override
-  String get statusPending => 'এখনও বাকি';
+  String get statusPending => 'বাকি';
 
   @override
-  String get statusRestDay => 'বিশ্রামের দিন';
+  String get statusRestDay => 'ছুটি';
 
   @override
   String get statusBeforeStart => 'শুরুর আগে';
 
   @override
-  String get statusNoRecord => 'কোনো রেকর্ড নেই';
+  String get statusNoRecord => 'হিসাব নেই';
 
   @override
   String dayStatusLabel(String day, String status) {
@@ -501,11 +500,11 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String repeatsOn(String days) {
-    return 'যেসব দিনে: $days';
+    return 'কোন কোন দিন: $days';
   }
 
   @override
-  String get errorSessionActive => 'আগে ফোকাস সেশনটি শেষ করুন।';
+  String get errorSessionActive => 'আগে চলতি সেশনটা শেষ করো।';
 
   @override
   String focusTimeLeft(int minutes) {
@@ -523,108 +522,129 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
-  String get focusPause => 'বিরতি';
+  String get focusPause => 'একটু থামি';
 
   @override
   String get focusResume => 'আবার শুরু';
 
   @override
-  String get focusEnd => 'সেশন শেষ করুন';
+  String get focusEnd => 'শেষ করি';
 
   @override
-  String get focusPaused => 'বিরতিতে আছে';
+  String get focusPaused => 'থেমে আছে';
 
   @override
-  String get focusEndTitle => 'সেশনটি শেষ করবেন?';
+  String get focusEndTitle => 'আজ এখানেই থামবে?';
 
   @override
-  String get focusEndBody => 'এ পর্যন্ত ফোকাস করা সময় সংরক্ষিত থাকবে।';
+  String get focusEndBody => 'এতক্ষণ যা করেছ, সেটা গোনা থাকবে।';
 
   @override
-  String get focusKeepGoing => 'চালিয়ে যান';
+  String get focusKeepGoing => 'না, চালিয়ে যাই';
 
   @override
-  String get focusCompleteTitle => 'লক্ষ্য পূরণ হয়েছে!';
+  String get focusCompleteTitle => 'হয়ে গেছে!';
 
   @override
-  String get focusCompleteBody => 'আজও আপনি লেগে ছিলেন।';
+  String get focusCompleteBody => 'আজও লেগে ছিলে। এবার আমি একটু ঘুমাই।';
 
   @override
   String get focusDone => 'ঠিক আছে';
 
   @override
-  String get focusEndedTitle => 'সেশন শেষ';
+  String get focusEndedTitle => 'আজকের মতো থামলে';
 
   @override
-  String get focusEndedBody => 'আপনার ফোকাস করা সময় সংরক্ষিত হয়েছে।';
+  String get focusEndedBody => 'যতটুকু করেছ, গোনা হয়ে গেছে।';
 
   @override
   String focusForDay(String day) {
-    return '$day-এর জন্য গণনা হবে';
+    return '$day-এর হিসাবে গোনা হবে';
   }
 
   @override
-  String get focusClose => 'বন্ধ করুন';
+  String get focusClose => 'বন্ধ করো';
 
   @override
-  String get goalStart => 'শুরু করুন';
+  String get goalStart => 'শুরু করি';
 
   @override
-  String get goalContinue => 'চালিয়ে যান';
+  String get goalContinue => 'আবার ধরি';
 
   @override
-  String get goalBackToSession => 'সেশনে ফিরুন';
+  String get goalBackToSession => 'সেশনে ফিরি';
 
   @override
-  String get conflictTitle => 'একটি সেশন আগে থেকেই চলছে';
+  String get conflictTitle => 'আরেকটা সেশন চলছে';
 
   @override
   String conflictBody(String goal) {
-    return '“$goal” চলছে। সেখানে ফিরে যান, অথবা সেটি শেষ করে এটি শুরু করুন।';
+    return '“$goal” চলছে। ওটাতে ফিরে যাও, নাহলে ওটা থামিয়ে এটা শুরু করো।';
   }
 
   @override
-  String get conflictReturn => 'সেখানে ফিরে যান';
+  String get conflictReturn => 'ওটাতে ফিরি';
 
   @override
-  String get conflictEndAndStart => 'সেটি শেষ করে এটি শুরু করুন';
+  String get conflictEndAndStart => 'ওটা থামিয়ে এটা শুরু করি';
 
   @override
   String miniBarOpen(String goal) {
-    return 'ফোকাস সেশন খুলুন: $goal';
+    return 'ফোকাস সেশন খোলো: $goal';
   }
 
   @override
   String get notifChannelName => 'ফোকাস টাইমার';
 
   @override
-  String get notifChannelDescription => 'ফোকাস সেশন লক্ষ্যে পৌঁছালে জানায়।';
+  String get notifChannelDescription => 'সেশনের সময় পূরণ হলে জানায়।';
 
   @override
   String notifFocusDoneTitle(String goal) {
-    return 'ফোকাস সম্পন্ন: $goal';
+    return 'হয়ে গেছে: $goal';
   }
 
   @override
-  String get notifFocusDoneBody => 'আজকের লক্ষ্য পূরণ হয়েছে। দারুণ!';
+  String get notifFocusDoneBody => 'আজকেরটা শেষ। আমি এবার চুপ।';
 
   @override
-  String get permTitle => 'সময় শেষ হলে জানাব?';
+  String get permTitle => 'সময় হলে জানিয়ে দেব?';
 
   @override
   String get permBody =>
-      'সেশন লক্ষ্যে পৌঁছালে একটি নোটিফিকেশন পাঠাব, অ্যাপ বন্ধ থাকলেও। নোটিফিকেশন ছাড়াও টাইমার চলবে।';
+      'সেশনের সময় পূরণ হলে একটা নোটিফিকেশন পাঠাব, অ্যাপ বন্ধ থাকলেও। না দিলেও টাইমার চলবে।';
 
   @override
-  String get permAllow => 'নোটিফিকেশন চালু করুন';
+  String get permAllow => 'হ্যাঁ, জানিও';
 
   @override
   String get permNotNow => 'এখন না';
 
   @override
-  String get settingsPreciseAlerts => 'সঠিক সময়ে সতর্কবার্তা';
+  String get settingsPreciseAlerts => 'একদম ঠিক সময়ে জানাও';
 
   @override
   String get settingsPreciseAlertsBody =>
-      'সতর্কবার্তা কয়েক মিনিট দেরিতে আসতে পারে। নির্ভুল অ্যালার্মের অনুমতি দিতে ট্যাপ করুন।';
+      'নোটিফিকেশন কয়েক মিনিট দেরিতে আসতে পারে। একদম ঠিক সময়ে পেতে এখানে ট্যাপ করে অনুমতি দাও।';
+
+  @override
+  String get kakuNotStarted => 'এখনও শুরুই করোনি? আমি কিন্তু বসে আছি।';
+
+  @override
+  String get kakuStarted => 'শুরু তো করেছ। শেষটাও করে ফেলো।';
+
+  @override
+  String get kakuRunning => 'চলছে, চলুক। আমি পাহারায় আছি।';
+
+  @override
+  String get kakuEmpty => 'কা?';
+
+  @override
+  String get kakuFocus => 'চুপ করে বসে আছি। তুমি কাজটা করো।';
+
+  @override
+  String get kakuPaused => 'থামলে? বেশিক্ষণ না কিন্তু।';
+
+  @override
+  String get galleryKaku => 'কাকু';
 }

@@ -125,13 +125,13 @@ abstract class AppLocalizations {
   /// No description provided for @todayEmptyTitle.
   ///
   /// In en, this message translates to:
-  /// **'No goal yet'**
+  /// **'Nothing here? Then who do I nag?'**
   String get todayEmptyTitle;
 
   /// No description provided for @todayEmptyMessage.
   ///
   /// In en, this message translates to:
-  /// **'Set a daily goal and we\'ll help you stick with it.'**
+  /// **'Pick one thing to do every day. I\'ll keep reminding you until it\'s done.'**
   String get todayEmptyMessage;
 
   /// No description provided for @streakEmptyTitle.
@@ -143,7 +143,7 @@ abstract class AppLocalizations {
   /// No description provided for @streakEmptyMessage.
   ///
   /// In en, this message translates to:
-  /// **'Complete today\'s goal to light your first day.'**
+  /// **'Finish today\'s goal and day one starts counting.'**
   String get streakEmptyMessage;
 
   /// No description provided for @settingsTitle.
@@ -461,7 +461,7 @@ abstract class AppLocalizations {
   /// No description provided for @goalMarkDone.
   ///
   /// In en, this message translates to:
-  /// **'Mark as done'**
+  /// **'I did it'**
   String get goalMarkDone;
 
   /// No description provided for @goalUndo.
@@ -497,13 +497,13 @@ abstract class AppLocalizations {
   /// No description provided for @todayNothingTitle.
   ///
   /// In en, this message translates to:
-  /// **'Nothing scheduled today'**
+  /// **'Day off'**
   String get todayNothingTitle;
 
   /// No description provided for @todayNothingMessage.
   ///
   /// In en, this message translates to:
-  /// **'Enjoy the rest. Your goals come back on their next day.'**
+  /// **'Nothing scheduled today. Rest up, I\'ll be back next time.'**
   String get todayNothingMessage;
 
   /// No description provided for @todayNextOn.
@@ -521,7 +521,7 @@ abstract class AppLocalizations {
   /// No description provided for @todayAllDoneMessage.
   ///
   /// In en, this message translates to:
-  /// **'You showed up. See you tomorrow.'**
+  /// **'I\'ll leave you alone today. Back tomorrow.'**
   String get todayAllDoneMessage;
 
   /// No description provided for @editorNewTitle.
@@ -965,13 +965,13 @@ abstract class AppLocalizations {
   /// No description provided for @focusEndTitle.
   ///
   /// In en, this message translates to:
-  /// **'End this session?'**
+  /// **'Stop here for today?'**
   String get focusEndTitle;
 
   /// No description provided for @focusEndBody.
   ///
   /// In en, this message translates to:
-  /// **'The time you\'ve focused so far is saved.'**
+  /// **'The time you\'ve put in still counts.'**
   String get focusEndBody;
 
   /// No description provided for @focusKeepGoing.
@@ -989,7 +989,7 @@ abstract class AppLocalizations {
   /// No description provided for @focusCompleteBody.
   ///
   /// In en, this message translates to:
-  /// **'You stuck with it today.'**
+  /// **'You stuck with it today. Nap time for me.'**
   String get focusCompleteBody;
 
   /// No description provided for @focusDone.
@@ -1001,13 +1001,13 @@ abstract class AppLocalizations {
   /// No description provided for @focusEndedTitle.
   ///
   /// In en, this message translates to:
-  /// **'Session ended'**
+  /// **'Stopped for now'**
   String get focusEndedTitle;
 
   /// No description provided for @focusEndedBody.
   ///
   /// In en, this message translates to:
-  /// **'Your focus time is saved.'**
+  /// **'What you did is counted.'**
   String get focusEndedBody;
 
   /// No description provided for @focusForDay.
@@ -1085,13 +1085,13 @@ abstract class AppLocalizations {
   /// No description provided for @notifFocusDoneTitle.
   ///
   /// In en, this message translates to:
-  /// **'Focus complete: {goal}'**
+  /// **'Done: {goal}'**
   String notifFocusDoneTitle(String goal);
 
   /// No description provided for @notifFocusDoneBody.
   ///
   /// In en, this message translates to:
-  /// **'You reached today\'s target. Nice work.'**
+  /// **'That\'s today\'s done. I\'ll be quiet now.'**
   String get notifFocusDoneBody;
 
   /// No description provided for @permTitle.
@@ -1103,13 +1103,13 @@ abstract class AppLocalizations {
   /// No description provided for @permBody.
   ///
   /// In en, this message translates to:
-  /// **'We\'ll send one notification when your session reaches its target, even if the app is closed. The timer works either way.'**
+  /// **'I\'ll send one notification when your session reaches its target, even if the app is closed. The timer works either way.'**
   String get permBody;
 
   /// No description provided for @permAllow.
   ///
   /// In en, this message translates to:
-  /// **'Allow notifications'**
+  /// **'Yes, tell me'**
   String get permAllow;
 
   /// No description provided for @permNotNow.
@@ -1129,6 +1129,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Alerts may arrive a few minutes late. Tap to allow exact alarms.'**
   String get settingsPreciseAlertsBody;
+
+  /// No description provided for @kakuNotStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Not started yet? I\'m right here, waiting.'**
+  String get kakuNotStarted;
+
+  /// No description provided for @kakuStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ve started. Now finish it.'**
+  String get kakuStarted;
+
+  /// No description provided for @kakuRunning.
+  ///
+  /// In en, this message translates to:
+  /// **'It\'s running. I\'m keeping watch.'**
+  String get kakuRunning;
+
+  /// Kaku the crow's one-word call on the empty Today screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Caw?'**
+  String get kakuEmpty;
+
+  /// No description provided for @kakuFocus.
+  ///
+  /// In en, this message translates to:
+  /// **'I\'ll sit quietly. You get on with it.'**
+  String get kakuFocus;
+
+  /// No description provided for @kakuPaused.
+  ///
+  /// In en, this message translates to:
+  /// **'Taking a break? Not too long, mind.'**
+  String get kakuPaused;
+
+  /// No description provided for @galleryKaku.
+  ///
+  /// In en, this message translates to:
+  /// **'Kaku'**
+  String get galleryKaku;
 }
 
 class _AppLocalizationsDelegate

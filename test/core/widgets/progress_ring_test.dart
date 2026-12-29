@@ -35,7 +35,7 @@ void main() {
       const ProgressRing(value: 0.25),
       locale: const Locale('bn'),
     );
-    expect(find.bySemanticsLabel(RegExp('সম্পন্ন')), findsOneWidget);
+    expect(find.bySemanticsLabel(RegExp('হয়েছে')), findsOneWidget);
     handle.dispose();
   });
 
