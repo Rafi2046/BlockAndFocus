@@ -44,7 +44,7 @@ hex values in widgets.
 - **Kaku** (`core/widgets/kaku/`): a `CustomPainter`, no image assets. Poses:
   `watching` (default), `shouting` (open beak, use it when something is waiting
   on the user), `proud` (head up, after a completion), `asleep` (all done, rest
-  day). Kaku is decorative for screen readers (`ExcludeSemantics`). Its line is
+  day), `sulking` (turned away, heavy lid: late-day reminders only). Kaku is decorative for screen readers (`ExcludeSemantics`). Its line is
   real text next to it.
 - **Motion:** Kaku bobs once when it appears, pecks when tapped, and hops on a
   completion. Every animation is finite (no repeats, so tests settle) and goes

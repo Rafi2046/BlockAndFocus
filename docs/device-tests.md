@@ -164,119 +164,151 @@ Notes:
 
 ---
 
-## Phase 4: reminders (planned; feature not built yet)
+## Phase 4: reminders
 
-These entries describe the planned behaviour, so testing can start the
-moment it lands. Expected results may be refined when the code exists.
+Built. Use **Settings → Reminders (debug)** (`/debug/reminders`, debug builds)
+to see the plan, the plugin's pending count, the last reminder that *should*
+have fired (Android doesn't report delivery, so measure arrival yourself),
+the last action and which isolate handled it (`snooze@background`).
+"Fast intervals" there: Gentle 4, Normal 2, Crazy 1 min, snooze and pause
+1 min. Not for Doze or delay measurements.
 
 ### DT-R01 Reminder arrives with the app killed
-- **Steps:** Goal with reminders at Normal, start time 2 minutes from now (or
-  Fast intervals on). Kill the app.
-- **Expected:** First reminder near the start time; later ones at the cadence.
-  One notification in the tray at a time.
-- **Record:** Each scheduled vs arrival time.
+- **Steps:** A goal with reminders on, Normal, start time 2 minutes from now
+  (or Fast intervals on). Swipe the app away. Wait for three reminders.
+- **Expected:** First near the start time, then at the cadence. Kaku's
+  yellow-disc icon beside the text. Only one reminder in the tray at a time
+  (the previous one times out as the next arrives).
+- **Record:** Scheduled (debug screen) vs arrival for each.
 - **Status:** NOT TESTED
 
-### DT-R02 Screen locked for an hour, each intensity
-- **Real intervals.** Three runs (or three goals on three days): Gentle,
-  Normal, Crazy. Lock, unplug, leave still for 60 minutes.
-- **Expected:** Reminders arrive late but none are lost or duplicated;
-  record each delay. Repeat Crazy with exact alerts allowed.
-- **Record:** Table of scheduled vs arrived, with and without exact alerts.
+### DT-R02 Screen locked for an hour, each intensity (real intervals)
+- **Steps:** Three runs: Gentle, Normal, Crazy. Unplug, lock, leave still for
+  60 minutes. Repeat Crazy with precise alerts allowed.
+- **Expected:** Late but none lost or duplicated. Crazy without precise
+  alerts: expect 30–60 min gaps in deep Doze; with: ~10–20 min.
+- **Record:** Table of scheduled vs arrived, with and without precise alerts.
 - **Status:** NOT TESTED
 
 ### DT-R03 "শুরু করি" from a killed state
-- **Expected:** The app opens on that goal's focus session, which is running.
-  If another session runs: the conflict sheet.
+- **Expected:** The app opens on that goal's running focus session. If
+  another goal's session is active: the conflict sheet. If that goal's session
+  is paused: the paused session opens.
 - **Record:** Time from tap to focus screen.
 - **Status:** NOT TESTED
 
 ### DT-R04 "১৫ মিনিট পরে" from a killed state
-- **Expected:** The app does not open; the notification disappears; the next
-  reminder comes ~15 minutes later (Fast: ~1 minute); the cadence continues
-  from there.
+- **Expected:** The app doesn't open; the notification goes away; the next
+  reminder comes ~15 min later (Fast: ~1 min) for the whole stream; the debug
+  screen shows `snooze@background`.
 - **Record:** Actual snooze delay.
 - **Status:** NOT TESTED
 
 ### DT-R05 "আজ আর না" from a killed state
-- **Expected:** The app does not open; that goal is never mentioned again
-  today; other goals keep reminding; it is not marked done; tomorrow it
-  reminds as normal.
+- **Expected:** The app doesn't open; that goal is never named again today;
+  other goals keep reminding; it is not marked done; tomorrow it's back.
 - **Status:** NOT TESTED
 
-### DT-R06 Action while the app is open
-- **Steps:** Open Today, pull the shade, tap "আজ আর না" / "১৫ মিনিট পরে".
-- **Expected:** Works the same; no "database is locked" error; Today reflects
-  the change after returning to the app.
+### DT-R06 Action while the app is open, shade only
+- **Steps:** Today open with two goals. Pull the shade down, tap "আজ আর না"
+  on a reminder, push the shade up without leaving the app.
+- **Expected:** No "database is locked" error; within ~2 s the app has
+  re-read (debug screen: the mute appears without pressing Refresh after
+  reopening it). The other goal still reminds.
 - **Status:** NOT TESTED
 
 ### DT-R07 No reminder after completion
-- **Steps:** Complete a goal (timer and, separately, "করে ফেলেছি") just before
-  a scheduled reminder. Kill the app.
-- **Expected:** No reminder for it afterwards; if others remain, they no longer
-  mention it.
+- **Steps:** Complete a goal (timer, and separately "করে ফেলেছি") just before a
+  reminder. Kill the app.
+- **Expected:** No reminder about it today; a reminder already in the tray for
+  it disappears; others no longer name it.
 - **Status:** NOT TESTED
 
-### DT-R08 No reminders during a running session
-- **Expected:** Silence while a session runs (locked or not); reminders resume
-  if it's ended early.
+### DT-R08 Running and paused sessions
+- **Expected:** Silence while a session runs, locked or not. Paused: a
+  reminder 15 min after the pause (Fast: 1 min) with "থেমে আছে" in the body;
+  "শুরু করি" returns to the session.
 - **Status:** NOT TESTED
 
 ### DT-R09 Quiet hours and the final reminder
-- **Steps:** Set quiet hours to start 20 minutes from now.
-- **Expected:** One final reminder shortly before quiet hours; nothing during
-  them; reminders resume when they end (if the day isn't over).
+- **Steps:** Set quiet hours to start 30 minutes from now.
+- **Expected:** One final reminder 15 min before; nothing during quiet hours;
+  reminders resume when they end.
 - **Status:** NOT TESTED
 
 ### DT-R10 Reboot
 - **Ask first.** Schedule reminders, reboot, don't open the app.
-- **Expected:** Reminders still arrive (restored by the plugin's boot
-  receiver).
+- **Expected:** Reminders still arrive (the plugin's boot receiver).
 - **Status:** NOT TESTED
 
 ### DT-R11 Date or time zone change
 - **Ask first.**
-- **Expected:** With the app killed, scheduled reminders keep their original
-  instants (a known limit). After opening the app, the schedule is rebuilt for
-  the new local time.
+- **Expected:** With the app killed, reminders keep their original instants
+  (known gap). After opening the app, the schedule follows the new local time.
 - **Status:** NOT TESTED
 
 ### DT-R12 Seven days without opening the app
 - **Real time, or ask first before changing the date.**
-- **Expected:** Reminders thin out day by day as planned (see the Phase 4
-  plan) and stop after day 7.
+- **Expected:** Day 2: 8, day 3: 5, day 4: 3, days 5–6: 2, day 7: 1 at the
+  earliest start time, then nothing. Opening the app or tapping any action
+  restarts from day 1.
 - **Status:** NOT TESTED
 
-### DT-R13 Notification image (Kaku)
-- **Expected:** Kaku's pose shows as the large icon, sharp, in light and dark
-  shades, on stock Android and One UI. If unreliable, the plan drops it.
+### DT-R13 Kaku icon
+- **Expected:** The yellow-disc Kaku is sharp in light and dark shades, on
+  stock Android and One UI; the pose changes through the day (watching →
+  shouting → sulking; asleep for the final). Also in a **release** build
+  (resource shrinking keeps it).
 - **Status:** NOT TESTED
 
-### DT-R14 Battery help links
-- **Per vendor (Samsung, Xiaomi, Oppo, Vivo, as available).**
-- **Expected:** Each button opens the right system page or a sensible
-  fallback; never crashes. Note which pages are reachable.
+### DT-R14 Battery help links (Samsung, Xiaomi, Oppo, Vivo as available)
+- **Expected:** "ফোনের ব্যাকগ্রাউন্ড সেটিং খোলো" opens the vendor page, or the app's
+  settings page with a note; never crashes. Note which pages open.
 - **Status:** NOT TESTED
 
-### DT-R15 Permission denied state
-- **Steps:** Deny notifications in system settings.
-- **Expected:** Settings and the editor show a calm explanation with a button
-  to the system page; nothing nags; the timer still works.
+### DT-R15 Notifications denied
+- **Expected:** Settings and the editor show sleeping Kaku: "নোটিফিকেশন বন্ধ, তাই
+  আমি চুপ।" with one button to the system page; nothing nags elsewhere; the
+  timer still works.
 - **Status:** NOT TESTED
 
-### DT-R16 Test notification
-- **Expected:** Arrives at once with the actions; each action behaves as
-  above.
+### DT-R16 Test reminder
+- **Expected:** Arrives at once with the three buttons; snooze and mute on it
+  do nothing harmful (it names no goal); "শুরু করি" just opens the app.
 - **Status:** NOT TESTED
 
 ### DT-R17 Samsung "Sleeping apps"
-- **Steps:** Put the app in One UI's Sleeping apps / Deep sleeping apps; repeat
-  DT-R01.
-- **Expected:** Record what happens (likely: reminders stop). The battery help
-  screen explains how to undo it.
+- **Steps:** Put the app in Sleeping apps / Deep sleeping apps; repeat DT-R01.
+- **Expected:** Record what happens (likely: reminders stop). Battery help
+  explains how to undo it.
 - **Status:** NOT TESTED
 
 ### DT-R18 Language change
-- **Expected:** After switching language, pending reminders and the channel
-  name use the new language.
+- **Expected:** After switching language, pending reminders and the
+  channel name ("কাকুর তাগাদা" / "Kaku's nudges") follow it, also for reminders
+  re-planned by a background action.
+- **Status:** NOT TESTED
+
+### DT-R19 Precise alerts revoked
+- **Steps:** Allow precise alerts, open the app, then revoke them in system
+  settings and return to the app.
+- **Expected:** The debug screen shows no mismatch after the forced re-plan;
+  reminders still arrive (inexactly).
+- **Status:** NOT TESTED
+
+### DT-R20 Completion racing a snooze
+- **Steps:** With the app open, tap "১৫ মিনিট পরে" on a reminder and at once
+  complete that goal in the app.
+- **Expected:** No later reminder names the completed goal.
+- **Status:** NOT TESTED
+
+### DT-R21 Crazy setup
+- **Steps:** Pick নাছোড়বান্দা without precise alerts.
+- **Expected:** The sheet shows the 10-minute times, the delay note and a
+  button to precise alerts; "এভাবেই চলুক" saves Crazy without them.
+- **Status:** NOT TESTED
+
+### DT-R22 Background action in a release build
+- **Steps:** Release APK, app killed, tap "আজ আর না".
+- **Expected:** Works as DT-R05 (the entry point survives tree shaking).
 - **Status:** NOT TESTED

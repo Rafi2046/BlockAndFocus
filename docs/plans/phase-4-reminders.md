@@ -1,7 +1,8 @@
 # Phase 4 plan: reminders
 
-Status: **approved** (rev 2, with the decisions and changes in §0b). Where
-§0b and a later section disagree, §0b wins.
+Status: **built** (rev 2, §0b). Where §0b and a later section disagree,
+§0b wins. What changed while building is in §0c. Kaku's lines are still
+waiting for approval.
 
 ## 0. Preconditions
 
@@ -95,6 +96,25 @@ DT-D06 checks the device rendering.
   plugin's own pending list, which is the only truth that matters. A small
   `reminder_log` table keeps what was applied, for the debug screen's "last
   fired" (pruned after 2 days).
+
+## 0c. As built: differences from this plan
+
+- **Permission isn't asked when reminders are switched on.** Reminders are
+  on by default for every goal, so a prompt on toggle would rarely appear.
+  The first Start still asks, once (Phase 3). Where reminders are set
+  (Settings, editor), a calm note shows when notifications are off.
+- **No `reminder_schedule` table and no `active_date` or `last_planned_at`
+  columns.** The applier diffs against the plugin. `reminder_log` keeps
+  what was applied, and its newest `applied_at` is "last planned". Writing
+  the state row after each plan would have woken the coordinator again.
+- **Large icon on a signal-yellow disc.** The beak is drawn in crow shade
+  there, because a yellow beak on yellow would vanish.
+- **Body text and button labels** (from the lines file's "supporting
+  strings") are wired in, because actions need labels. The 55 pool lines
+  aren't; titles use one interim line, `reminderInterimTitle`.
+- **Battery steps keep the system's English menu names** inside Bangla
+  sentences, because that's what most phones show. Please check this
+  during review.
 
 ## 1. Behaviour in one paragraph
 

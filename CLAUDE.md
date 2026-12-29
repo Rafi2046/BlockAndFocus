@@ -98,6 +98,47 @@ Use original branding: no Duolingo names, characters or artwork.
   plugin's own intent, not a deep link, so Flutter's release-mode intent
   verification doesn't affect them.
 
+## Reminders
+
+- The planner (`features/reminders/domain`) is pure: snapshot + now + zone
+  + budget in, reminders out. Every scheduling rule lives and is tested
+  there; device bugs are fixed in `data/` or `core/notifications`, not in
+  the planner. Plan doc: `docs/plans/phase-4-reminders.md`.
+- One stream: it fires at the shortest interval among the due goals; the
+  lead goal is named and the others are mentioned. Gentle 2 h, Normal 45 min,
+  Crazy 10 min (stored key `persistent`, shown as নাছোড়বান্দা; never rename).
+  Tone goes by time since the lead came due, not by count. A final reminder
+  comes 15 min before quiet hours (or midnight). Then a fade: days 2–7 get
+  8/5/3/2/2/1, and nothing after.
+- Budgets (`ReminderBudget`): Android 172 (of about 500 alarms), iOS 63
+  (64 minus the timer). Thin evenly; never drop the final reminder.
+- Snooze pauses the whole stream; "আজ আর না" mutes one goal for today
+  (`reminder_mutes`, never `daily_logs`). A running session silences
+  everything; a pause resumes reminders after 15 min with the paused lines.
+- Ids: timer 1, test 2, reminders `10000 + epochMinute % 20160`, stable per
+  minute, so re-plans touch only what changed. The applier diffs against
+  the plugin's pending list.
+- `ReminderEngine` (load → plan → render → apply) is shared by the app's
+  `ReminderCoordinator` and the background action isolate. After applying
+  it re-reads its input and re-plans if anything changed (stale plan race).
+- Snooze and mute run in the plugin's background isolate
+  (`reminderActionEntry`, `ActionBroadcastReceiver`) on their own
+  connection. Both connections use WAL and `busy_timeout`. The open app
+  notices through `ExternalWriteWatcher` (`PRAGMA data_version`, pinged
+  over `IsolateNameServer`, plus a 2 s foreground poll).
+- Settings the action isolate needs (master, quiet hours, snooze, locale)
+  live in `reminder_state`, not preferences. Recording a plan must never
+  write a table the coordinator watches (that would loop).
+- Kaku's reminder lines wait for approval in
+  `docs/copy/kaku-reminder-lines.md`; until then every title is
+  `reminderInterimTitle`. Large icons come from
+  `tool/render_kaku_icons_test.dart`; keep them in `res/raw/keep.xml`.
+- `/debug/reminders` (debug builds) shows the plan, pending count, last
+  fired (derived) and last action; developer text there isn't localized.
+- Settings pages go through `SystemSettings` (`MainActivity.kt` channel),
+  always falling back to the app's settings page. Never request
+  `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS`.
+
 ## Testing notes
 
 - In widget tests, `pump()` without a duration does not run Drift's
@@ -109,6 +150,9 @@ Use original branding: no Duolingo names, characters or artwork.
   widget test.
 - Run long test commands with a timeout or watchdog; a hung widget test
   can outlive `--timeout`.
+- `createTestContainer` turns reminders and the external-write poll off;
+  pass `planReminders: true` to test them. Fakes:
+  `FakeNotificationService` (taps, tray), `FakeSystemSettings`.
 
 ## Dates and time
 
