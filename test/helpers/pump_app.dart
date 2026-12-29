@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:drift/native.dart';
 import 'package:goal_app/core/database/app_database.dart';
+import 'package:goal_app/core/database/external_writes.dart';
 import 'package:goal_app/core/error/error_reporter.dart';
 import 'package:goal_app/core/l10n/l10n.dart';
 import 'package:goal_app/core/notifications/notification_providers.dart';
@@ -10,6 +11,7 @@ import 'package:goal_app/core/settings/locale_controller.dart';
 import 'package:goal_app/features/focus/view_models/session_supervisor.dart';
 import 'package:goal_app/core/settings/settings_repository.dart';
 import 'package:goal_app/core/theme/app_theme.dart';
+import 'package:goal_app/features/reminders/view_models/reminder_providers.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'fake_notification_service.dart';
@@ -22,6 +24,7 @@ Future<ProviderContainer> createTestContainer({
   InMemorySharedPreferencesAsync? store,
   FakeNotificationService? notifications,
   List<Override> overrides = const [],
+  bool planReminders = false,
 }) async {
   SharedPreferencesAsyncPlatform.instance =
       store ?? InMemorySharedPreferencesAsync.empty();
@@ -36,6 +39,10 @@ Future<ProviderContainer> createTestContainer({
       // The supervisor would compare the fake wall clock with a real
       // stopwatch and "see" clock jumps; it has its own tests.
       sessionCheckIntervalProvider.overrideWithValue(const Duration(days: 1)),
+      // Reminders and the external-write poll have their own tests; here
+      // they would add timers and notifications other tests don't expect.
+      reminderAutoPlanProvider.overrideWithValue(planReminders),
+      externalWriteWatcherProvider.overrideWithValue(null),
       appDatabaseProvider.overrideWith((ref) {
         final db = AppDatabase(NativeDatabase.memory());
         ref.onDispose(db.close);

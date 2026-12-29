@@ -17,6 +17,10 @@ import 'reminder_renderer.dart';
 import 'reminder_store.dart';
 import 'snapshot_loader.dart';
 
+/// Whether the `kaku_*` large icons are bundled. The app and the action
+/// isolate must agree, so both read this.
+const bool kakuLargeIcons = false;
+
 typedef L10nFor = AppLocalizations Function(String? localeTag);
 
 typedef ReplanReport = ({
@@ -40,7 +44,7 @@ final class ReminderEngine {
     required this._clock,
     this.planner = const ReminderPlanner(),
     L10nFor? l10nFor,
-    this.withLargeIcon = false,
+    this.withLargeIcon = kakuLargeIcons,
     this.beforeWrites,
   }) : _loader = SnapshotLoader(db),
        _store = ReminderStore(db),
@@ -70,12 +74,15 @@ final class ReminderEngine {
         : resolveAppLocale(PlatformDispatcher.instance.locales),
   );
 
-  /// Re-plans now; calls run one after another.
-  Future<ReplanReport> replan() {
+  /// Re-plans now; calls run one after another. [force] re-schedules every
+  /// reminder, even unchanged ones: needed when precise alerts were
+  /// allowed or revoked (Android drops exact alarms on revoke, but the
+  /// plugin still lists them as pending).
+  Future<ReplanReport> replan({bool force = false}) {
     final done = Completer<ReplanReport>();
     _queue = _queue.then((_) async {
       try {
-        done.complete(await _run());
+        done.complete(await _run(force: force));
       } catch (error, stack) {
         done.completeError(error, stack);
       }
@@ -83,7 +90,7 @@ final class ReminderEngine {
     return done.future;
   }
 
-  Future<ReplanReport> _run() async {
+  Future<ReplanReport> _run({required bool force}) async {
     var snapshot = await _loader.load(_today());
     var plan = const <PlannedReminder>[];
     ApplyStats stats = (scheduled: 0, cancelled: 0, unchanged: 0);
@@ -93,6 +100,7 @@ final class ReminderEngine {
       stats = await ReminderApplier(_service).apply(
         _render(plan, snapshot),
         beforeWrites: beforeWrites == null ? null : () => beforeWrites!(round),
+        force: force && round == 1,
       );
       await _cleanTray(snapshot, now);
       final after = await _loader.load(_today());

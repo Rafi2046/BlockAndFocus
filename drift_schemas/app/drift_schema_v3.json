@@ -867,16 +867,6 @@
             "dsl_features": []
           },
           {
-            "name": "last_planned_at",
-            "getter_name": "lastPlannedAt",
-            "moor_type": "dateTime",
-            "nullable": true,
-            "customConstraints": null,
-            "default_dart": null,
-            "default_client_dart": null,
-            "dsl_features": []
-          },
-          {
             "name": "last_action",
             "getter_name": "lastAction",
             "moor_type": "string",
@@ -1113,7 +1103,7 @@
       "sql": [
         {
           "dialect": "sqlite",
-          "sql": "CREATE TABLE IF NOT EXISTS \"reminder_state\" (\"id\" INTEGER NOT NULL DEFAULT 1 CHECK(\"id\" = 1), \"master_enabled\" INTEGER NOT NULL DEFAULT 1 CHECK (\"master_enabled\" IN (0, 1)), \"quiet_start\" INTEGER NOT NULL DEFAULT 1350 CHECK(\"quiet_start\" BETWEEN 0 AND 1439), \"quiet_end\" INTEGER NOT NULL DEFAULT 420 CHECK(\"quiet_end\" BETWEEN 0 AND 1439), \"snoozed_until\" TEXT NULL, \"locale_tag\" TEXT NULL, \"fast_intervals\" INTEGER NOT NULL DEFAULT 0 CHECK (\"fast_intervals\" IN (0, 1)), \"last_planned_at\" TEXT NULL, \"last_action\" TEXT NULL, \"last_action_at\" TEXT NULL, PRIMARY KEY (\"id\"));"
+          "sql": "CREATE TABLE IF NOT EXISTS \"reminder_state\" (\"id\" INTEGER NOT NULL DEFAULT 1 CHECK(\"id\" = 1), \"master_enabled\" INTEGER NOT NULL DEFAULT 1 CHECK (\"master_enabled\" IN (0, 1)), \"quiet_start\" INTEGER NOT NULL DEFAULT 1350 CHECK(\"quiet_start\" BETWEEN 0 AND 1439), \"quiet_end\" INTEGER NOT NULL DEFAULT 420 CHECK(\"quiet_end\" BETWEEN 0 AND 1439), \"snoozed_until\" TEXT NULL, \"locale_tag\" TEXT NULL, \"fast_intervals\" INTEGER NOT NULL DEFAULT 0 CHECK (\"fast_intervals\" IN (0, 1)), \"last_action\" TEXT NULL, \"last_action_at\" TEXT NULL, PRIMARY KEY (\"id\"));"
         }
       ]
     },

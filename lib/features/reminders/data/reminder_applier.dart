@@ -14,6 +14,7 @@ final class ReminderApplier {
   Future<ApplyStats> apply(
     Map<int, (DateTime at, NotificationContent content)> desired, {
     Future<void> Function()? beforeWrites,
+    bool force = false,
   }) async {
     final pending = {
       for (final p in await _service.pending())
@@ -29,7 +30,8 @@ final class ReminderApplier {
     var scheduled = 0;
     for (final MapEntry(key: id, value: (at, content)) in desired.entries) {
       final current = pending[id];
-      if (current != null &&
+      if (!force &&
+          current != null &&
           current.title == content.title &&
           current.body == content.body &&
           current.payload == content.payload) {

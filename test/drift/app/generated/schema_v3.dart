@@ -1945,14 +1945,6 @@ class ReminderState extends Table
     $customConstraints: 'NOT NULL DEFAULT 0 CHECK (fast_intervals IN (0, 1))',
     defaultValue: const CustomExpression('0'),
   );
-  late final GeneratedColumn<String> lastPlannedAt = GeneratedColumn<String>(
-    'last_planned_at',
-    aliasedName,
-    true,
-    type: DriftSqlType.string,
-    requiredDuringInsert: false,
-    $customConstraints: 'NULL',
-  );
   late final GeneratedColumn<String> lastAction = GeneratedColumn<String>(
     'last_action',
     aliasedName,
@@ -1978,7 +1970,6 @@ class ReminderState extends Table
     snoozedUntil,
     localeTag,
     fastIntervals,
-    lastPlannedAt,
     lastAction,
     lastActionAt,
   ];
@@ -2021,10 +2012,6 @@ class ReminderState extends Table
         DriftSqlType.int,
         data['${effectivePrefix}fast_intervals'],
       )!,
-      lastPlannedAt: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}last_planned_at'],
-      ),
       lastAction: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
         data['${effectivePrefix}last_action'],
@@ -2056,7 +2043,6 @@ class ReminderStateData extends DataClass
   final String? snoozedUntil;
   final String? localeTag;
   final int fastIntervals;
-  final String? lastPlannedAt;
   final String? lastAction;
   final String? lastActionAt;
   const ReminderStateData({
@@ -2067,7 +2053,6 @@ class ReminderStateData extends DataClass
     this.snoozedUntil,
     this.localeTag,
     required this.fastIntervals,
-    this.lastPlannedAt,
     this.lastAction,
     this.lastActionAt,
   });
@@ -2085,9 +2070,6 @@ class ReminderStateData extends DataClass
       map['locale_tag'] = Variable<String>(localeTag);
     }
     map['fast_intervals'] = Variable<int>(fastIntervals);
-    if (!nullToAbsent || lastPlannedAt != null) {
-      map['last_planned_at'] = Variable<String>(lastPlannedAt);
-    }
     if (!nullToAbsent || lastAction != null) {
       map['last_action'] = Variable<String>(lastAction);
     }
@@ -2110,9 +2092,6 @@ class ReminderStateData extends DataClass
           ? const Value.absent()
           : Value(localeTag),
       fastIntervals: Value(fastIntervals),
-      lastPlannedAt: lastPlannedAt == null && nullToAbsent
-          ? const Value.absent()
-          : Value(lastPlannedAt),
       lastAction: lastAction == null && nullToAbsent
           ? const Value.absent()
           : Value(lastAction),
@@ -2135,7 +2114,6 @@ class ReminderStateData extends DataClass
       snoozedUntil: serializer.fromJson<String?>(json['snoozedUntil']),
       localeTag: serializer.fromJson<String?>(json['localeTag']),
       fastIntervals: serializer.fromJson<int>(json['fastIntervals']),
-      lastPlannedAt: serializer.fromJson<String?>(json['lastPlannedAt']),
       lastAction: serializer.fromJson<String?>(json['lastAction']),
       lastActionAt: serializer.fromJson<String?>(json['lastActionAt']),
     );
@@ -2151,7 +2129,6 @@ class ReminderStateData extends DataClass
       'snoozedUntil': serializer.toJson<String?>(snoozedUntil),
       'localeTag': serializer.toJson<String?>(localeTag),
       'fastIntervals': serializer.toJson<int>(fastIntervals),
-      'lastPlannedAt': serializer.toJson<String?>(lastPlannedAt),
       'lastAction': serializer.toJson<String?>(lastAction),
       'lastActionAt': serializer.toJson<String?>(lastActionAt),
     };
@@ -2165,7 +2142,6 @@ class ReminderStateData extends DataClass
     Value<String?> snoozedUntil = const Value.absent(),
     Value<String?> localeTag = const Value.absent(),
     int? fastIntervals,
-    Value<String?> lastPlannedAt = const Value.absent(),
     Value<String?> lastAction = const Value.absent(),
     Value<String?> lastActionAt = const Value.absent(),
   }) => ReminderStateData(
@@ -2176,9 +2152,6 @@ class ReminderStateData extends DataClass
     snoozedUntil: snoozedUntil.present ? snoozedUntil.value : this.snoozedUntil,
     localeTag: localeTag.present ? localeTag.value : this.localeTag,
     fastIntervals: fastIntervals ?? this.fastIntervals,
-    lastPlannedAt: lastPlannedAt.present
-        ? lastPlannedAt.value
-        : this.lastPlannedAt,
     lastAction: lastAction.present ? lastAction.value : this.lastAction,
     lastActionAt: lastActionAt.present ? lastActionAt.value : this.lastActionAt,
   );
@@ -2199,9 +2172,6 @@ class ReminderStateData extends DataClass
       fastIntervals: data.fastIntervals.present
           ? data.fastIntervals.value
           : this.fastIntervals,
-      lastPlannedAt: data.lastPlannedAt.present
-          ? data.lastPlannedAt.value
-          : this.lastPlannedAt,
       lastAction: data.lastAction.present
           ? data.lastAction.value
           : this.lastAction,
@@ -2221,7 +2191,6 @@ class ReminderStateData extends DataClass
           ..write('snoozedUntil: $snoozedUntil, ')
           ..write('localeTag: $localeTag, ')
           ..write('fastIntervals: $fastIntervals, ')
-          ..write('lastPlannedAt: $lastPlannedAt, ')
           ..write('lastAction: $lastAction, ')
           ..write('lastActionAt: $lastActionAt')
           ..write(')'))
@@ -2237,7 +2206,6 @@ class ReminderStateData extends DataClass
     snoozedUntil,
     localeTag,
     fastIntervals,
-    lastPlannedAt,
     lastAction,
     lastActionAt,
   );
@@ -2252,7 +2220,6 @@ class ReminderStateData extends DataClass
           other.snoozedUntil == this.snoozedUntil &&
           other.localeTag == this.localeTag &&
           other.fastIntervals == this.fastIntervals &&
-          other.lastPlannedAt == this.lastPlannedAt &&
           other.lastAction == this.lastAction &&
           other.lastActionAt == this.lastActionAt);
 }
@@ -2265,7 +2232,6 @@ class ReminderStateCompanion extends UpdateCompanion<ReminderStateData> {
   final Value<String?> snoozedUntil;
   final Value<String?> localeTag;
   final Value<int> fastIntervals;
-  final Value<String?> lastPlannedAt;
   final Value<String?> lastAction;
   final Value<String?> lastActionAt;
   const ReminderStateCompanion({
@@ -2276,7 +2242,6 @@ class ReminderStateCompanion extends UpdateCompanion<ReminderStateData> {
     this.snoozedUntil = const Value.absent(),
     this.localeTag = const Value.absent(),
     this.fastIntervals = const Value.absent(),
-    this.lastPlannedAt = const Value.absent(),
     this.lastAction = const Value.absent(),
     this.lastActionAt = const Value.absent(),
   });
@@ -2288,7 +2253,6 @@ class ReminderStateCompanion extends UpdateCompanion<ReminderStateData> {
     this.snoozedUntil = const Value.absent(),
     this.localeTag = const Value.absent(),
     this.fastIntervals = const Value.absent(),
-    this.lastPlannedAt = const Value.absent(),
     this.lastAction = const Value.absent(),
     this.lastActionAt = const Value.absent(),
   });
@@ -2300,7 +2264,6 @@ class ReminderStateCompanion extends UpdateCompanion<ReminderStateData> {
     Expression<String>? snoozedUntil,
     Expression<String>? localeTag,
     Expression<int>? fastIntervals,
-    Expression<String>? lastPlannedAt,
     Expression<String>? lastAction,
     Expression<String>? lastActionAt,
   }) {
@@ -2312,7 +2275,6 @@ class ReminderStateCompanion extends UpdateCompanion<ReminderStateData> {
       if (snoozedUntil != null) 'snoozed_until': snoozedUntil,
       if (localeTag != null) 'locale_tag': localeTag,
       if (fastIntervals != null) 'fast_intervals': fastIntervals,
-      if (lastPlannedAt != null) 'last_planned_at': lastPlannedAt,
       if (lastAction != null) 'last_action': lastAction,
       if (lastActionAt != null) 'last_action_at': lastActionAt,
     });
@@ -2326,7 +2288,6 @@ class ReminderStateCompanion extends UpdateCompanion<ReminderStateData> {
     Value<String?>? snoozedUntil,
     Value<String?>? localeTag,
     Value<int>? fastIntervals,
-    Value<String?>? lastPlannedAt,
     Value<String?>? lastAction,
     Value<String?>? lastActionAt,
   }) {
@@ -2338,7 +2299,6 @@ class ReminderStateCompanion extends UpdateCompanion<ReminderStateData> {
       snoozedUntil: snoozedUntil ?? this.snoozedUntil,
       localeTag: localeTag ?? this.localeTag,
       fastIntervals: fastIntervals ?? this.fastIntervals,
-      lastPlannedAt: lastPlannedAt ?? this.lastPlannedAt,
       lastAction: lastAction ?? this.lastAction,
       lastActionAt: lastActionAt ?? this.lastActionAt,
     );
@@ -2368,9 +2328,6 @@ class ReminderStateCompanion extends UpdateCompanion<ReminderStateData> {
     if (fastIntervals.present) {
       map['fast_intervals'] = Variable<int>(fastIntervals.value);
     }
-    if (lastPlannedAt.present) {
-      map['last_planned_at'] = Variable<String>(lastPlannedAt.value);
-    }
     if (lastAction.present) {
       map['last_action'] = Variable<String>(lastAction.value);
     }
@@ -2390,7 +2347,6 @@ class ReminderStateCompanion extends UpdateCompanion<ReminderStateData> {
           ..write('snoozedUntil: $snoozedUntil, ')
           ..write('localeTag: $localeTag, ')
           ..write('fastIntervals: $fastIntervals, ')
-          ..write('lastPlannedAt: $lastPlannedAt, ')
           ..write('lastAction: $lastAction, ')
           ..write('lastActionAt: $lastActionAt')
           ..write(')'))

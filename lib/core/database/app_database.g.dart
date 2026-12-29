@@ -2424,18 +2424,6 @@ class $ReminderStateTable extends ReminderState
     ),
     defaultValue: const Constant(false),
   );
-  static const VerificationMeta _lastPlannedAtMeta = const VerificationMeta(
-    'lastPlannedAt',
-  );
-  @override
-  late final GeneratedColumn<DateTime> lastPlannedAt =
-      GeneratedColumn<DateTime>(
-        'last_planned_at',
-        aliasedName,
-        true,
-        type: DriftSqlType.dateTime,
-        requiredDuringInsert: false,
-      );
   static const VerificationMeta _lastActionMeta = const VerificationMeta(
     'lastAction',
   );
@@ -2467,7 +2455,6 @@ class $ReminderStateTable extends ReminderState
     snoozedUntil,
     localeTag,
     fastIntervals,
-    lastPlannedAt,
     lastAction,
     lastActionAt,
   ];
@@ -2531,15 +2518,6 @@ class $ReminderStateTable extends ReminderState
         ),
       );
     }
-    if (data.containsKey('last_planned_at')) {
-      context.handle(
-        _lastPlannedAtMeta,
-        lastPlannedAt.isAcceptableOrUnknown(
-          data['last_planned_at']!,
-          _lastPlannedAtMeta,
-        ),
-      );
-    }
     if (data.containsKey('last_action')) {
       context.handle(
         _lastActionMeta,
@@ -2592,10 +2570,6 @@ class $ReminderStateTable extends ReminderState
         DriftSqlType.bool,
         data['${effectivePrefix}fast_intervals'],
       )!,
-      lastPlannedAt: attachedDatabase.typeMapping.read(
-        DriftSqlType.dateTime,
-        data['${effectivePrefix}last_planned_at'],
-      ),
       lastAction: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
         data['${effectivePrefix}last_action'],
@@ -2630,7 +2604,9 @@ class ReminderStateRow extends DataClass
 
   /// Debug builds only: minutes instead of hours, for phone testing.
   final bool fastIntervals;
-  final DateTime? lastPlannedAt;
+
+  /// The last notification action and which isolate handled it, for the
+  /// debug screen.
   final String? lastAction;
   final DateTime? lastActionAt;
   const ReminderStateRow({
@@ -2641,7 +2617,6 @@ class ReminderStateRow extends DataClass
     this.snoozedUntil,
     this.localeTag,
     required this.fastIntervals,
-    this.lastPlannedAt,
     this.lastAction,
     this.lastActionAt,
   });
@@ -2659,9 +2634,6 @@ class ReminderStateRow extends DataClass
       map['locale_tag'] = Variable<String>(localeTag);
     }
     map['fast_intervals'] = Variable<bool>(fastIntervals);
-    if (!nullToAbsent || lastPlannedAt != null) {
-      map['last_planned_at'] = Variable<DateTime>(lastPlannedAt);
-    }
     if (!nullToAbsent || lastAction != null) {
       map['last_action'] = Variable<String>(lastAction);
     }
@@ -2684,9 +2656,6 @@ class ReminderStateRow extends DataClass
           ? const Value.absent()
           : Value(localeTag),
       fastIntervals: Value(fastIntervals),
-      lastPlannedAt: lastPlannedAt == null && nullToAbsent
-          ? const Value.absent()
-          : Value(lastPlannedAt),
       lastAction: lastAction == null && nullToAbsent
           ? const Value.absent()
           : Value(lastAction),
@@ -2709,7 +2678,6 @@ class ReminderStateRow extends DataClass
       snoozedUntil: serializer.fromJson<DateTime?>(json['snoozedUntil']),
       localeTag: serializer.fromJson<String?>(json['localeTag']),
       fastIntervals: serializer.fromJson<bool>(json['fastIntervals']),
-      lastPlannedAt: serializer.fromJson<DateTime?>(json['lastPlannedAt']),
       lastAction: serializer.fromJson<String?>(json['lastAction']),
       lastActionAt: serializer.fromJson<DateTime?>(json['lastActionAt']),
     );
@@ -2725,7 +2693,6 @@ class ReminderStateRow extends DataClass
       'snoozedUntil': serializer.toJson<DateTime?>(snoozedUntil),
       'localeTag': serializer.toJson<String?>(localeTag),
       'fastIntervals': serializer.toJson<bool>(fastIntervals),
-      'lastPlannedAt': serializer.toJson<DateTime?>(lastPlannedAt),
       'lastAction': serializer.toJson<String?>(lastAction),
       'lastActionAt': serializer.toJson<DateTime?>(lastActionAt),
     };
@@ -2739,7 +2706,6 @@ class ReminderStateRow extends DataClass
     Value<DateTime?> snoozedUntil = const Value.absent(),
     Value<String?> localeTag = const Value.absent(),
     bool? fastIntervals,
-    Value<DateTime?> lastPlannedAt = const Value.absent(),
     Value<String?> lastAction = const Value.absent(),
     Value<DateTime?> lastActionAt = const Value.absent(),
   }) => ReminderStateRow(
@@ -2750,9 +2716,6 @@ class ReminderStateRow extends DataClass
     snoozedUntil: snoozedUntil.present ? snoozedUntil.value : this.snoozedUntil,
     localeTag: localeTag.present ? localeTag.value : this.localeTag,
     fastIntervals: fastIntervals ?? this.fastIntervals,
-    lastPlannedAt: lastPlannedAt.present
-        ? lastPlannedAt.value
-        : this.lastPlannedAt,
     lastAction: lastAction.present ? lastAction.value : this.lastAction,
     lastActionAt: lastActionAt.present ? lastActionAt.value : this.lastActionAt,
   );
@@ -2773,9 +2736,6 @@ class ReminderStateRow extends DataClass
       fastIntervals: data.fastIntervals.present
           ? data.fastIntervals.value
           : this.fastIntervals,
-      lastPlannedAt: data.lastPlannedAt.present
-          ? data.lastPlannedAt.value
-          : this.lastPlannedAt,
       lastAction: data.lastAction.present
           ? data.lastAction.value
           : this.lastAction,
@@ -2795,7 +2755,6 @@ class ReminderStateRow extends DataClass
           ..write('snoozedUntil: $snoozedUntil, ')
           ..write('localeTag: $localeTag, ')
           ..write('fastIntervals: $fastIntervals, ')
-          ..write('lastPlannedAt: $lastPlannedAt, ')
           ..write('lastAction: $lastAction, ')
           ..write('lastActionAt: $lastActionAt')
           ..write(')'))
@@ -2811,7 +2770,6 @@ class ReminderStateRow extends DataClass
     snoozedUntil,
     localeTag,
     fastIntervals,
-    lastPlannedAt,
     lastAction,
     lastActionAt,
   );
@@ -2826,7 +2784,6 @@ class ReminderStateRow extends DataClass
           other.snoozedUntil == this.snoozedUntil &&
           other.localeTag == this.localeTag &&
           other.fastIntervals == this.fastIntervals &&
-          other.lastPlannedAt == this.lastPlannedAt &&
           other.lastAction == this.lastAction &&
           other.lastActionAt == this.lastActionAt);
 }
@@ -2839,7 +2796,6 @@ class ReminderStateCompanion extends UpdateCompanion<ReminderStateRow> {
   final Value<DateTime?> snoozedUntil;
   final Value<String?> localeTag;
   final Value<bool> fastIntervals;
-  final Value<DateTime?> lastPlannedAt;
   final Value<String?> lastAction;
   final Value<DateTime?> lastActionAt;
   const ReminderStateCompanion({
@@ -2850,7 +2806,6 @@ class ReminderStateCompanion extends UpdateCompanion<ReminderStateRow> {
     this.snoozedUntil = const Value.absent(),
     this.localeTag = const Value.absent(),
     this.fastIntervals = const Value.absent(),
-    this.lastPlannedAt = const Value.absent(),
     this.lastAction = const Value.absent(),
     this.lastActionAt = const Value.absent(),
   });
@@ -2862,7 +2817,6 @@ class ReminderStateCompanion extends UpdateCompanion<ReminderStateRow> {
     this.snoozedUntil = const Value.absent(),
     this.localeTag = const Value.absent(),
     this.fastIntervals = const Value.absent(),
-    this.lastPlannedAt = const Value.absent(),
     this.lastAction = const Value.absent(),
     this.lastActionAt = const Value.absent(),
   });
@@ -2874,7 +2828,6 @@ class ReminderStateCompanion extends UpdateCompanion<ReminderStateRow> {
     Expression<DateTime>? snoozedUntil,
     Expression<String>? localeTag,
     Expression<bool>? fastIntervals,
-    Expression<DateTime>? lastPlannedAt,
     Expression<String>? lastAction,
     Expression<DateTime>? lastActionAt,
   }) {
@@ -2886,7 +2839,6 @@ class ReminderStateCompanion extends UpdateCompanion<ReminderStateRow> {
       if (snoozedUntil != null) 'snoozed_until': snoozedUntil,
       if (localeTag != null) 'locale_tag': localeTag,
       if (fastIntervals != null) 'fast_intervals': fastIntervals,
-      if (lastPlannedAt != null) 'last_planned_at': lastPlannedAt,
       if (lastAction != null) 'last_action': lastAction,
       if (lastActionAt != null) 'last_action_at': lastActionAt,
     });
@@ -2900,7 +2852,6 @@ class ReminderStateCompanion extends UpdateCompanion<ReminderStateRow> {
     Value<DateTime?>? snoozedUntil,
     Value<String?>? localeTag,
     Value<bool>? fastIntervals,
-    Value<DateTime?>? lastPlannedAt,
     Value<String?>? lastAction,
     Value<DateTime?>? lastActionAt,
   }) {
@@ -2912,7 +2863,6 @@ class ReminderStateCompanion extends UpdateCompanion<ReminderStateRow> {
       snoozedUntil: snoozedUntil ?? this.snoozedUntil,
       localeTag: localeTag ?? this.localeTag,
       fastIntervals: fastIntervals ?? this.fastIntervals,
-      lastPlannedAt: lastPlannedAt ?? this.lastPlannedAt,
       lastAction: lastAction ?? this.lastAction,
       lastActionAt: lastActionAt ?? this.lastActionAt,
     );
@@ -2942,9 +2892,6 @@ class ReminderStateCompanion extends UpdateCompanion<ReminderStateRow> {
     if (fastIntervals.present) {
       map['fast_intervals'] = Variable<bool>(fastIntervals.value);
     }
-    if (lastPlannedAt.present) {
-      map['last_planned_at'] = Variable<DateTime>(lastPlannedAt.value);
-    }
     if (lastAction.present) {
       map['last_action'] = Variable<String>(lastAction.value);
     }
@@ -2964,7 +2911,6 @@ class ReminderStateCompanion extends UpdateCompanion<ReminderStateRow> {
           ..write('snoozedUntil: $snoozedUntil, ')
           ..write('localeTag: $localeTag, ')
           ..write('fastIntervals: $fastIntervals, ')
-          ..write('lastPlannedAt: $lastPlannedAt, ')
           ..write('lastAction: $lastAction, ')
           ..write('lastActionAt: $lastActionAt')
           ..write(')'))
@@ -5263,7 +5209,6 @@ typedef $$ReminderStateTableCreateCompanionBuilder =
       Value<DateTime?> snoozedUntil,
       Value<String?> localeTag,
       Value<bool> fastIntervals,
-      Value<DateTime?> lastPlannedAt,
       Value<String?> lastAction,
       Value<DateTime?> lastActionAt,
     });
@@ -5276,7 +5221,6 @@ typedef $$ReminderStateTableUpdateCompanionBuilder =
       Value<DateTime?> snoozedUntil,
       Value<String?> localeTag,
       Value<bool> fastIntervals,
-      Value<DateTime?> lastPlannedAt,
       Value<String?> lastAction,
       Value<DateTime?> lastActionAt,
     });
@@ -5322,11 +5266,6 @@ class $$ReminderStateTableFilterComposer
 
   ColumnFilters<bool> get fastIntervals => $composableBuilder(
     column: $table.fastIntervals,
-    builder: (column) => ColumnFilters(column),
-  );
-
-  ColumnFilters<DateTime> get lastPlannedAt => $composableBuilder(
-    column: $table.lastPlannedAt,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -5385,11 +5324,6 @@ class $$ReminderStateTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
-  ColumnOrderings<DateTime> get lastPlannedAt => $composableBuilder(
-    column: $table.lastPlannedAt,
-    builder: (column) => ColumnOrderings(column),
-  );
-
   ColumnOrderings<String> get lastAction => $composableBuilder(
     column: $table.lastAction,
     builder: (column) => ColumnOrderings(column),
@@ -5436,11 +5370,6 @@ class $$ReminderStateTableAnnotationComposer
 
   GeneratedColumn<bool> get fastIntervals => $composableBuilder(
     column: $table.fastIntervals,
-    builder: (column) => column,
-  );
-
-  GeneratedColumn<DateTime> get lastPlannedAt => $composableBuilder(
-    column: $table.lastPlannedAt,
     builder: (column) => column,
   );
 
@@ -5497,7 +5426,6 @@ class $$ReminderStateTableTableManager
                 Value<DateTime?> snoozedUntil = const Value.absent(),
                 Value<String?> localeTag = const Value.absent(),
                 Value<bool> fastIntervals = const Value.absent(),
-                Value<DateTime?> lastPlannedAt = const Value.absent(),
                 Value<String?> lastAction = const Value.absent(),
                 Value<DateTime?> lastActionAt = const Value.absent(),
               }) => ReminderStateCompanion(
@@ -5508,7 +5436,6 @@ class $$ReminderStateTableTableManager
                 snoozedUntil: snoozedUntil,
                 localeTag: localeTag,
                 fastIntervals: fastIntervals,
-                lastPlannedAt: lastPlannedAt,
                 lastAction: lastAction,
                 lastActionAt: lastActionAt,
               ),
@@ -5521,7 +5448,6 @@ class $$ReminderStateTableTableManager
                 Value<DateTime?> snoozedUntil = const Value.absent(),
                 Value<String?> localeTag = const Value.absent(),
                 Value<bool> fastIntervals = const Value.absent(),
-                Value<DateTime?> lastPlannedAt = const Value.absent(),
                 Value<String?> lastAction = const Value.absent(),
                 Value<DateTime?> lastActionAt = const Value.absent(),
               }) => ReminderStateCompanion.insert(
@@ -5532,7 +5458,6 @@ class $$ReminderStateTableTableManager
                 snoozedUntil: snoozedUntil,
                 localeTag: localeTag,
                 fastIntervals: fastIntervals,
-                lastPlannedAt: lastPlannedAt,
                 lastAction: lastAction,
                 lastActionAt: lastActionAt,
               ),

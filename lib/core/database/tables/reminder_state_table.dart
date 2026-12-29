@@ -32,7 +32,8 @@ class ReminderState extends Table {
   BoolColumn get fastIntervals =>
       boolean().withDefault(const Constant(false))();
 
-  DateTimeColumn get lastPlannedAt => dateTime().nullable()();
+  /// The last notification action and which isolate handled it, for the
+  /// debug screen.
   TextColumn get lastAction => text().nullable()();
   DateTimeColumn get lastActionAt => dateTime().nullable()();
 

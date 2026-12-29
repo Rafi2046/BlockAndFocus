@@ -12,8 +12,12 @@ final class ReminderStore {
 
   final AppDatabase _db;
 
-  /// The settings row, created with defaults on first use.
+  /// The settings row, created with defaults on first use. Reads first:
+  /// an insert, even an ignored one, would wake every stream watching the
+  /// table.
   Future<ReminderStateRow> state() async {
+    final existing = await _db.select(_db.reminderState).getSingleOrNull();
+    if (existing != null) return existing;
     await _db
         .into(_db.reminderState)
         .insert(
@@ -87,7 +91,8 @@ final class ReminderStore {
   }
 
   /// Replaces future log rows with [plan], keeps what already fired, and
-  /// drops rows older than two days. Also stamps the state row.
+  /// drops rows older than two days. Touches only the log table, which no
+  /// trigger watches, so recording a plan never causes another one.
   Future<void> recordPlan(List<PlannedReminder> plan, DateTime now) {
     final utc = now.toUtc();
     return _db.transaction(() async {
@@ -112,8 +117,16 @@ final class ReminderStore {
             ),
         ]),
       );
-      await _update(ReminderStateCompanion(lastPlannedAt: Value(utc)));
     });
+  }
+
+  /// When the reminders were last planned.
+  Future<DateTime?> lastPlannedAt() async {
+    final latest = _db.reminderLog.appliedAt.max();
+    final row = await (_db.selectOnly(
+      _db.reminderLog,
+    )..addColumns([latest])).getSingle();
+    return row.read(latest);
   }
 
   /// The latest applied reminder whose time has passed. Android doesn't
