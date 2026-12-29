@@ -654,4 +654,227 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get galleryKaku => 'Kaku';
+
+  @override
+  String get reminderChannelName => 'Kaku\'s nudges';
+
+  @override
+  String get reminderChannelDescription =>
+      'Kaku reminds you while a goal is unfinished.';
+
+  @override
+  String reminderInterimTitle(String goal) {
+    return 'Caw! $goal is still waiting.';
+  }
+
+  @override
+  String reminderBody(String goal, int minutes) {
+    final intl.NumberFormat minutesNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String minutesString = minutesNumberFormat.format(minutes);
+
+    return '$goal · $minutesString min left';
+  }
+
+  @override
+  String reminderBodyPaused(String goal, int minutes) {
+    final intl.NumberFormat minutesNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String minutesString = minutesNumberFormat.format(minutes);
+
+    return '$goal · paused, $minutesString min left';
+  }
+
+  @override
+  String reminderOthers(String names) {
+    return 'Also waiting: $names';
+  }
+
+  @override
+  String get reminderActionStart => 'Start';
+
+  @override
+  String get reminderActionSnooze => 'In 15 min';
+
+  @override
+  String get reminderActionMute => 'Not today';
+
+  @override
+  String get reminderTestTitle => 'Caw! Just a test.';
+
+  @override
+  String get reminderTestBody =>
+      'This is how I\'ll remind you. Try the buttons.';
+
+  @override
+  String get reminderSection => 'Reminders';
+
+  @override
+  String get reminderSwitch => 'Remind me';
+
+  @override
+  String get reminderSwitchBody => 'Kaku keeps at it until it\'s done.';
+
+  @override
+  String get reminderStartTime => 'From';
+
+  @override
+  String get reminderIntensityLabel => 'How often';
+
+  @override
+  String get intensityGentle => 'Gentle';
+
+  @override
+  String get intensityGentleBody => 'Every 2 hours';
+
+  @override
+  String get intensityNormal => 'Normal';
+
+  @override
+  String get intensityNormalBody => 'Every 45 minutes';
+
+  @override
+  String get intensityCrazy => 'Crazy';
+
+  @override
+  String get intensityCrazyBody => 'Every 10 minutes';
+
+  @override
+  String get reminderMasterOff => 'Reminders are off in Settings.';
+
+  @override
+  String get crazyTitle => 'Every 10 minutes?';
+
+  @override
+  String get crazyBody =>
+      'Until it\'s done, I\'ll caw every 10 minutes. Like this:';
+
+  @override
+  String get crazyDelayNote =>
+      'While the phone sleeps, a 10-minute caw can come 30–60 minutes late. Precise alerts keep it closer.';
+
+  @override
+  String get crazyAllowPrecise => 'Turn on precise alerts';
+
+  @override
+  String get crazyContinue => 'Continue without';
+
+  @override
+  String get crazyConfirm => 'Yes, Crazy it is';
+
+  @override
+  String get crazyCancel => 'Never mind';
+
+  @override
+  String get settingsReminders => 'Reminders';
+
+  @override
+  String get settingsRemindersMaster => 'Kaku\'s reminders';
+
+  @override
+  String get settingsRemindersMasterBody => 'For every goal with reminders on.';
+
+  @override
+  String get settingsQuietHours => 'Quiet hours';
+
+  @override
+  String settingsQuietBody(String from, String to) {
+    return 'No reminders from $from to $to.';
+  }
+
+  @override
+  String get settingsQuietFrom => 'Quiet from';
+
+  @override
+  String get settingsQuietTo => 'Quiet until';
+
+  @override
+  String get settingsQuietSame => 'Start and end can\'t be the same time.';
+
+  @override
+  String get settingsNotifications => 'Notifications';
+
+  @override
+  String get settingsNotificationsOn => 'Allowed';
+
+  @override
+  String get settingsNotificationsOff => 'Off: I can\'t remind you.';
+
+  @override
+  String get settingsOpenSystem => 'Open settings';
+
+  @override
+  String get settingsBattery => 'Battery';
+
+  @override
+  String get settingsBatteryRestricted => 'Battery saver may delay reminders.';
+
+  @override
+  String get settingsBatteryOk => 'Not restricted';
+
+  @override
+  String get settingsTestReminder => 'Send a test reminder';
+
+  @override
+  String get settingsTestSent => 'Sent. Check your notifications.';
+
+  @override
+  String get settingsBatteryHelp => 'Reminders late or missing?';
+
+  @override
+  String get remindersDeniedTitle => 'Notifications are off, so I\'m quiet.';
+
+  @override
+  String get remindersDeniedBody =>
+      'Turn them on in system settings and I\'ll start reminding you again.';
+
+  @override
+  String get batteryTitle => 'Battery help';
+
+  @override
+  String get batteryIntro =>
+      'Some phones put apps to sleep to save battery. Then reminders come late, or not at all. Here\'s how to keep me awake.';
+
+  @override
+  String batteryYourPhone(String brand) {
+    return 'Your phone: $brand';
+  }
+
+  @override
+  String get batteryEveryPhone => 'Every phone';
+
+  @override
+  String batteryEveryPhoneSteps(String app) {
+    return 'Settings → Apps → $app → Battery → Unrestricted.';
+  }
+
+  @override
+  String batterySamsungSteps(String app) {
+    return 'Settings → Battery → Background usage limits: take $app out of “Sleeping apps” and “Deep sleeping apps”.';
+  }
+
+  @override
+  String batteryXiaomiSteps(String app) {
+    return 'Settings → Apps → Manage apps → $app: turn on Autostart, and set Battery saver to “No restrictions”.';
+  }
+
+  @override
+  String batteryOppoSteps(String app) {
+    return 'Settings → Battery → App battery management → $app: allow background activity and auto launch.';
+  }
+
+  @override
+  String batteryVivoSteps(String app) {
+    return 'Settings → Battery → Background power consumption → $app: allow. Also turn on Autostart in i Manager.';
+  }
+
+  @override
+  String get batteryOpenApp => 'Open the app\'s battery settings';
+
+  @override
+  String get batteryOpenVendor => 'Open the phone\'s background settings';
+
+  @override
+  String get batteryOpenedFallback =>
+      'That page didn\'t open, so here are the app\'s settings.';
 }

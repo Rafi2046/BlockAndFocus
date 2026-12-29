@@ -1171,6 +1171,378 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Kaku'**
   String get galleryKaku;
+
+  /// No description provided for @reminderChannelName.
+  ///
+  /// In en, this message translates to:
+  /// **'Kaku\'s nudges'**
+  String get reminderChannelName;
+
+  /// No description provided for @reminderChannelDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Kaku reminds you while a goal is unfinished.'**
+  String get reminderChannelDescription;
+
+  /// Placeholder title until Kaku's reminder lines are approved.
+  ///
+  /// In en, this message translates to:
+  /// **'Caw! {goal} is still waiting.'**
+  String reminderInterimTitle(String goal);
+
+  /// No description provided for @reminderBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{goal} · {minutes} min left'**
+  String reminderBody(String goal, int minutes);
+
+  /// No description provided for @reminderBodyPaused.
+  ///
+  /// In en, this message translates to:
+  /// **'{goal} · paused, {minutes} min left'**
+  String reminderBodyPaused(String goal, int minutes);
+
+  /// No description provided for @reminderOthers.
+  ///
+  /// In en, this message translates to:
+  /// **'Also waiting: {names}'**
+  String reminderOthers(String names);
+
+  /// No description provided for @reminderActionStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get reminderActionStart;
+
+  /// No description provided for @reminderActionSnooze.
+  ///
+  /// In en, this message translates to:
+  /// **'In 15 min'**
+  String get reminderActionSnooze;
+
+  /// No description provided for @reminderActionMute.
+  ///
+  /// In en, this message translates to:
+  /// **'Not today'**
+  String get reminderActionMute;
+
+  /// No description provided for @reminderTestTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Caw! Just a test.'**
+  String get reminderTestTitle;
+
+  /// No description provided for @reminderTestBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This is how I\'ll remind you. Try the buttons.'**
+  String get reminderTestBody;
+
+  /// No description provided for @reminderSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders'**
+  String get reminderSection;
+
+  /// No description provided for @reminderSwitch.
+  ///
+  /// In en, this message translates to:
+  /// **'Remind me'**
+  String get reminderSwitch;
+
+  /// No description provided for @reminderSwitchBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Kaku keeps at it until it\'s done.'**
+  String get reminderSwitchBody;
+
+  /// No description provided for @reminderStartTime.
+  ///
+  /// In en, this message translates to:
+  /// **'From'**
+  String get reminderStartTime;
+
+  /// No description provided for @reminderIntensityLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'How often'**
+  String get reminderIntensityLabel;
+
+  /// No description provided for @intensityGentle.
+  ///
+  /// In en, this message translates to:
+  /// **'Gentle'**
+  String get intensityGentle;
+
+  /// No description provided for @intensityGentleBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Every 2 hours'**
+  String get intensityGentleBody;
+
+  /// No description provided for @intensityNormal.
+  ///
+  /// In en, this message translates to:
+  /// **'Normal'**
+  String get intensityNormal;
+
+  /// No description provided for @intensityNormalBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Every 45 minutes'**
+  String get intensityNormalBody;
+
+  /// No description provided for @intensityCrazy.
+  ///
+  /// In en, this message translates to:
+  /// **'Crazy'**
+  String get intensityCrazy;
+
+  /// No description provided for @intensityCrazyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Every 10 minutes'**
+  String get intensityCrazyBody;
+
+  /// No description provided for @reminderMasterOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders are off in Settings.'**
+  String get reminderMasterOff;
+
+  /// No description provided for @crazyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Every 10 minutes?'**
+  String get crazyTitle;
+
+  /// No description provided for @crazyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Until it\'s done, I\'ll caw every 10 minutes. Like this:'**
+  String get crazyBody;
+
+  /// No description provided for @crazyDelayNote.
+  ///
+  /// In en, this message translates to:
+  /// **'While the phone sleeps, a 10-minute caw can come 30–60 minutes late. Precise alerts keep it closer.'**
+  String get crazyDelayNote;
+
+  /// No description provided for @crazyAllowPrecise.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on precise alerts'**
+  String get crazyAllowPrecise;
+
+  /// No description provided for @crazyContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue without'**
+  String get crazyContinue;
+
+  /// No description provided for @crazyConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, Crazy it is'**
+  String get crazyConfirm;
+
+  /// No description provided for @crazyCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Never mind'**
+  String get crazyCancel;
+
+  /// No description provided for @settingsReminders.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders'**
+  String get settingsReminders;
+
+  /// No description provided for @settingsRemindersMaster.
+  ///
+  /// In en, this message translates to:
+  /// **'Kaku\'s reminders'**
+  String get settingsRemindersMaster;
+
+  /// No description provided for @settingsRemindersMasterBody.
+  ///
+  /// In en, this message translates to:
+  /// **'For every goal with reminders on.'**
+  String get settingsRemindersMasterBody;
+
+  /// No description provided for @settingsQuietHours.
+  ///
+  /// In en, this message translates to:
+  /// **'Quiet hours'**
+  String get settingsQuietHours;
+
+  /// No description provided for @settingsQuietBody.
+  ///
+  /// In en, this message translates to:
+  /// **'No reminders from {from} to {to}.'**
+  String settingsQuietBody(String from, String to);
+
+  /// No description provided for @settingsQuietFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'Quiet from'**
+  String get settingsQuietFrom;
+
+  /// No description provided for @settingsQuietTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Quiet until'**
+  String get settingsQuietTo;
+
+  /// No description provided for @settingsQuietSame.
+  ///
+  /// In en, this message translates to:
+  /// **'Start and end can\'t be the same time.'**
+  String get settingsQuietSame;
+
+  /// No description provided for @settingsNotifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get settingsNotifications;
+
+  /// No description provided for @settingsNotificationsOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Allowed'**
+  String get settingsNotificationsOn;
+
+  /// No description provided for @settingsNotificationsOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Off: I can\'t remind you.'**
+  String get settingsNotificationsOff;
+
+  /// No description provided for @settingsOpenSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'Open settings'**
+  String get settingsOpenSystem;
+
+  /// No description provided for @settingsBattery.
+  ///
+  /// In en, this message translates to:
+  /// **'Battery'**
+  String get settingsBattery;
+
+  /// No description provided for @settingsBatteryRestricted.
+  ///
+  /// In en, this message translates to:
+  /// **'Battery saver may delay reminders.'**
+  String get settingsBatteryRestricted;
+
+  /// No description provided for @settingsBatteryOk.
+  ///
+  /// In en, this message translates to:
+  /// **'Not restricted'**
+  String get settingsBatteryOk;
+
+  /// No description provided for @settingsTestReminder.
+  ///
+  /// In en, this message translates to:
+  /// **'Send a test reminder'**
+  String get settingsTestReminder;
+
+  /// No description provided for @settingsTestSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent. Check your notifications.'**
+  String get settingsTestSent;
+
+  /// No description provided for @settingsBatteryHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders late or missing?'**
+  String get settingsBatteryHelp;
+
+  /// No description provided for @remindersDeniedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications are off, so I\'m quiet.'**
+  String get remindersDeniedTitle;
+
+  /// No description provided for @remindersDeniedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn them on in system settings and I\'ll start reminding you again.'**
+  String get remindersDeniedBody;
+
+  /// No description provided for @batteryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Battery help'**
+  String get batteryTitle;
+
+  /// No description provided for @batteryIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Some phones put apps to sleep to save battery. Then reminders come late, or not at all. Here\'s how to keep me awake.'**
+  String get batteryIntro;
+
+  /// No description provided for @batteryYourPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Your phone: {brand}'**
+  String batteryYourPhone(String brand);
+
+  /// No description provided for @batteryEveryPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Every phone'**
+  String get batteryEveryPhone;
+
+  /// System menu names stay as most phones show them.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings → Apps → {app} → Battery → Unrestricted.'**
+  String batteryEveryPhoneSteps(String app);
+
+  /// {app} is the app's name as the phone's settings show it.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings → Battery → Background usage limits: take {app} out of “Sleeping apps” and “Deep sleeping apps”.'**
+  String batterySamsungSteps(String app);
+
+  /// {app} is the app's name as the phone's settings show it.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings → Apps → Manage apps → {app}: turn on Autostart, and set Battery saver to “No restrictions”.'**
+  String batteryXiaomiSteps(String app);
+
+  /// {app} is the app's name as the phone's settings show it.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings → Battery → App battery management → {app}: allow background activity and auto launch.'**
+  String batteryOppoSteps(String app);
+
+  /// {app} is the app's name as the phone's settings show it.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings → Battery → Background power consumption → {app}: allow. Also turn on Autostart in i Manager.'**
+  String batteryVivoSteps(String app);
+
+  /// No description provided for @batteryOpenApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the app\'s battery settings'**
+  String get batteryOpenApp;
+
+  /// No description provided for @batteryOpenVendor.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the phone\'s background settings'**
+  String get batteryOpenVendor;
+
+  /// No description provided for @batteryOpenedFallback.
+  ///
+  /// In en, this message translates to:
+  /// **'That page didn\'t open, so here are the app\'s settings.'**
+  String get batteryOpenedFallback;
 }
 
 class _AppLocalizationsDelegate

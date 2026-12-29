@@ -647,4 +647,226 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get galleryKaku => 'কাকু';
+
+  @override
+  String get reminderChannelName => 'কাকুর তাগাদা';
+
+  @override
+  String get reminderChannelDescription =>
+      'কাজ বাকি থাকলে কাকু মনে করিয়ে দেয়।';
+
+  @override
+  String reminderInterimTitle(String goal) {
+    return 'কা! $goal এখনও বাকি।';
+  }
+
+  @override
+  String reminderBody(String goal, int minutes) {
+    final intl.NumberFormat minutesNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String minutesString = minutesNumberFormat.format(minutes);
+
+    return '$goal · $minutesString মিনিট বাকি';
+  }
+
+  @override
+  String reminderBodyPaused(String goal, int minutes) {
+    final intl.NumberFormat minutesNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String minutesString = minutesNumberFormat.format(minutes);
+
+    return '$goal · থেমে আছে, $minutesString মিনিট বাকি';
+  }
+
+  @override
+  String reminderOthers(String names) {
+    return 'আর বাকি: $names';
+  }
+
+  @override
+  String get reminderActionStart => 'শুরু করি';
+
+  @override
+  String get reminderActionSnooze => '১৫ মিনিট পরে';
+
+  @override
+  String get reminderActionMute => 'আজ আর না';
+
+  @override
+  String get reminderTestTitle => 'কা! এটা শুধু পরীক্ষা।';
+
+  @override
+  String get reminderTestBody => 'এভাবেই মনে করিয়ে দেব। বোতামগুলো চেপে দেখো।';
+
+  @override
+  String get reminderSection => 'মনে করানো';
+
+  @override
+  String get reminderSwitch => 'মনে করিয়ে দিয়ো';
+
+  @override
+  String get reminderSwitchBody => 'হয়ে না যাওয়া পর্যন্ত কাকু ডাকতে থাকবে।';
+
+  @override
+  String get reminderStartTime => 'কখন থেকে';
+
+  @override
+  String get reminderIntensityLabel => 'কতক্ষণ পরপর';
+
+  @override
+  String get intensityGentle => 'আস্তে-ধীরে';
+
+  @override
+  String get intensityGentleBody => '২ ঘণ্টা পরপর';
+
+  @override
+  String get intensityNormal => 'স্বাভাবিক';
+
+  @override
+  String get intensityNormalBody => '৪৫ মিনিট পরপর';
+
+  @override
+  String get intensityCrazy => 'নাছোড়বান্দা';
+
+  @override
+  String get intensityCrazyBody => '১০ মিনিট পরপর';
+
+  @override
+  String get reminderMasterOff => 'সেটিংসে মনে করানো বন্ধ আছে।';
+
+  @override
+  String get crazyTitle => 'সত্যিই ১০ মিনিট পরপর?';
+
+  @override
+  String get crazyBody => 'কাজটা না হওয়া পর্যন্ত ১০ মিনিট পরপর ডাকব। এরকম:';
+
+  @override
+  String get crazyDelayNote =>
+      'ফোন ঘুমালে ১০ মিনিটের ডাক ৩০–৬০ মিনিট দেরিতে আসতে পারে। ঠিক সময়ে জানানো চালু থাকলে দেরি কম হয়।';
+
+  @override
+  String get crazyAllowPrecise => 'ঠিক সময়ে জানানো চালু করো';
+
+  @override
+  String get crazyContinue => 'এভাবেই চলুক';
+
+  @override
+  String get crazyConfirm => 'হ্যাঁ, নাছোড়বান্দাই চাই';
+
+  @override
+  String get crazyCancel => 'থাক';
+
+  @override
+  String get settingsReminders => 'মনে করানো';
+
+  @override
+  String get settingsRemindersMaster => 'কাকুর ডাক';
+
+  @override
+  String get settingsRemindersMasterBody =>
+      'যে কাজগুলোতে মনে করানো চালু, সবগুলোর জন্য।';
+
+  @override
+  String get settingsQuietHours => 'চুপ থাকার সময়';
+
+  @override
+  String settingsQuietBody(String from, String to) {
+    return '$from থেকে $to পর্যন্ত কোনো ডাক নেই।';
+  }
+
+  @override
+  String get settingsQuietFrom => 'কখন চুপ হব';
+
+  @override
+  String get settingsQuietTo => 'কখন আবার ডাকব';
+
+  @override
+  String get settingsQuietSame => 'শুরু আর শেষ একই সময় হতে পারবে না।';
+
+  @override
+  String get settingsNotifications => 'নোটিফিকেশন';
+
+  @override
+  String get settingsNotificationsOn => 'চালু আছে';
+
+  @override
+  String get settingsNotificationsOff => 'বন্ধ: আমি ডাকতে পারব না।';
+
+  @override
+  String get settingsOpenSystem => 'সেটিংস খোলো';
+
+  @override
+  String get settingsBattery => 'ব্যাটারি';
+
+  @override
+  String get settingsBatteryRestricted => 'ব্যাটারি সেভার ডাক দেরি করাতে পারে।';
+
+  @override
+  String get settingsBatteryOk => 'কোনো বাধা নেই';
+
+  @override
+  String get settingsTestReminder => 'একটা পরীক্ষার ডাক পাঠাও';
+
+  @override
+  String get settingsTestSent => 'পাঠিয়েছি। নোটিফিকেশন দেখো।';
+
+  @override
+  String get settingsBatteryHelp => 'ডাক দেরিতে আসে, বা আসেই না?';
+
+  @override
+  String get remindersDeniedTitle => 'নোটিফিকেশন বন্ধ, তাই আমি চুপ।';
+
+  @override
+  String get remindersDeniedBody =>
+      'সিস্টেম সেটিংসে চালু করলে আবার মনে করিয়ে দেব।';
+
+  @override
+  String get batteryTitle => 'ব্যাটারির ঝামেলা';
+
+  @override
+  String get batteryIntro =>
+      'অনেক ফোন ব্যাটারি বাঁচাতে অ্যাপকে ঘুম পাড়িয়ে দেয়। তখন ডাক দেরিতে আসে, বা আসেই না। আমাকে জাগিয়ে রাখতে এগুলো করো।';
+
+  @override
+  String batteryYourPhone(String brand) {
+    return 'তোমার ফোন: $brand';
+  }
+
+  @override
+  String get batteryEveryPhone => 'সব ফোনে';
+
+  @override
+  String batteryEveryPhoneSteps(String app) {
+    return 'Settings → Apps → $app → Battery → Unrestricted।';
+  }
+
+  @override
+  String batterySamsungSteps(String app) {
+    return 'Settings → Battery → Background usage limits: “Sleeping apps” আর “Deep sleeping apps” থেকে $app সরিয়ে দাও।';
+  }
+
+  @override
+  String batteryXiaomiSteps(String app) {
+    return 'Settings → Apps → Manage apps → $app: Autostart চালু করো, আর Battery saver-এ “No restrictions” দাও।';
+  }
+
+  @override
+  String batteryOppoSteps(String app) {
+    return 'Settings → Battery → App battery management → $app: background activity আর auto launch চালু করো।';
+  }
+
+  @override
+  String batteryVivoSteps(String app) {
+    return 'Settings → Battery → Background power consumption → $app: allow করো। i Manager-এ Autostart-ও চালু করো।';
+  }
+
+  @override
+  String get batteryOpenApp => 'অ্যাপের ব্যাটারি সেটিং খোলো';
+
+  @override
+  String get batteryOpenVendor => 'ফোনের ব্যাকগ্রাউন্ড সেটিং খোলো';
+
+  @override
+  String get batteryOpenedFallback =>
+      'ওই পেজটা খুলল না, তাই অ্যাপের সেটিংস খুললাম।';
 }
